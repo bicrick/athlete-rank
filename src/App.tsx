@@ -242,11 +242,6 @@ export default function App() {
           the same idea. Use it when you care about separation from the runner-up, not clearance of
           the whole pack.
         </p>
-        {meta.headline.untouchableNote ? (
-          <p className="muted">{meta.headline.untouchableNote}</p>
-        ) : meta.headline.rawNote ? (
-          <p className="muted">{meta.headline.rawNote}</p>
-        ) : null}
       </section>
 
       <Figure

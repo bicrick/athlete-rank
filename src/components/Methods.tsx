@@ -87,7 +87,7 @@ export function Methods({ meta }: { meta: MetaFile }) {
         {ruth.length > 0 && (
           <>
             <p>
-              Babe Ruth finished #1 in {ruth.length} seasons in the current export. His banked raw
+              Babe Ruth finished #1 in {ruth.length} seasons in this dataset. His banked raw
               margins sum to <strong className="mono">{ruthTotal.toFixed(2)}</strong>
               {meta.ruthFieldDominance != null ? (
                 <>

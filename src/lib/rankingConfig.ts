@@ -73,13 +73,7 @@ export function headlineViews(data: RankingsFile): RankingViewOption[] {
       id: "per_season",
       label: "Per season",
       available: Boolean(perSeason?.available && perSeason.methods?.length),
-      methods: perSeason?.methods ?? [
-        {
-          key: "per_season_norm",
-          label: "Dominance per season (coming)",
-          unit: "pending v5",
-        },
-      ],
+      methods: perSeason?.methods ?? [],
       athletesKey: "perSeasonAthletes",
       defaultKey: perSeason?.defaultKey,
     },
@@ -87,13 +81,7 @@ export function headlineViews(data: RankingsFile): RankingViewOption[] {
       id: "peak_5",
       label: "Peak 5",
       available: Boolean(peak5?.available && peak5.methods?.length),
-      methods: peak5?.methods ?? [
-        {
-          key: "peak5_norm",
-          label: "Best five seasons (coming)",
-          unit: "pending v5",
-        },
-      ],
+      methods: peak5?.methods ?? [],
       athletesKey: "peakAthletes",
       defaultKey: peak5?.defaultKey,
     },
