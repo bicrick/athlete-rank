@@ -155,7 +155,7 @@ export default function App() {
         </p>
         <p className="byline">
           Analysis essay · {sportCount} sports · {athleteCount.toLocaleString()} scored careers ·
-          field dominance at {thr} SD · data bundle v4
+          field dominance at {thr} SD
         </p>
       </header>
 
@@ -190,7 +190,7 @@ export default function App() {
         </p>
       </section>
 
-      <Methods meta={meta} embedded />
+      <Methods meta={meta} />
 
       <LazyMount>
         {heavyReady && streams.length > 0 && (
@@ -218,19 +218,18 @@ export default function App() {
                   across <span className="mono">{topYears}</span> contributing seasons
                 </>
               ) : null}
-              . Career total is the active lens; Per season and Peak 5 switch on when the next data
-              bundle lands. Toggle raw vs normalized within Career total to see pool-size effects.
+              . Use the scoring control to compare the per-sport normalized ladder with the raw
+              total; truncated top pools (chess, tennis) inflate the raw numbers.
             </>
           ) : (
-            <>The headline table loads from the field-dominance export.</>
+            <>The ranking table loads from the field-dominance export.</>
           )}
         </p>
-        <p className="interim-note">{meta.headline.normNote}</p>
       </section>
 
       <Figure
         n={2}
-        caption="Headline ranking: field dominance. Career total is live; Per season and Peak 5 are wired for the next data bundle. Within Career total, normalized is the default and raw is a toggle."
+        caption="Headline ranking by field dominance. Normalized is the default; raw is available as a toggle. Tap a name to open the athlete explorer."
       >
         <RankingTable data={rankings} kind="headline" onSelect={onSelectAthlete} />
       </Figure>
@@ -308,12 +307,6 @@ export default function App() {
             <li key={c}>{c}</li>
           ))}
         </ul>
-        <p className="muted">
-          A later data bundle is planned to add time-normalized (per-season) rankings with a
-          minimum-seasons guard, peak windows (best 3 / 5 / 10), broader sport coverage, and a
-          “How robust is this?” check — the ranking figure already reserves Career total / Per
-          season / Peak 5 switches for that.
-        </p>
       </section>
 
       <LazyMount>
@@ -330,9 +323,8 @@ export default function App() {
       </LazyMount>
 
       <footer className="essay-footer">
-        Precomputed from the v4 athlete-rank site exports. Static build for GitHub Pages (
-        <span className="mono">VITE_BASE=/athlete-rank/</span>). Headline ranking is normalized
-        field dominance at threshold {thr}.
+        Precomputed from open sports archives. Headline ranking is normalized field dominance at
+        threshold {thr}.
       </footer>
     </article>
   );

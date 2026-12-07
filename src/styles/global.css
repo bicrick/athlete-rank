@@ -32,7 +32,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --measure: 42rem; /* ~680px */
-  --figure: 52rem;
+  --figure: 56.25rem; /* ~900px */
   --gutter: clamp(1rem, 4vw, 1.75rem);
 }
 
@@ -251,6 +251,99 @@ button {
   background: var(--panel);
   border: 1px solid var(--rule);
   padding: 0.9rem 1rem 1rem;
+}
+
+/* Methods toy demo sits on paper — no white card. */
+.figure__frame:has(.gap-demo) {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.methods-flow {
+  width: 100%;
+  margin: 0 0 2.75rem;
+}
+
+.methods-block h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.methods-fold {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.35rem;
+}
+
+.methods-fold summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  list-style: none;
+  color: var(--ink);
+}
+
+.methods-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.methods-fold summary::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+.methods-fold[open] summary::before {
+  content: "− ";
+}
+
+.methods-fold__body {
+  margin-top: 0.85rem;
+}
+
+.methods-fold__body p {
+  margin: 0 0 0.85rem;
+}
+
+.methods-fold__body h4 {
+  margin: 1.25rem 0 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.methods-fold__body dl {
+  margin: 1rem 0 0;
+}
+
+.methods-fold__body dt {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.7rem;
+}
+
+.methods-fold__body dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.ruth-ledger {
+  margin: 1rem 0 0;
+  overflow-x: auto;
+}
+
+.rank-fig__note {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .figure__cap {
@@ -644,10 +737,12 @@ button {
 }
 
 .gap-demo {
-  margin-top: 0.5rem;
-  padding: 0.65rem 0.7rem;
-  border: 1px dashed var(--rule);
-  background: var(--accent-soft);
+  margin: 0;
+  padding: 0.15rem 0 0.35rem;
+  border: none;
+  background: transparent;
+  max-width: 40rem;
+  margin-inline: auto;
 }
 
 .gap-demo__prompt {

@@ -1,13 +1,8 @@
+import { Figure } from "./essay/Figure";
 import type { MetaFile } from "../lib/types";
 import { GapDemo } from "./GapDemo";
 
-export function Methods({
-  meta,
-  embedded = false,
-}: {
-  meta: MetaFile;
-  embedded?: boolean;
-}) {
+export function Methods({ meta }: { meta: MetaFile }) {
   const ruth = meta.ruthSeasons ?? [];
   const ruthTotal = meta.ruthTotal ?? ruth.reduce((a, r) => a + r.margin, 0);
   const thr = meta.threshold ?? 1.5;
@@ -17,120 +12,130 @@ export function Methods({
     rows: sens.filter((r) => r.threshold === t).slice(0, 5),
   }));
 
-  const body = (
-    <>
-      <div className="methods">
-        <article className="panel explain">
-          <h3>One season on a shared ruler</h3>
-          <p>
-            You can think of our score as answering: starting from everyone else that year, how many
-            typical gaps above the pack was this athlete? Line the qualified field up on a number
-            line. The everyday spread of that bunch is the yardstick — a standard deviation, in
-            leave-one-out form so the star does not inflate the stick.
-          </p>
-          <p>
-            A season around five typical gaps clear of the pack is the sports equivalent of a
-            7&apos;6&quot; person walking into a room of average-height adults.
-          </p>
-          <GapDemo threshold={thr} />
-        </article>
+  return (
+    <div className="methods-flow" id="methods">
+      <section className="essay-section">
+        <h2>Methods</h2>
+        <p>
+          The scoring idea is simple: put every season on a shared ruler, keep only what clears a
+          high bar, and add those surplus units across a career. The sections below unpack that
+          ruler, the threshold, and the older lead-over-#2 integral.
+        </p>
+      </section>
 
-        <article className="panel explain">
-          <h3>Field dominance (the headline)</h3>
-          <p>
-            You can think of field dominance as keeping only the part of a season that sits above a
-            high bar. Each season earns{" "}
-            <span className="mono">max(0, z − {thr})</span> — how far above {thr} standard
-            deviations the athlete cleared the field — then we sum those surplus units over{" "}
-            <em>all</em> qualified seasons, not only seasons at #1. One athlete-season per sport: if
-            someone posts multiple stats or leagues in a year, we keep the best{" "}
-            <span className="mono">z</span>.
-          </p>
-          <p>
-            We count every season against the field rather than only the gap over second place so
-            overlapping stars are not scored as if they cancelled each other — the surplus above{" "}
-            {thr} SD is what matters, whether or not a peer was close.
-          </p>
-          <p>
-            The default threshold is {thr}, not 2. At 2, a typical Formula 1 champion sits near{" "}
-            <span className="mono">z ≈ 1.93</span>, so most world champions contribute nothing and
-            the sport’s normalizer collapses. At {thr}, an ordinary #1-calibre season counts as about{" "}
-            <strong>1.0</strong> on the normalized scale in nearly every sport.
-          </p>
-          <p>{meta.definition.fieldDominance}</p>
-        </article>
+      <article className="essay-section methods-block">
+        <h3>One season on a shared ruler</h3>
+        <p>
+          You can think of our score as answering: starting from everyone else that year, how many
+          typical gaps above the pack was this athlete? Line the qualified field up on a number
+          line. The everyday spread of that bunch is the yardstick — a standard deviation, in
+          leave-one-out form so the star does not inflate the stick.
+        </p>
+        <p>
+          A season around five typical gaps clear of the pack is the sports equivalent of a
+          7&apos;6&quot; person walking into a room of average-height adults.
+        </p>
+      </article>
 
-        <article className="panel explain">
-          <h3>Why we adjust for field size</h3>
-          <p>
-            In a bigger field someone will lead by more just by luck — you rolled the dice more
-            times. Our <strong>pool-adjusted</strong> peak score asks how surprising the lead is
-            given how many players there were. Roughly, <strong>0 means an ordinary league leader</strong>{" "}
-            for that field size.
-          </p>
-          <p className="muted">{meta.headline.peakNote}</p>
-        </article>
+      <Figure caption="A toy field for the scoring idea. Drag the leader: the red bar is the gap over #2; the dashed mark is the field-dominance threshold.">
+        <GapDemo threshold={thr} />
+      </Figure>
 
-        <article className="panel explain">
-          <h3>The older integral: banking the lead over #2</h3>
-          <p>
-            Each season you finish #1, measure the lead over the runner-up in those typical gaps and
-            bank it. Add every deposit across a career and you get the{" "}
-            <strong>dominance integral</strong> — useful for “most untouchable,” a different question
-            from clearance of the whole pack.
-          </p>
-          {ruth.length > 0 && (
-            <>
-              <p>
-                Babe Ruth finished #1 in {ruth.length} seasons in the current export. His banked raw
-                margins sum to <strong className="mono">{ruthTotal.toFixed(2)}</strong>
-                {meta.ruthFieldDominance != null ? (
-                  <>
-                    ; his normalized field-dominance total is{" "}
-                    <strong className="mono">{meta.ruthFieldDominance.toFixed(2)}</strong>
-                  </>
-                ) : null}
-                .
-              </p>
-              <div className="ruth-ledger">
-                <table className="cov-table">
-                  <thead>
-                    <tr>
-                      <th>Year</th>
-                      <th>Banked</th>
-                      <th>What happened</th>
+      <article className="essay-section methods-block">
+        <h3>Field dominance (the headline)</h3>
+        <p>
+          You can think of field dominance as keeping only the part of a season that sits above a
+          high bar. Each season earns{" "}
+          <span className="mono">max(0, z − {thr})</span> — how far above {thr} standard deviations
+          the athlete cleared the field — then we sum those surplus units over <em>all</em>{" "}
+          qualified seasons, not only seasons at #1. One athlete-season per sport: if someone posts
+          multiple stats or leagues in a year, we keep the best <span className="mono">z</span>.
+        </p>
+        <p>
+          We count every season against the field rather than only the gap over second place so
+          overlapping stars are not scored as if they cancelled each other — the surplus above{" "}
+          {thr} SD is what matters, whether or not a peer was close.
+        </p>
+        <p>
+          The default threshold is {thr}, not 2. At 2, a typical Formula 1 champion sits near{" "}
+          <span className="mono">z ≈ 1.93</span>, so most world champions contribute nothing and the
+          sport’s normalizer collapses. At {thr}, an ordinary #1-calibre season counts as about{" "}
+          <strong>1.0</strong> on the normalized scale in nearly every sport.
+        </p>
+        <p>{meta.definition.fieldDominance}</p>
+      </article>
+
+      <article className="essay-section methods-block">
+        <h3>Why we adjust for field size</h3>
+        <p>
+          In a bigger field someone will lead by more just by luck — you rolled the dice more times.
+          Our <strong>pool-adjusted</strong> peak score asks how surprising the lead is given how
+          many players there were. Roughly, <strong>0 means an ordinary league leader</strong> for
+          that field size.
+        </p>
+        <p className="muted">{meta.headline.peakNote}</p>
+      </article>
+
+      <article className="essay-section methods-block">
+        <h3>The older integral: banking the lead over #2</h3>
+        <p>
+          Each season you finish #1, measure the lead over the runner-up in those typical gaps and
+          bank it. Add every deposit across a career and you get the{" "}
+          <strong>dominance integral</strong> — useful for “most untouchable,” a different question
+          from clearance of the whole pack.
+        </p>
+        {ruth.length > 0 && (
+          <>
+            <p>
+              Babe Ruth finished #1 in {ruth.length} seasons in the current export. His banked raw
+              margins sum to <strong className="mono">{ruthTotal.toFixed(2)}</strong>
+              {meta.ruthFieldDominance != null ? (
+                <>
+                  ; his normalized field-dominance total is{" "}
+                  <strong className="mono">{meta.ruthFieldDominance.toFixed(2)}</strong>
+                </>
+              ) : null}
+              .
+            </p>
+            <div className="ruth-ledger">
+              <table className="cov-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Banked</th>
+                    <th>What happened</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ruth.map((r) => (
+                    <tr key={r.y}>
+                      <td className="mono">{r.y}</td>
+                      <td className="mono">{r.margin.toFixed(2)}</td>
+                      <td>{r.note}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {ruth.map((r) => (
-                      <tr key={r.y}>
-                        <td className="mono">{r.y}</td>
-                        <td className="mono">{r.margin.toFixed(2)}</td>
-                        <td>{r.note}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-        </article>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </article>
 
-        <article className="panel explain">
-          <h3>Per-sport normalized</h3>
-          <p>
-            You can think of the normalized score as rewriting every season in the currency of that
-            sport’s usual #1-calibre year. Divide each contribution by the sport’s typical leader
-            excess (or #1 gap, for the integral); a perfectly ordinary title becomes about{" "}
-            <strong>1.0</strong> everywhere.
-          </p>
-          <p>{meta.headline.normNote}</p>
-          {meta.headline.rawNote ? <p className="muted">{meta.headline.rawNote}</p> : null}
-        </article>
+      <article className="essay-section methods-block">
+        <h3>Per-sport normalized</h3>
+        <p>
+          You can think of the normalized score as rewriting every season in the currency of that
+          sport’s usual #1-calibre year. Divide each contribution by the sport’s typical leader
+          excess (or #1 gap, for the integral); a perfectly ordinary title becomes about{" "}
+          <strong>1.0</strong> everywhere.
+        </p>
+        {meta.headline.rawNote ? <p className="muted">{meta.headline.rawNote}</p> : null}
+      </article>
 
-        <details className="panel stats-fold" id="sensitivity">
-          <summary>Threshold sensitivity (methods footnote)</summary>
-          <div className="stats-fold__body">
+      <div className="essay-section">
+        <details className="methods-fold" id="sensitivity">
+          <summary>Threshold sensitivity</summary>
+          <div className="methods-fold__body">
             <p>
               Top five by normalized field dominance at three thresholds. Raising the bar rewards
               freak peaks and shrinks sports whose ordinary champions sit near 2 SD.
@@ -181,7 +186,7 @@ export function Methods({
                 <dd>{meta.definition.robust}</dd>
               </div>
             </dl>
-            <h4>Sources (from coverage export)</h4>
+            <h4>Sources</h4>
             <ul className="source-list">
               {meta.sources.slice(0, 24).map((s) => (
                 <li key={s}>{s}</li>
@@ -190,13 +195,6 @@ export function Methods({
           </div>
         </details>
       </div>
-    </>
-  );
-
-  if (embedded) return <div id="methods-body">{body}</div>;
-  return (
-    <section className="essay-section" id="methods">
-      {body}
-    </section>
+    </div>
   );
 }

@@ -23,7 +23,7 @@ export function RankingTable({
   onSelect: (name: string, id?: string) => void;
   limit?: number;
 }) {
-  const views = kind === "headline" ? headlineViews(data) : null;
+  const views = kind === "headline" ? headlineViews(data).filter((v) => v.available) : null;
   const [view, setView] = useState<RankingViewId>("career");
   const activeView = views?.find((v) => v.id === view) ?? views?.[0];
 
@@ -67,17 +67,15 @@ export function RankingTable({
 
   return (
     <div className="rank-fig">
-      {views && (
+      {views && views.length > 1 && (
         <div className="seg rank-fig__views" role="group" aria-label="Ranking lens">
           {views.map((v) => (
             <button
               key={v.id}
               type="button"
               aria-pressed={view === v.id}
-              disabled={!v.available}
-              title={v.available ? v.label : `${v.label} — coming in a later data bundle`}
+              title={v.label}
               onClick={() => {
-                if (!v.available) return;
                 setView(v.id);
                 setMethod(v.defaultKey ?? v.methods[0]?.key ?? method);
               }}
@@ -93,7 +91,7 @@ export function RankingTable({
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value)}
-            disabled={!methods.length || (kind === "headline" && !activeView?.available)}
+            disabled={!methods.length}
           >
             {methods.map((m) => (
               <option key={m.key} value={m.key}>
@@ -121,18 +119,11 @@ export function RankingTable({
         </label>
       </div>
       <p className="rank-fig__unit">{methodMeta?.unit}</p>
-      {kind === "headline" && view !== "career" && !activeView?.available && (
-        <p className="interim-note">
-          This lens lands with the next data bundle (time-normalized rates and peak
-          windows). Career total remains the headline until then.
-        </p>
-      )}
-      {kind === "headline" && view === "career" && method === "total" && (
-        <p className="interim-note">
-          Raw field dominance sums excess above {thr} SD without sport
-          normalization. Chess and tennis lead here because their pools are truncated
-          at the top (FIDE top 100; year-end Elo fields). Prefer the normalized
-          toggle for cross-sport comparison.
+      {kind === "headline" && method === "total" && (
+        <p className="rank-fig__note">
+          Raw totals sum excess above {thr} SD without sport normalization. Chess and tennis inflate
+          here because their pools are truncated at the top. Prefer normalized for cross-sport
+          comparison.
         </p>
       )}
       <div className="table-scroll">
@@ -180,13 +171,7 @@ export function RankingTable({
           </tbody>
         </table>
       </div>
-      {!rows.length && (
-        <p className="empty">
-          {kind === "headline" && !activeView?.available
-            ? "This ranking lens is not in the current data bundle yet."
-            : "No athletes match those filters."}
-        </p>
-      )}
+      {!rows.length && <p className="empty">No athletes match those filters.</p>}
     </div>
   );
 }

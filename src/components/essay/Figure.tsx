@@ -5,7 +5,7 @@ export function Figure({
   caption,
   children,
 }: {
-  n: number;
+  n?: number;
   caption: string;
   children: ReactNode;
 }) {
@@ -13,7 +13,13 @@ export function Figure({
     <figure className="figure">
       <div className="figure__frame">{children}</div>
       <figcaption className="figure__cap">
-        <span className="figure__n">Figure {n}.</span> {caption}
+        {n != null ? (
+          <>
+            <span className="figure__n">Figure {n}.</span> {caption}
+          </>
+        ) : (
+          caption
+        )}
       </figcaption>
     </figure>
   );

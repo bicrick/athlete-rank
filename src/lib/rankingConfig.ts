@@ -53,7 +53,7 @@ export function untouchableMethods(data: RankingsFile): RankMethodOption[] {
   );
 }
 
-/** Build Career / Per season / Peak 5 controls; unavailable views stay visible but disabled. */
+/** Build Career / Per season / Peak 5 descriptors; UI shows only available views. */
 export function headlineViews(data: RankingsFile): RankingViewOption[] {
   const careerMethods =
     data.rankingViews?.career?.methods ?? headlineMethods(data);
