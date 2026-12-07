@@ -1,20 +1,16 @@
 #!/usr/bin/env python3
-"""Build public/data JSON from athlete-rank v3 site exports + seasons."""
+"""Build public/data JSON from athlete-rank v4 site exports."""
 from __future__ import annotations
 
-import csv
 import json
 import re
-from collections import defaultdict
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = Path("/tmp/site-v3/results/site")
-if not (SITE / "dominance_integral.json").exists():
+SITE = Path("/tmp/site-v4/results/site")
+if not (SITE / "field_dominance.json").exists():
     SITE = ROOT / "raw-source" / "results" / "site"
-SEASONS = Path("/tmp/seasons-v3/results/seasons")
-if not SEASONS.exists():
-    SEASONS = ROOT / "raw-source" / "seasons"
 OUT = ROOT / "public" / "data"
 
 SPORT_LABEL = {
@@ -27,7 +23,6 @@ SPORT_LABEL = {
 
 TOP_ATHLETES_DETAIL = 100
 RACE_N = 18
-CAP_SEASON_DOTS = 18
 
 
 def label(sport: str) -> str:
@@ -47,7 +42,6 @@ def write_json(path: Path, obj) -> None:
 
 
 def clean(x):
-    """JSON-safe number: None for missing/NaN/Inf."""
     if x is None or x == "":
         return None
     try:
@@ -64,14 +58,68 @@ def r2(x):
     return None if v is None else round(v, 2)
 
 
+def r4(x):
+    v = clean(x)
+    return None if v is None else round(v, 4)
+
+
+def find_athlete(rows, *needles: str):
+    for a in rows:
+        name = a.get("athlete") or a.get("name") or ""
+        if all(n.lower() in name.lower() for n in needles):
+            return a
+    return None
+
+
 def main() -> None:
-    print("Preparing v3 static data from", SITE)
+    print("Preparing v4 static data from", SITE)
+    if OUT.exists():
+        shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
 
+    fd = json.loads((SITE / "field_dominance.json").read_text())
     integral = json.loads((SITE / "dominance_integral.json").read_text())
-    athletes = []
+    sensitivity = json.loads((SITE / "field_dominance_sensitivity.json").read_text())
+    fd_cum = json.loads((SITE / "field_dominance_cumulative.json").read_text())
+    fd_seasons = json.loads((SITE / "field_dominance_seasons.json").read_text())
+    integ_cum = json.loads((SITE / "cumulative.json").read_text())
+    margins = json.loads((SITE / "season_leader_margins.json").read_text())
+    peaks = json.loads((SITE / "peak_seasons.json").read_text())
+    lines = json.loads((SITE / "number_lines.json").read_text())
+    coverage = json.loads((SITE / "coverage.json").read_text())
+
+    threshold = float(fd[0].get("threshold") or 1.5)
+
+    headline_athletes = []
+    for a in fd:
+        headline_athletes.append(
+            {
+                "id": a["leader_id"],
+                "name": a["athlete"],
+                "sport": label(a["sport"]),
+                "family": a.get("fam") or a["sport"],
+                "years": int(a["seasons"]),
+                "seasons_qualified": int(a.get("seasons_qualified") or a["seasons"]),
+                "first": int(a["first"]),
+                "last": int(a["last"]),
+                "total": r2(a["total"]),
+                "mean": r2(a["mean"]),
+                "total_norm": r2(a["total_norm"]),
+                "mean_norm": r2(a.get("mean_norm")),
+                "total_robust": r2(a["total"]),
+                "total_robust_norm": r2(a["total_norm"]),
+                "streams": a.get("streams") or "",
+                "rank_total": a.get("rank_total"),
+                "rank_total_norm": a.get("rank_total_norm"),
+                "peak_season": a.get("peak_season"),
+                "peak_z": r2(a.get("peak_z")),
+                "threshold": threshold,
+            }
+        )
+
+    untouchable_athletes = []
     for a in integral:
-        athletes.append(
+        untouchable_athletes.append(
             {
                 "id": a["leader_id"],
                 "name": a["athlete"],
@@ -85,45 +133,62 @@ def main() -> None:
                 "total_robust": r2(a["total_robust"]),
                 "total_norm": r2(a["total_norm"]),
                 "total_robust_norm": r2(a["total_robust_norm"]),
-                "streams": a.get("streams", ""),
+                "streams": a.get("streams") or "",
                 "rank_total": a.get("rank_total"),
                 "rank_total_norm": a.get("rank_total_norm"),
             }
         )
 
-    sports = sorted({a["sport"] for a in athletes})
+    sports = sorted({a["sport"] for a in headline_athletes})
     write_json(
         OUT / "rankings.json",
         {
+            "schemaVersion": "v4",
             "defaultMethod": "total_norm",
-            "methods": [
+            "fieldDominanceDefault": "total_norm",
+            "fieldDominanceThreshold": threshold,
+            "fieldDominanceMethods": [
                 {
                     "key": "total_norm",
                     "label": "Per-sport normalized (headline)",
-                    "unit": "typical #1 years",
+                    "unit": f"typical #1-calibre seasons · max(0, z − {threshold:g})",
                 },
                 {
                     "key": "total",
-                    "label": "Raw dominance integral",
+                    "label": "Raw field dominance",
+                    "unit": f"sum max(0, z − {threshold:g}) · chess/tennis inflate pools",
+                },
+            ],
+            "methods": [
+                {
+                    "key": "total_norm",
+                    "label": "Per-sport normalized integral",
+                    "unit": "typical #1 gap years",
+                },
+                {
+                    "key": "total",
+                    "label": "Raw gap-over-#2 integral",
                     "unit": "SD · seasons at #1",
                 },
                 {
                     "key": "total_robust",
                     "label": "Robust (MAD) integral",
-                    "unit": "robust SD · seasons",
+                    "unit": "robust SD · seasons at #1",
                 },
                 {
                     "key": "total_robust_norm",
-                    "label": "Robust + normalized",
+                    "label": "Robust + normalized integral",
                     "unit": "typical robust #1 years",
                 },
             ],
-            "athletes": sorted(athletes, key=lambda r: -r["total_norm"]),
+            "athletes": sorted(headline_athletes, key=lambda r: -r["total_norm"]),
+            "untouchableAthletes": sorted(
+                untouchable_athletes, key=lambda r: -r["total_norm"]
+            ),
             "sports": sports,
         },
     )
 
-    peaks = json.loads((SITE / "peak_seasons.json").read_text())
     peak_rows = []
     for p in peaks:
         peak_rows.append(
@@ -147,29 +212,26 @@ def main() -> None:
         )
     write_json(OUT / "peaks.json", {"primary": peak_rows})
 
-    # Race / cumulative — prefer total_norm points
-    cum = json.loads((SITE / "cumulative.json").read_text())
-    by_id = {a["id"]: a for a in athletes}
-    # Order race series by total_norm among cumulative athletes, plus headline names
+    # Field-dominance race
     want_names = {
-        "Babe Ruth",
-        "Barry Bonds",
-        "Rogers Hornsby",
-        "Wayne Gretzky",
-        "Garry Kasparov",
-        "Usain Bolt",
-        "Ted Williams",
-        "Serena Williams",
-        "Tiger Woods",
-        "Pedro Martinez",
-        "Magnus Carlsen",
-        "Kareem Abdul-Jabbar",
-        "Michael Schumacher",
-        "Lionel Messi",
+        a["name"] for a in sorted(headline_athletes, key=lambda x: -x["total_norm"])[:12]
     }
+    want_names.update(
+        {
+            "Lionel Messi",
+            "Cristiano Ronaldo",
+            "Roger Federer",
+            "Rafael Nadal",
+            "Larry Bird",
+            "Magic Johnson",
+            "Tiger Woods",
+            "Serena Williams",
+        }
+    )
+    by_fd = {a["id"]: a for a in headline_athletes}
     series = []
-    for c in cum:
-        ath = by_id.get(c["leader_id"])
+    for c in fd_cum:
+        ath = by_fd.get(c["leader_id"])
         pts_norm = list(zip(c["seasons"], c["total_norm"]))
         pts_raw = list(zip(c["seasons"], c["total"]))
         series.append(
@@ -177,17 +239,45 @@ def main() -> None:
                 "id": c["leader_id"],
                 "name": c["athlete"],
                 "sport": label(c["sport"]),
-                "total": ath["total_norm"] if ath else pts_norm[-1][1],
-                "total_raw": ath["total"] if ath else pts_raw[-1][1],
+                "total": ath["total_norm"] if ath else r2(pts_norm[-1][1]),
+                "total_raw": ath["total"] if ath else r2(pts_raw[-1][1]),
                 "pts": [[int(y), r2(v)] for y, v in pts_norm],
                 "pts_raw": [[int(y), r2(v)] for y, v in pts_raw],
                 "priority": 0 if c["athlete"] in want_names else 1,
             }
         )
     series.sort(key=lambda s: (s["priority"], -s["total"]))
-    write_json(OUT / "race.json", {"series": series[:RACE_N], "metric": "total_norm"})
+    write_json(
+        OUT / "race.json",
+        {
+            "series": series[:RACE_N],
+            "metric": "total_norm",
+            "kind": "field_dominance",
+            "threshold": threshold,
+        },
+    )
 
-    margins = json.loads((SITE / "season_leader_margins.json").read_text())
+    # Untouchable race from integral cumulative
+    by_int = {a["id"]: a for a in untouchable_athletes}
+    integ_series = []
+    for c in integ_cum:
+        ath = by_int.get(c["leader_id"])
+        pts_norm = list(zip(c["seasons"], c["total_norm"]))
+        integ_series.append(
+            {
+                "id": c["leader_id"],
+                "name": c["athlete"],
+                "sport": label(c["sport"]),
+                "total": ath["total_norm"] if ath else r2(pts_norm[-1][1]),
+                "pts": [[int(y), r2(v)] for y, v in pts_norm],
+            }
+        )
+    integ_series.sort(key=lambda s: -s["total"])
+    write_json(
+        OUT / "race-untouchable.json",
+        {"series": integ_series[:RACE_N], "metric": "total_norm", "kind": "integral"},
+    )
+
     write_json(
         OUT / "margins.json",
         {
@@ -208,8 +298,29 @@ def main() -> None:
         },
     )
 
-    # Number lines: split provided streams for lazy load
-    lines = json.loads((SITE / "number_lines.json").read_text())
+    write_json(
+        OUT / "sensitivity.json",
+        {
+            "threshold": threshold,
+            "rows": [
+                {
+                    "threshold": float(r["threshold"]),
+                    "version": r["version"],
+                    "rank": int(r["rank"]),
+                    "athlete": r["athlete"],
+                    "sport": label(r["sport"]),
+                    "fam": r.get("fam") or r["sport"],
+                    "seasons": int(r["seasons"]),
+                    "total": r2(r["total"]),
+                    "total_norm": r2(r["total_norm"]),
+                    "peak_season": r.get("peak_season"),
+                    "peak_z": r2(r.get("peak_z")),
+                }
+                for r in sensitivity
+            ],
+        },
+    )
+
     catalog = []
     for stream in lines:
         slug = slugify_id(f"{stream['stream']}_{stream.get('league') or 'all'}").lower()
@@ -262,7 +373,6 @@ def main() -> None:
                 "nYears": len(seasons),
             }
         )
-    # Prefer primary modern leagues early in the catalog
     priority = [
         "Baseball batting (OPS+) · AL",
         "Baseball batting (OPS+) · NL",
@@ -287,8 +397,6 @@ def main() -> None:
     )
     write_json(OUT / "streams.json", {"streams": catalog})
 
-    # Coverage
-    coverage = json.loads((SITE / "coverage.json").read_text())
     cov_rows = [
         {
             "sport": label(c["sport"]),
@@ -314,97 +422,70 @@ def main() -> None:
                 "No track & field field events; track season bests only 2001–2023.",
                 "PGA Tour 2009 missing (no archived scoring-average snapshot).",
                 "No LPGA and no women’s chess lists in this extract.",
-                "Chess uses the top-100 active FIDE pool — raw leader margins run large; headline ranking is per-sport normalized for that reason.",
+                "Chess uses the top-100 active FIDE pool — raw field-dominance totals run large; the headline uses per-sport normalization.",
             ],
         },
     )
 
-    # Athlete detail careers from season CSVs for top athletes
-    want_ids = {a["id"] for a in sorted(athletes, key=lambda x: -x["total_norm"])[:TOP_ATHLETES_DETAIL]}
-    for name in ("Tiger Woods", "Garry Kasparov", "Magnus Carlsen", "Babe Ruth", "Usain Bolt"):
-        for a in athletes:
-            if a["name"] == name:
-                want_ids.add(a["id"])
+    # Athlete explorer from field_dominance_seasons (top 100) + integral cum for overlay
+    seasons_by_id = {a["leader_id"]: a for a in fd_seasons}
+    integ_cum_by_id = {c["leader_id"]: c for c in integ_cum}
+    fd_cum_by_id = {c["leader_id"]: c for c in fd_cum}
 
-    # Map leader_id sport|id -> seasons file rows
-    # seasons CSVs have athlete_id; leader_id is sport|athlete_id
-    careers: dict[str, dict] = defaultdict(lambda: {"seasons": [], "name": None, "sport": None})
-    id_to_file = {}
-    for a in athletes:
-        if a["id"] in want_ids:
-            id_to_file[a["id"]] = slugify_id(a["id"])
-
-    season_files = {
-        "mlb.csv": None,
-        "nba.csv": None,
-        "nhl.csv": None,
-        "nfl.csv": None,
-        "soccer.csv": None,
-        "golf.csv": None,
-        "tennis_atp.csv": None,
-        "tennis_wta.csv": None,
-        "track.csv": None,
-        "cricket.csv": None,
-        "chess.csv": None,
-        "f1.csv": None,
-        "wnba.csv": None,
-    }
-    for fname in season_files:
-        path = SEASONS / fname
-        if not path.exists():
-            continue
-        with open(path) as f:
-            for row in csv.DictReader(f):
-                aid = f"{row['sport']}|{row['athlete_id']}"
-                if aid not in want_ids:
-                    # also try label-normalized sport mismatch — skip
-                    continue
-                try:
-                    season = int(float(row["season"]))
-                except ValueError:
-                    continue
-                careers[aid]["name"] = row["athlete"]
-                careers[aid]["sport"] = label(row["sport"])
-                careers[aid]["seasons"].append(
-                    {
-                        "y": season,
-                        "stream": row["metric"][:48],
-                        "slug": "",
-                        "v": r2(row["value"]),
-                        "z": r2(row["z"]),
-                        "z_adj": r2(row["z_adj"]),
-                        "rank": int(float(row["season_rank"])),
-                        "N": int(float(row["N"])),
-                        "league": row.get("league") or "",
-                    }
-                )
-
-    # cum from margins
-    by_leader = defaultdict(list)
-    for m in margins:
-        by_leader[m["leader_id"]].append(m)
+    top_ids = [
+        a["id"] for a in sorted(headline_athletes, key=lambda x: -x["total_norm"])[:TOP_ATHLETES_DETAIL]
+    ]
+    for name in (
+        "Tiger Woods",
+        "Cristiano Ronaldo",
+        "Lionel Messi",
+        "Roger Federer",
+        "Rafael Nadal",
+        "Larry Bird",
+        "Magic Johnson",
+        "Serena Williams",
+    ):
+        hit = next((a for a in headline_athletes if a["name"] == name), None)
+        if hit:
+            top_ids.append(hit["id"])
+    top_ids = list(dict.fromkeys(top_ids))
 
     index = []
-    for aid in sorted(want_ids):
-        integ = by_id.get(aid)
-        c = careers.get(aid)
-        if integ is None:
+    for aid in top_ids:
+        ath = by_fd.get(aid)
+        if not ath:
             continue
-        seasons = sorted(c["seasons"], key=lambda s: (s["y"], s["stream"])) if c else []
-        ys = defaultdict(float)
-        for m in by_leader.get(aid, []):
-            ys[int(m["season"])] += float(m["margin_norm"])
-        running = 0.0
-        cum_pts = []
-        for y in sorted(ys):
-            running += ys[y]
-            cum_pts.append([y, r2(running)])
+        detail = seasons_by_id.get(aid)
+        seasons = []
+        if detail:
+            for s in detail["seasons"]:
+                seasons.append(
+                    {
+                        "y": int(s["season"]),
+                        "stream": s.get("stream") or "",
+                        "slug": "",
+                        "v": r2(s.get("value")),
+                        "z": r2(s.get("z")),
+                        "z_adj": r2(s.get("z")),
+                        "rank": int(float(s["season_rank"])) if s.get("season_rank") is not None else None,
+                        "N": int(s["N"]) if s.get("N") is not None else None,
+                        "league": s.get("league") or "",
+                        "excess": r2(s.get("excess")),
+                        "excess_norm": r2(s.get("excess_norm")),
+                    }
+                )
+        fc = fd_cum_by_id.get(aid)
+        if fc:
+            cum_pts = [[int(y), r2(v)] for y, v in zip(fc["seasons"], fc["total_norm"])]
+        else:
+            cum_pts = []
         file_slug = slugify_id(aid)
         payload = {
             "id": aid,
-            "name": integ["name"],
-            "sport": integ["sport"],
-            "integral": integ,
+            "name": ath["name"],
+            "sport": ath["sport"],
+            "integral": by_int.get(aid),
+            "fieldDominance": ath,
             "seasons": seasons,
             "cum": cum_pts,
         }
@@ -413,10 +494,10 @@ def main() -> None:
             {
                 "id": aid,
                 "file": file_slug,
-                "name": integ["name"],
-                "sport": integ["sport"],
-                "total": integ["total_norm"],
-                "years": integ["years"],
+                "name": ath["name"],
+                "sport": ath["sport"],
+                "total": ath["total_norm"],
+                "years": ath["years"],
             }
         )
     write_json(
@@ -424,18 +505,77 @@ def main() -> None:
         {"athletes": sorted(index, key=lambda a: -a["total"])},
     )
 
-    # Meta / methods headline
-    norm_top = sorted(athletes, key=lambda a: -a["total_norm"])[:10]
-    raw_top = sorted(athletes, key=lambda a: -a["total"])[:5]
+    # Rival pairs for essay copy (ranks from data)
+    def pair(names_a, names_b, label_pair):
+        a_fd = find_athlete(fd, *names_a)
+        b_fd = find_athlete(fd, *names_b)
+        a_int = find_athlete(integral, *names_a)
+        b_int = find_athlete(integral, *names_b)
+        if not a_fd or not b_fd:
+            return None
+        return {
+            "label": label_pair,
+            "a": {
+                "name": a_fd["athlete"],
+                "sport": label(a_fd["sport"]),
+                "fdRank": a_fd["rank_total_norm"],
+                "fdNorm": r2(a_fd["total_norm"]),
+                "integralRank": a_int.get("rank_total_norm") if a_int else None,
+                "integralNorm": r2(a_int["total_norm"]) if a_int else None,
+            },
+            "b": {
+                "name": b_fd["athlete"],
+                "sport": label(b_fd["sport"]),
+                "fdRank": b_fd["rank_total_norm"],
+                "fdNorm": r2(b_fd["total_norm"]),
+                "integralRank": b_int.get("rank_total_norm") if b_int else None,
+                "integralNorm": r2(b_int["total_norm"]) if b_int else None,
+            },
+        }
+
+    rivals = [
+        p
+        for p in [
+            pair(["Lionel Messi"], ["Cristiano Ronaldo"], "Messi / Ronaldo"),
+            pair(["Roger Federer"], ["Rafael Nadal"], "Federer / Nadal"),
+            pair(["Larry Bird"], ["Magic Johnson"], "Bird / Magic"),
+        ]
+        if p
+    ]
+
+    norm_top = sorted(headline_athletes, key=lambda a: -a["total_norm"])[:10]
+    raw_top = sorted(headline_athletes, key=lambda a: -a["total"])[:5]
+    integ_norm_top = sorted(untouchable_athletes, key=lambda a: -a["total_norm"])[:10]
+
+    ruth_fd = find_athlete(fd, "Babe Ruth")
+    ruth_margins = sorted(
+        [x for x in margins if x["leader"] == "Babe Ruth"],
+        key=lambda x: x["season"],
+    )
+
+    # Sensitivity snippet for methods footnote
+    sens_norm = [
+        r
+        for r in sensitivity
+        if r["version"] == "norm" and float(r["threshold"]) in (1.5, 2.0, 2.5)
+    ]
+
     write_json(
         OUT / "meta.json",
         {
             "title": "The Most Dominant Athletes of All Time, by the Numbers",
             "headlineMetric": "total_norm",
+            "schemaVersion": "v4",
+            "threshold": threshold,
             "definition": {
+                "fieldDominance": (
+                    f"Field dominance = sum over all qualified seasons of max(0, z − {threshold:g}), "
+                    "one best-z athlete-season per sport per year. Normalized divides each season excess "
+                    "by that sport family’s typical #1 excess so an ordinary #1-calibre season ≈ 1.0."
+                ),
                 "integral": "Career dominance integral = sum over seasons at #1 of (leader − runner-up) in leave-one-out field SDs.",
-                "normalized": "Per-sport normalized divides each season margin by that sport family’s mean leader margin (sport_normalizers.csv), so a typical #1 year ≈ 1.0. Headline ranking uses this because truncated top pools (e.g. chess top-100) inflate raw margins.",
-                "robust": "Robust version uses MAD (median absolute deviation × 1.4826) instead of SD.",
+                "normalized": "Per-sport normalized divides each season contribution by the sport family’s typical #1 contribution.",
+                "robust": "Robust integral version uses MAD (median absolute deviation × 1.4826) instead of SD.",
                 "peak": "Single-season peak uses leave-one-out z with Box-Cox shape correction, then pool-size adjustment z_adj = Φ⁻¹((1−p)^(N−1)).",
             },
             "coverage": [
@@ -451,60 +591,78 @@ def main() -> None:
                 if c["in_integral"]
             ][:40],
             "caveats": [
-                "Headline ranking is per-sport normalized; chess raw margins run large because the pool is the top 100 active players.",
-                "Golf scoring average from 1980 (Tiger’s peak included); PGA 2009 missing.",
+                "Headline is field dominance (normalized) at threshold 1.5; raw totals are inflated by chess and tennis pool size.",
+                "Golf scoring average from 1980; PGA 2009 missing.",
                 "Soccer Big-5 from 1992 (EPL) / 2000+ elsewhere; NFL from 1970; tennis 1970–2025; F1 1950–2025; chess FIDE 1970–2025; WNBA 1997–2025.",
                 "Baseball includes Negro major leagues and 19th-century leagues (1876+).",
                 "Track season bests 2001–2023 only; no swimming or field events; no LPGA or women’s chess.",
                 "Tennis Elo is year-end and does not decay inactive rankings.",
+                "One athlete-season per sport: best z wins when a player has multiple stats or leagues that year.",
             ],
             "sources": sorted({c["source"] for c in cov_rows if c["source"]}),
+            "rivals": rivals,
+            "sensitivity": [
+                {
+                    "threshold": float(r["threshold"]),
+                    "rank": int(r["rank"]),
+                    "athlete": r["athlete"],
+                    "sport": label(r["sport"]),
+                    "total_norm": r2(r["total_norm"]),
+                    "peak_z": r2(r.get("peak_z")),
+                }
+                for r in sorted(
+                    sens_norm, key=lambda r: (float(r["threshold"]), int(r["rank"]))
+                )
+                if int(r["rank"]) <= 5
+            ],
             "headline": {
                 "integralTop": [
                     [a["name"], a["total_norm"], a["years"]] for a in norm_top
                 ],
-                "rawNote": f"Raw integral is led by {raw_top[0]['name']} ({raw_top[0]['total']:.2f}); normalized is the site default.",
-                "normNote": "Per-sport normalized is the headline: Ruth 31.0, Bonds 27.7, Hornsby 25.6, Gretzky 25.1, Kasparov 24.6, Bolt 22.9, Ted Williams 21.0, Serena 19.3, Tiger 19.0, Pedro 16.5.",
+                "rawNote": (
+                    f"Raw field dominance is led by {raw_top[0]['name']} "
+                    f"({raw_top[0]['total']:.2f}); chess and tennis dominate raw totals because "
+                    "of truncated top pools. Normalized is the site default."
+                ),
+                "normNote": (
+                    "Normalized field dominance (threshold "
+                    f"{threshold:g}): "
+                    + ", ".join(
+                        f"{a['name']} {a['total_norm']:.1f}" for a in norm_top
+                    )
+                    + "."
+                ),
+                "untouchableNote": (
+                    "Gap-over-#2 integral (normalized): "
+                    + ", ".join(
+                        f"{a['name']} {a['total_norm']:.1f}" for a in integ_norm_top[:8]
+                    )
+                    + "."
+                ),
                 "peakNote": "Peak seasons still use pool-adjusted z; Bradman remains robust across methods.",
             },
-            "ruthTotal": 14.34,
+            "ruthTotal": r2(sum(float(m["margin"]) for m in ruth_margins)),
+            "ruthFieldDominance": r2(ruth_fd["total_norm"]) if ruth_fd else None,
             "ruthSeasons": [
                 {
                     "y": int(m["season"]),
                     "margin": round(float(m["margin"]), 3),
                     "note": f"{m['stream']} — over {m['runner']}",
                 }
-                for m in sorted(
-                    [x for x in margins if x["leader"] == "Babe Ruth"],
-                    key=lambda x: x["season"],
-                )
+                for m in ruth_margins
             ],
         },
     )
 
-    # Refresh raw-source site mirror (trimmed)
+    # Keep raw-source site mirror current
     dest = ROOT / "raw-source" / "results" / "site"
-    dest.mkdir(parents=True, exist_ok=True)
-    for name in [
-        "dominance_integral.json",
-        "dominance_integral.csv",
-        "season_leader_margins.json",
-        "season_leader_margins.csv",
-        "cumulative.json",
-        "number_lines.json",
-        "peak_seasons.json",
-        "peak_seasons.csv",
-        "coverage.json",
-        "coverage.csv",
-        "coverage_primary.csv",
-        "sport_normalizers.csv",
-        "best_per_sport.json",
-        "leaderboards.json",
-    ]:
-        src = SITE / name
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(SITE, dest)
+    for name in ("README.md", "SCHEMA.md"):
+        src = SITE.parents[1] / name
         if src.exists():
-            (dest / name).write_bytes(src.read_bytes())
-    (ROOT / "raw-source" / "README.md").write_text((SITE.parents[1] / "README.md").read_text())
+            (ROOT / "raw-source" / name).write_text(src.read_text())
     print("Done.")
 
 

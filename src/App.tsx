@@ -3,13 +3,21 @@ import { Figure } from "./components/essay/Figure";
 import { RankingTable } from "./components/essay/RankingTable";
 import { LazyMount } from "./components/LazyMount";
 import { Methods } from "./components/Methods";
-import { loadCoverage, loadMeta, loadRace, loadRankings, loadStreamsCatalog, loadAthleteIndex } from "./lib/data";
+import {
+  loadAthleteIndex,
+  loadCoverage,
+  loadMeta,
+  loadRace,
+  loadRankings,
+  loadStreamsCatalog,
+} from "./lib/data";
 import type {
   AthleteIndexRow,
   CoverageFile,
   MetaFile,
   RaceSeries,
   RankingsFile,
+  RivalPair,
   StreamCatalogItem,
 } from "./lib/types";
 
@@ -28,6 +36,31 @@ const Coverage = lazy(() =>
 
 function FigureFallback() {
   return <p className="muted figure-loading">Loading figure…</p>;
+}
+
+function RivalBlock({ pair }: { pair: RivalPair }) {
+  const jump = (from: number | null, to: number) =>
+    from != null ? (
+      <>
+        from <span className="mono">#{from}</span> on the gap integral to{" "}
+        <span className="mono">#{to}</span> under field dominance
+      </>
+    ) : (
+      <>
+        to <span className="mono">#{to}</span> under field dominance (no #1-gap seasons large enough
+        to place on the older ladder)
+      </>
+    );
+
+  return (
+    <p>
+      <strong>{pair.label}.</strong> {pair.a.name} sits at{" "}
+      <span className="mono">#{pair.a.fdRank}</span> normalized field dominance (
+      <span className="mono">{pair.a.fdNorm.toFixed(1)}</span>
+      ). {pair.b.name} moves {jump(pair.b.integralRank, pair.b.fdRank)} — both clear the field;
+      scoring only the gap between them had buried the second great.
+    </p>
+  );
 }
 
 export default function App() {
@@ -54,12 +87,7 @@ export default function App() {
     if (!rankings || !meta) return;
     let cancelled = false;
     const loadHeavy = () => {
-      Promise.all([
-        loadStreamsCatalog(),
-        loadRace(),
-        loadAthleteIndex(),
-        loadCoverage(),
-      ])
+      Promise.all([loadStreamsCatalog(), loadRace(), loadAthleteIndex(), loadCoverage()])
         .then(([s, raceFile, a, cov]) => {
           if (cancelled) return;
           setStreams(s.streams);
@@ -110,12 +138,14 @@ export default function App() {
     );
   }
 
+  const thr = meta.threshold ?? rankings.fieldDominanceThreshold ?? 1.5;
   const topNorm = meta.headline.integralTop;
   const topName = topNorm[0]?.[0];
   const topScore = topNorm[0]?.[1];
   const topYears = topNorm[0]?.[2];
   const athleteCount = rankings.athletes.length;
   const sportCount = rankings.sports.length;
+  const rivals = meta.rivals ?? [];
 
   return (
     <article className="essay" id="top">
@@ -155,7 +185,7 @@ export default function App() {
         </p>
         <p className="byline">
           Analysis essay · {sportCount} sports · {athleteCount.toLocaleString()} scored careers ·
-          data bundle v3 (field-dominance swap ready)
+          field dominance at {thr} SD · data bundle v4
         </p>
       </header>
 
@@ -177,12 +207,10 @@ export default function App() {
           <cite>The motivation for field dominance</cite>
         </blockquote>
         <p>
-          So the headline metric is shifting. Instead of banking only the lead over #2 in seasons
-          finished first, we credit every season an athlete clears a high bar against the whole
-          field — how far above two standard deviations they stood, leave-one-out — and sum that
-          surplus across a career. Until the v4 field-dominance files land, the interactive ranking
-          below uses the current per-sport normalized ladder as a stand-in, with the old gap
-          integral preserved as a secondary section.
+          So the headline metric credits every season an athlete clears a high bar against the whole
+          field — how far above {thr} standard deviations they stood, leave-one-out — and sums that
+          surplus across a career. The older gap-over-#2 integral stays as a secondary section: useful
+          for “most untouchable,” wrong as a cross-era greatness ladder when two greats overlap.
         </p>
       </section>
 
@@ -195,10 +223,10 @@ export default function App() {
           inflate the measuring stick and then look ordinary against it.
         </p>
         <p>
-          Field dominance, in plain language, keeps only the part of that lead that sits above a
-          high threshold — two standard deviations clear of the pack — and adds those surplus units
-          across <em>all</em> seasons, not just seasons at #1. A per-sport normalized version keeps
-          truncated top pools (chess’s top 100, for example) from drowning out other sports.
+          Field dominance keeps only the part of that lead above {thr} SD and adds those surplus
+          units across <em>all</em> qualified seasons — one best-z season per sport per year — then
+          divides by each sport’s typical #1 excess so an ordinary championship year is about 1.0
+          everywhere.
         </p>
       </section>
 
@@ -222,35 +250,27 @@ export default function App() {
         <p>
           {topName != null && topScore != null ? (
             <>
-              On the interim headline ladder (per-sport normalized gap integral), {topName} leads at{" "}
+              On normalized field dominance (threshold {thr}), {topName} leads at{" "}
               <span className="mono">{topScore.toFixed(1)}</span>
               {topYears != null ? (
                 <>
                   {" "}
-                  across <span className="mono">{topYears}</span> seasons at #1
+                  across <span className="mono">{topYears}</span> contributing seasons
                 </>
               ) : null}
-              . That table will swap to field-dominance totals —{" "}
-              <span className="mono">sum max(0, z − 2)</span> over all seasons, plus a per-sport
-              normalized twin — when the v4 bundle arrives. Numbers below are loaded from data, not
-              hard-coded into the prose.
+              . Toggle to raw to see how chess and tennis climb when truncated top pools are not
+              re-scaled — then switch back for the cross-sport ladder.
             </>
           ) : (
-            <>
-              The headline table loads from the rankings export. When field-dominance files ship, this
-              slot swaps without rewriting the essay shell.
-            </>
+            <>The headline table loads from the field-dominance export.</>
           )}
         </p>
-        <p className="interim-note">
-          Interim headline uses <span className="mono">{meta.headlineMetric ?? "total_norm"}</span>.{" "}
-          {meta.headline.normNote}
-        </p>
+        <p className="interim-note">{meta.headline.normNote}</p>
       </section>
 
       <Figure
         n={2}
-        caption="Headline ranking. Toggle scoring and sport; tap a name to open the athlete explorer below. Designed to accept field-dominance method keys from the next data bundle."
+        caption="Headline ranking: field dominance. Default scoring is per-sport normalized; raw is available as a toggle with a note on pool-size inflation. Tap a name to open the athlete explorer."
       >
         <RankingTable data={rankings} kind="headline" onSelect={onSelectAthlete} />
       </Figure>
@@ -259,14 +279,16 @@ export default function App() {
         <h2>Two greats at once</h2>
         <p>
           The gap-over-second-place integral answers a different question: how untouchable was the
-          champion relative to the nearest rival? That is interesting — and it is still in the data
-          — but it punishes eras with two outliers. Field dominance asks whether each athlete cleared
-          the field, not whether they cleared each other.
+          champion relative to the nearest rival? That punishes eras with two outliers. Field
+          dominance asks whether each athlete cleared the field, not whether they cleared each
+          other.
         </p>
+        {rivals.map((pair) => (
+          <RivalBlock key={pair.label} pair={pair} />
+        ))}
         <p>
-          Scrub the number lines above for seasons where the gold and cinder dots both sit far to
-          the right of zero. Those are the years the older metric under-credits: both athletes were
-          historically good; only one banked a large deposit.
+          Scrub the number lines for seasons where gold and cinder both sit far right of zero —
+          those are the years the older metric under-credits.
         </p>
       </section>
 
@@ -278,12 +300,16 @@ export default function App() {
           the same idea. Use it when you care about separation from the runner-up, not clearance of
           the whole pack.
         </p>
-        {meta.headline.rawNote ? <p className="muted">{meta.headline.rawNote}</p> : null}
+        {meta.headline.untouchableNote ? (
+          <p className="muted">{meta.headline.untouchableNote}</p>
+        ) : meta.headline.rawNote ? (
+          <p className="muted">{meta.headline.rawNote}</p>
+        ) : null}
       </section>
 
       <Figure
         n={3}
-        caption="Gap-over-#2 integral (untouchable). Same athlete list, methods limited to the classical dominance totals."
+        caption="Gap-over-#2 integral (untouchable). Same controls, athletes limited to seasons banked at #1."
       >
         <RankingTable data={rankings} kind="untouchable" onSelect={onSelectAthlete} limit={25} />
       </Figure>
@@ -292,7 +318,7 @@ export default function App() {
         {heavyReady && race.length > 0 && (
           <Figure
             n={4}
-            caption="Cumulative gap integral over calendar time. Play or scrub; toggle careers in the legend. This figure tracks the untouchable metric as it stacks season by season."
+            caption="Cumulative normalized field dominance over calendar time. Play or scrub; toggle careers in the legend."
           >
             <Suspense fallback={<FigureFallback />}>
               <RaceChart series={race} embedded />
@@ -305,7 +331,8 @@ export default function App() {
         <h2>Follow one career</h2>
         <p>
           The explorer below is a figure, not a dashboard: open any athlete from the tables, compare
-          a few overlays, and read season-by-season field position on the same ruler.
+          a few overlays, and read season-by-season field position — including the excess above{" "}
+          {thr} SD that feeds the headline total.
         </p>
       </section>
 
@@ -354,9 +381,9 @@ export default function App() {
       </LazyMount>
 
       <footer className="essay-footer">
-        Precomputed from the v3 athlete-rank site exports. Static build for GitHub Pages (
-        <span className="mono">VITE_BASE=/athlete-rank/</span>). Headline ranking adapter is ready
-        for field-dominance method keys in the next data bundle.
+        Precomputed from the v4 athlete-rank site exports. Static build for GitHub Pages (
+        <span className="mono">VITE_BASE=/athlete-rank/</span>). Headline ranking is normalized
+        field dominance at threshold {thr}.
       </footer>
     </article>
   );

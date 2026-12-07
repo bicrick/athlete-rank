@@ -10,6 +10,7 @@ export interface RankingAthlete {
   sport: string;
   family: string;
   years: number;
+  seasons_qualified?: number;
   first: number;
   last: number;
   total: number;
@@ -17,18 +18,25 @@ export interface RankingAthlete {
   total_robust: number;
   total_norm: number;
   total_robust_norm: number;
+  mean_norm?: number | null;
   streams: string;
+  rank_total?: number | null;
+  rank_total_norm?: number | null;
+  peak_season?: number | null;
+  peak_z?: number | null;
+  threshold?: number;
 }
 
 export interface RankingsFile {
+  schemaVersion?: string;
   defaultMethod?: MethodKey;
   methods: { key: MethodKey; label: string; unit: string }[];
   athletes: RankingAthlete[];
+  untouchableAthletes?: RankingAthlete[];
   sports: string[];
-  /** v4 field-dominance methods, when present */
   fieldDominanceDefault?: string;
+  fieldDominanceThreshold?: number;
   fieldDominanceMethods?: { key: string; label: string; unit: string }[];
-  schemaVersion?: string;
 }
 
 export interface CoverageFile {
@@ -127,6 +135,7 @@ export interface AthleteDetail {
   name: string;
   sport: string;
   integral: RankingAthlete | null;
+  fieldDominance?: RankingAthlete | null;
   seasons: {
     y: number;
     stream: string;
@@ -134,16 +143,35 @@ export interface AthleteDetail {
     v: number;
     z: number;
     z_adj: number;
-    rank: number;
-    N: number;
+    rank: number | null;
+    N: number | null;
     league?: string;
+    excess?: number | null;
+    excess_norm?: number | null;
   }[];
   cum: [number, number][];
+}
+
+export interface RivalAthlete {
+  name: string;
+  sport: string;
+  fdRank: number;
+  fdNorm: number;
+  integralRank: number | null;
+  integralNorm: number | null;
+}
+
+export interface RivalPair {
+  label: string;
+  a: RivalAthlete;
+  b: RivalAthlete;
 }
 
 export interface MetaFile {
   title: string;
   headlineMetric?: string;
+  schemaVersion?: string;
+  threshold?: number;
   definition: Record<string, string>;
   coverage: {
     s: string;
@@ -155,12 +183,23 @@ export interface MetaFile {
   }[];
   caveats: string[];
   sources: string[];
+  rivals?: RivalPair[];
+  sensitivity?: {
+    threshold: number;
+    rank: number;
+    athlete: string;
+    sport: string;
+    total_norm: number;
+    peak_z: number | null;
+  }[];
   headline: {
     integralTop: [string, number, number][];
     normNote: string;
     peakNote: string;
     rawNote?: string;
+    untouchableNote?: string;
   };
   ruthTotal?: number;
+  ruthFieldDominance?: number | null;
   ruthSeasons?: { y: number; margin: number; note: string }[];
 }

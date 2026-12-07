@@ -472,6 +472,16 @@ button {
   background: rgba(28, 36, 32, 0.25);
 }
 
+.line-track__bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  border-left: 1.5px dashed var(--accent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 .line-dot {
   position: absolute;
   top: 50%;

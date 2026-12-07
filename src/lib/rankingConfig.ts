@@ -1,10 +1,8 @@
 import type { MethodKey, RankingAthlete, RankingsFile } from "./types";
 
 /**
- * Ranking schema adapter.
- * v4 will ship field-dominance totals (sum of max(0, z−2) over all seasons).
- * Until then we map the essay's "headline" slot onto the v3 normalized integral
- * and keep the gap-over-#2 integral for "The most untouchable".
+ * Ranking schema adapter for essay slots.
+ * Headline = field dominance (v4). Untouchable = gap-over-#2 integral.
  */
 export type EssayRankKind = "headline" | "untouchable";
 
@@ -18,17 +16,16 @@ export function headlineMethods(data: RankingsFile): RankMethodOption[] {
   if (data.fieldDominanceMethods?.length) {
     return data.fieldDominanceMethods;
   }
-  // Interim: v3 per-sport normalized integral stands in for field dominance.
   return [
     {
       key: "total_norm",
-      label: "Per-sport normalized (interim headline)",
-      unit: "typical #1 years · pending field-dominance swap",
+      label: "Per-sport normalized",
+      unit: "typical #1-calibre seasons",
     },
     {
       key: "total",
-      label: "Raw gap integral (interim)",
-      unit: "SD · seasons at #1",
+      label: "Raw field dominance",
+      unit: "sum max(0, z − threshold)",
     },
   ];
 }
@@ -39,6 +36,13 @@ export function untouchableMethods(data: RankingsFile): RankMethodOption[] {
       ["total", "total_norm", "total_robust", "total_robust_norm"].includes(m.key),
     ) ?? []
   );
+}
+
+export function athletesFor(data: RankingsFile, kind: EssayRankKind): RankingAthlete[] {
+  if (kind === "untouchable" && data.untouchableAthletes?.length) {
+    return data.untouchableAthletes;
+  }
+  return data.athletes;
 }
 
 export function scoreOf(athlete: RankingAthlete, key: string): number {
@@ -53,4 +57,8 @@ export function sortAthletes(athletes: RankingAthlete[], key: string): RankingAt
 export function defaultHeadlineKey(data: RankingsFile): string {
   if (data.fieldDominanceDefault) return data.fieldDominanceDefault;
   return data.defaultMethod ?? "total_norm";
+}
+
+export function thresholdOf(data: RankingsFile): number {
+  return data.fieldDominanceThreshold ?? 1.5;
 }

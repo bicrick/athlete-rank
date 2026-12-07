@@ -4,6 +4,7 @@ import type { StreamCatalogItem, StreamFile } from "../lib/types";
 
 const Z_MIN = -2;
 const Z_MAX = 5;
+const FIELD_BAR = 1.5;
 
 function xPos(z: number) {
   return `${((Math.min(Z_MAX, Math.max(Z_MIN, z)) - Z_MIN) / (Z_MAX - Z_MIN)) * 100}%`;
@@ -129,6 +130,11 @@ export function NumberLines({
               <div className="line-row__year">{yr.y}</div>
               <div className="line-track" aria-label={`${yr.y} field`}>
                 <div className="line-track__zero" style={{ left: xPos(0) }} />
+                <div
+                  className="line-track__bar"
+                  style={{ left: xPos(FIELD_BAR) }}
+                  title={`Field-dominance threshold (z = ${FIELD_BAR})`}
+                />
                 {leader && runner && (
                   <div
                     className="line-gap"

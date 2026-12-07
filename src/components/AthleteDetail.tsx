@@ -78,7 +78,9 @@ export function AthleteDetailView({
     );
   }
 
-  const seasons = [...primary.seasons].sort((a, b) => a.y - b.y || a.rank - b.rank);
+  const seasons = [...primary.seasons].sort(
+    (a, b) => a.y - b.y || (a.rank ?? 0) - (b.rank ?? 0),
+  );
 
   const body = (
     <>
@@ -88,9 +90,11 @@ export function AthleteDetailView({
           <span className="sport-mark" style={{ color: sportColor(primary.sport) }}>
             {primary.sport}
           </span>
-          {primary.integral
-            ? ` · normalized ${primary.integral.total_norm.toFixed(1)} (raw ${primary.integral.total.toFixed(2)}) · ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
-            : " · career field positions on primary streams"}
+          {primary.fieldDominance
+            ? ` · field dominance ${primary.fieldDominance.total_norm.toFixed(1)} norm / ${primary.fieldDominance.total.toFixed(2)} raw · ${primary.fieldDominance.years} contributing seasons (${primary.fieldDominance.first}–${primary.fieldDominance.last})`
+            : primary.integral
+              ? ` · integral ${primary.integral.total_norm.toFixed(1)} norm · ${primary.integral.years} seasons at #1`
+              : " · career field positions on primary streams"}
         </p>
       </div>
 
@@ -142,7 +146,7 @@ export function AthleteDetailView({
                   <th>Stream</th>
                   <th>Rank</th>
                   <th>z</th>
-                  <th>Value</th>
+                  <th>Excess</th>
                 </tr>
               </thead>
               <tbody>
@@ -154,10 +158,16 @@ export function AthleteDetailView({
                       {s.league ? ` · ${s.league}` : ""}
                     </td>
                     <td className="mono">
-                      {s.rank}/{s.N}
+                      {s.rank != null && s.N != null ? `${s.rank}/${s.N}` : "—"}
                     </td>
                     <td className="mono">{s.z.toFixed(2)}</td>
-                    <td className="mono">{s.v}</td>
+                    <td className="mono">
+                      {s.excess_norm != null
+                        ? s.excess_norm.toFixed(2)
+                        : s.excess != null
+                          ? s.excess.toFixed(2)
+                          : "—"}
+                    </td>
                   </tr>
                 ))}
               </tbody>

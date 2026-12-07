@@ -10,6 +10,12 @@ export function Methods({
 }) {
   const ruth = meta.ruthSeasons ?? [];
   const ruthTotal = meta.ruthTotal ?? ruth.reduce((a, r) => a + r.margin, 0);
+  const thr = meta.threshold ?? 1.5;
+  const sens = meta.sensitivity ?? [];
+  const byThr = [1.5, 2.0, 2.5].map((t) => ({
+    t,
+    rows: sens.filter((r) => r.threshold === t).slice(0, 5),
+  }));
 
   const body = (
     <>
@@ -26,24 +32,27 @@ export function Methods({
             A season around five typical gaps clear of the pack is the sports equivalent of a
             7&apos;6&quot; person walking into a room of average-height adults.
           </p>
-          <GapDemo />
+          <GapDemo threshold={thr} />
         </article>
 
         <article className="panel explain">
-          <h3>Field dominance (the new headline)</h3>
+          <h3>Field dominance (the headline)</h3>
           <p>
             You can think of field dominance as keeping only the part of a season that sits above a
             high bar. Each season earns{" "}
-            <span className="mono">max(0, z − 2)</span> — how far above two standard deviations the
-            athlete cleared the field — then we sum those surplus units over{" "}
-            <em>all</em> seasons, not only seasons at #1. A per-sport normalized twin keeps truncated
-            top pools from drowning other sports.
+            <span className="mono">max(0, z − {thr})</span> — how far above {thr} standard
+            deviations the athlete cleared the field — then we sum those surplus units over{" "}
+            <em>all</em> qualified seasons, not only seasons at #1. One athlete-season per sport: if
+            someone posts multiple stats or leagues in a year, we keep the best{" "}
+            <span className="mono">z</span>.
           </p>
           <p>
-            That design is why two greats at once do not cancel: each is scored against the field,
-            not against each other. The interactive ranking at the top of this essay is wired to
-            swap onto those method keys as soon as the v4 files arrive.
+            The default threshold is {thr}, not 2. At 2, a typical Formula 1 champion sits near{" "}
+            <span className="mono">z ≈ 1.93</span>, so most world champions contribute nothing and
+            the sport’s normalizer collapses. At {thr}, an ordinary #1-calibre season counts as about{" "}
+            <strong>1.0</strong> on the normalized scale in nearly every sport.
           </p>
+          <p>{meta.definition.fieldDominance}</p>
         </article>
 
         <article className="panel explain">
@@ -65,79 +74,106 @@ export function Methods({
             <strong>dominance integral</strong> — useful for “most untouchable,” unfair when two
             outliers share an era.
           </p>
-          <p>
-            Babe Ruth finished #1 in fourteen seasons in the current export. His banked raw margins
-            sum to <strong className="mono">{ruthTotal.toFixed(2)}</strong>:
-          </p>
-          <div className="ruth-ledger">
-            <table className="cov-table">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th>Banked</th>
-                  <th>What happened</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ruth.map((r) => (
-                  <tr key={r.y}>
-                    <td className="mono">{r.y}</td>
-                    <td className="mono">{r.margin.toFixed(2)}</td>
-                    <td>{r.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {ruth.length > 0 && (
-              <p className="muted mono" style={{ marginTop: "0.65rem" }}>
-                sum = {ruthTotal.toFixed(2)} raw · see normalized ladder in the ranking figure
+          {ruth.length > 0 && (
+            <>
+              <p>
+                Babe Ruth finished #1 in {ruth.length} seasons in the current export. His banked raw
+                margins sum to <strong className="mono">{ruthTotal.toFixed(2)}</strong>
+                {meta.ruthFieldDominance != null ? (
+                  <>
+                    ; his normalized field-dominance total is{" "}
+                    <strong className="mono">{meta.ruthFieldDominance.toFixed(2)}</strong>
+                  </>
+                ) : null}
+                .
               </p>
-            )}
-          </div>
+              <div className="ruth-ledger">
+                <table className="cov-table">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>Banked</th>
+                      <th>What happened</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ruth.map((r) => (
+                      <tr key={r.y}>
+                        <td className="mono">{r.y}</td>
+                        <td className="mono">{r.margin.toFixed(2)}</td>
+                        <td>{r.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </article>
 
         <article className="panel explain">
-          <h3>Per-sport normalized (interim stand-in)</h3>
+          <h3>Per-sport normalized</h3>
           <p>
-            You can think of the normalized score as rewriting every championship in the currency of
-            that sport’s usual winning margin. Divide each banked gap by the sport’s average #1
-            margin; a perfectly ordinary title becomes about <strong>1.0</strong> everywhere.
+            You can think of the normalized score as rewriting every season in the currency of that
+            sport’s usual #1-calibre year. Divide each contribution by the sport’s typical leader
+            excess (or #1 gap, for the integral); a perfectly ordinary title becomes about{" "}
+            <strong>1.0</strong> everywhere.
           </p>
           <p>{meta.headline.normNote}</p>
-          <p>
-            <strong>Robust version, in one line:</strong> same idea with a “ignore the weird tails”
-            ruler (median absolute deviation) so one quirky season cannot stretch the yardstick.
-          </p>
           {meta.headline.rawNote ? <p className="muted">{meta.headline.rawNote}</p> : null}
         </article>
 
-        <details className="panel stats-fold">
-          <summary>For the stats-minded</summary>
+        <details className="panel stats-fold" id="sensitivity">
+          <summary>Threshold sensitivity (methods footnote)</summary>
           <div className="stats-fold__body">
+            <p>
+              Top five by normalized field dominance at three thresholds. Raising the bar rewards
+              freak peaks and shrinks sports whose ordinary champions sit near 2 SD.
+            </p>
+            <div className="table-scroll">
+              <table className="cov-table">
+                <thead>
+                  <tr>
+                    <th>Threshold</th>
+                    <th>#</th>
+                    <th>Athlete</th>
+                    <th>Sport</th>
+                    <th>Norm</th>
+                    <th>Peak z</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byThr.flatMap(({ t, rows }) =>
+                    rows.map((r) => (
+                      <tr key={`${t}-${r.rank}-${r.athlete}`}>
+                        <td className="mono">{t}</td>
+                        <td className="mono">{r.rank}</td>
+                        <td>{r.athlete}</td>
+                        <td>{r.sport}</td>
+                        <td className="mono">{r.total_norm.toFixed(1)}</td>
+                        <td className="mono">{r.peak_z?.toFixed(2) ?? "—"}</td>
+                      </tr>
+                    )),
+                  )}
+                </tbody>
+              </table>
+            </div>
             <dl>
               <div>
-                <dt>Shape correction & leave-one-out z</dt>
-                <dd>{meta.definition.peak}</dd>
+                <dt>Field dominance</dt>
+                <dd>{meta.definition.fieldDominance}</dd>
               </div>
               <div>
                 <dt>Dominance integral (untouchable)</dt>
                 <dd>{meta.definition.integral}</dd>
               </div>
               <div>
-                <dt>Per-sport normalized</dt>
-                <dd>{meta.definition.normalized}</dd>
+                <dt>Shape correction & leave-one-out z</dt>
+                <dd>{meta.definition.peak}</dd>
               </div>
               <div>
                 <dt>Robust (MAD)</dt>
                 <dd>{meta.definition.robust}</dd>
-              </div>
-              <div>
-                <dt>Field dominance (v4 headline)</dt>
-                <dd>
-                  Per season: max(0, z − 2) with leave-one-out field z; career total sums over all
-                  seasons. Optional per-sport normalization mirrors the integral’s sport_normalizers
-                  path.
-                </dd>
               </div>
             </dl>
             <h4>Sources (from coverage export)</h4>
