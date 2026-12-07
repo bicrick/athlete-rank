@@ -1,0 +1,41 @@
+sport,metric,athlete,n,best5,first,last
+Baseball,"OPS+ (park-adj, batting)",Barry Bonds,17,3.6417457045385104,1987,2004
+Baseball,"OPS+ (park-adj, batting)",Babe Ruth,14,3.4870016738728595,1919,1933
+Tennis (women),Year-end Elo,Martina Navratilova,22,3.2883322490355757,1973,1994
+Tennis (women),Year-end Elo,Steffi Graf,15,3.136977455276825,1984,1999
+Soccer,League goals+assists per 90,Lionel Messi,11,3.088879701716773,2012,2022
+Tennis (women),Year-end Elo,Serena Williams,21,2.9489203031617732,1998,2020
+Soccer,League goals+assists per 90,Kylian Mbappé,10,2.89556855074696,2016,2025
+Baseball,"OPS+ (park-adj, batting)",Ted Williams,13,2.8353426070708285,1939,1958
+Baseball,"OPS+ (park-adj, batting)",Rogers Hornsby,14,2.7742424389085825,1916,1929
+Tennis (men),Year-end Elo,Novak Djokovic,20,2.65284108144751,2005,2024
+Tennis (women),Year-end Elo,Chris Evert,17,2.6146196286105714,1973,1989
+Tennis (men),Year-end Elo,Roger Federer,21,2.5742102614539606,1999,2019
+Tennis (men),Year-end Elo,Ivan Lendl,16,2.5720132563037024,1979,1994
+Tennis (men),Year-end Elo,John McEnroe,16,2.4348987622254095,1977,1992
+Hockey,Points per game (forwards),Wayne Gretzky,19,2.2953346655064015,1980,1998
+Tennis (men),Year-end Elo,Bjorn Borg,9,2.1169475208761943,1973,1981
+Baseball,Run prevention: ERA vs league (park-adj; shown as ERA+),Pedro Martinez,11,2.114298481565085,1994,2005
+Track (M),200m season best,Usain Bolt,14,2.0266955859446405,2002,2016
+Baseball,"OPS+ (park-adj, batting)",Mickey Mantle,13,1.9229451344501007,1952,1968
+Tennis (men),Year-end Elo,Rafael Nadal,21,1.9116804360828321,2003,2024
+Tennis (women),Year-end Elo,Monica Seles,11,1.8420665114820944,1989,2002
+Baseball,"OPS+ (park-adj, batting)",Ty Cobb,19,1.7800948818595235,1907,1927
+Tennis (women),Year-end Elo,Venus Williams,21,1.7450209477677607,1997,2019
+Baseball,"OPS+ (park-adj, batting)",Honus Wagner,14,1.7074325425312395,1901,1915
+Baseball,"OPS+ (park-adj, batting)",Lou Gehrig,14,1.7073651276112827,1925,1938
+Baseball,"OPS+ (park-adj, batting)",Mike Trout,10,1.694932348068204,2012,2025
+Tennis (men),Year-end Elo,Jimmy Connors,19,1.677119993424641,1973,1992
+Track (M),100m season best,Usain Bolt,11,1.671623513983818,2007,2017
+Tennis (men),Year-end Elo,Pete Sampras,15,1.6508782684668195,1988,2002
+Track (M),100m season best,Asafa Powell,16,1.6481960009521561,2002,2019
+Tennis (women),Year-end Elo,Justine Henin,10,1.573387941653598,2000,2010
+Baseball,"OPS+ (park-adj, batting)",Aaron Judge,5,1.5688681178734374,2017,2025
+Tennis (men),Year-end Elo,Boris Becker,15,1.5495562182607636,1984,1998
+Basketball,PER,Michael Jordan,13,1.521817575498746,1985,2003
+Soccer,League goals+assists per 90,Luis Suárez,12,1.496287394012643,2012,2021
+Soccer,League goals+assists per 90,Cristiano Ronaldo,10,1.4771423511865223,2012,2021
+Baseball,"OPS+ (park-adj, batting)",Nap Lajoie,11,1.4192898913043572,1901,1915
+Baseball,"OPS+ (park-adj, batting)",Stan Musial,16,1.4113752388319818,1942,1958
+Soccer,League goals+assists per 90,Zlatan Ibrahimović,5,1.382711064093689,2012,2016
+Baseball,Run prevention: ERA vs league (park-adj; shown as ERA+),Lefty Grove,14,1.355951215255618,1925,1939

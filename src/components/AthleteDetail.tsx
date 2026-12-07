@@ -1,0 +1,234 @@
+import { useEffect, useMemo, useState } from "react";
+import { loadAthlete, sportColor } from "../lib/data";
+import type { AthleteDetail, AthleteIndexRow } from "../lib/types";
+
+export function AthleteDetailView({
+  index,
+  focusName,
+  focusId,
+}: {
+  index: AthleteIndexRow[];
+  focusName?: string;
+  focusId?: string;
+}) {
+  const initial =
+    index.find((a) => a.id === focusId) ||
+    index.find((a) => a.name === focusName) ||
+    index[0];
+
+  const [primaryFile, setPrimaryFile] = useState(initial?.file ?? "");
+  const [primary, setPrimary] = useState<AthleteDetail | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareData, setCompareData] = useState<AthleteDetail[]>([]);
+  const [q, setQ] = useState("");
+
+  useEffect(() => {
+    const hit =
+      index.find((a) => a.id === focusId) || index.find((a) => a.name === focusName);
+    if (hit) setPrimaryFile(hit.file);
+  }, [focusName, focusId, index]);
+
+  useEffect(() => {
+    if (!primaryFile) return;
+    loadAthlete(primaryFile).then(setPrimary);
+  }, [primaryFile]);
+
+  useEffect(() => {
+    Promise.all(compareIds.map((id) => {
+      const row = index.find((a) => a.id === id);
+      return row ? loadAthlete(row.file) : Promise.resolve(null);
+    })).then((rows) => setCompareData(rows.filter(Boolean) as AthleteDetail[]));
+  }, [compareIds, index]);
+
+  const filteredIndex = useMemo(() => {
+    const qq = q.trim().toLowerCase();
+    if (!qq) return index.slice(0, 40);
+    return index.filter((a) => a.name.toLowerCase().includes(qq)).slice(0, 40);
+  }, [index, q]);
+
+  const overlay = useMemo(() => {
+    if (!primary) return [];
+    return [primary, ...compareData];
+  }, [primary, compareData]);
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
+
+  if (!primary) {
+    return (
+      <section className="section" id="athlete">
+        <h2 className="section__title">Athlete detail</h2>
+        <p className="muted">Select an athlete from the rankings or search below.</p>
+      </section>
+    );
+  }
+
+  const seasons = [...primary.seasons].sort((a, b) => a.y - b.y || a.rank - b.rank);
+
+  return (
+    <section className="section" id="athlete">
+      <h2 className="section__title">{primary.name}</h2>
+      <p className="section__lede">
+        <span className="pill-sport" style={{ color: sportColor(primary.sport) }}>
+          {primary.sport}
+        </span>{" "}
+        {primary.integral
+          ? `· integral ${primary.integral.total.toFixed(2)} across ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
+          : "· career field positions on primary streams"}
+      </p>
+
+      <div className="controls">
+        <div className="control" style={{ flex: 1 }}>
+          <label htmlFor="athlete-search">Open another athlete</label>
+          <input
+            id="athlete-search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search detail index…"
+          />
+        </div>
+      </div>
+
+      <div className="compare-chips">
+        {filteredIndex.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            className={a.file === primaryFile ? "on" : compareIds.includes(a.id) ? "on" : ""}
+            onClick={() => {
+              if (a.file === primaryFile) return;
+              if (q || a.file !== primaryFile) {
+                // click sets primary if searching; shift-compare via second click pattern:
+                setPrimaryFile(a.file);
+              }
+            }}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              if (a.id !== primary.id) toggleCompare(a.id);
+            }}
+            title="Click to open · right-click to overlay compare"
+          >
+            {a.name}
+          </button>
+        ))}
+      </div>
+      <p className="muted" style={{ marginTop: 0 }}>
+        Click a name to open. Right-click up to three others to overlay on the cumulative chart.
+      </p>
+
+      <div className="detail-grid">
+        <div className="panel">
+          <h3>Field position by season</h3>
+          <div style={{ overflowX: "auto", maxHeight: 360, overflowY: "auto" }}>
+            <table className="rank-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Stream</th>
+                  <th>Rank</th>
+                  <th>z</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seasons.map((s) => (
+                  <tr key={`${s.y}-${s.slug}`}>
+                    <td className="mono">{s.y}</td>
+                    <td>{s.stream}</td>
+                    <td className="mono">
+                      {s.rank}/{s.N}
+                    </td>
+                    <td className="mono">{s.z.toFixed(2)}</td>
+                    <td className="mono">{s.v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {!seasons.length && (
+              <p className="muted">No primary-stream seasons in the detail index for this athlete.</p>
+            )}
+          </div>
+        </div>
+
+        <div className="panel">
+          <h3>Cumulative integral overlay</h3>
+          <CompareChart series={overlay} />
+          {!!compareData.length && (
+            <div className="compare-chips" style={{ marginTop: "0.75rem" }}>
+              {compareData.map((c) => (
+                <button key={c.id} type="button" className="on" onClick={() => toggleCompare(c.id)}>
+                  Remove {c.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CompareChart({ series }: { series: AthleteDetail[] }) {
+  const colors = ["#1f5c45", "#c45c1a", "#2a5f8f", "#9a4e2c"];
+  const withCum = series.filter((s) => s.cum.length);
+  if (!withCum.length) {
+    return <p className="muted">No #1-season integral path for the selected athletes.</p>;
+  }
+
+  const years = withCum.flatMap((s) => s.cum.map((p) => p[0]));
+  const vals = withCum.flatMap((s) => s.cum.map((p) => p[1]));
+  const minY = Math.min(...years);
+  const maxY = Math.max(...years);
+  const maxV = Math.max(...vals, 1);
+  const w = 520;
+  const h = 280;
+  const pad = { l: 36, r: 10, t: 12, b: 28 };
+  const x = (y: number) => pad.l + ((y - minY) / Math.max(1, maxY - minY)) * (w - pad.l - pad.r);
+  const y = (v: number) => pad.t + (1 - v / maxV) * (h - pad.t - pad.b);
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="auto" role="img">
+      {[0, 0.5, 1].map((t) => (
+        <line
+          key={t}
+          x1={pad.l}
+          x2={w - pad.r}
+          y1={y(t * maxV)}
+          y2={y(t * maxV)}
+          stroke="#c5d0c3"
+        />
+      ))}
+      {withCum.map((s, i) => {
+        const d = s.cum
+          .map((p, j) => `${j ? "L" : "M"} ${x(p[0])} ${y(p[1])}`)
+          .join(" ");
+        return (
+          <g key={s.id}>
+            <path d={d} fill="none" stroke={colors[i % colors.length]} strokeWidth={2.4} />
+            <text
+              x={x(s.cum.at(-1)![0]) + 4}
+              y={y(s.cum.at(-1)![1])}
+              fontSize={11}
+              fill={colors[i % colors.length]}
+              fontFamily="Archivo Narrow, sans-serif"
+              fontWeight={700}
+            >
+              {s.name.split(" ").at(-1)}
+            </text>
+          </g>
+        );
+      })}
+      <text x={pad.l} y={h - 8} fontSize={11} fill="#3a4a41">
+        {minY}
+      </text>
+      <text x={w - pad.r} y={h - 8} textAnchor="end" fontSize={11} fill="#3a4a41">
+        {maxY}
+      </text>
+    </svg>
+  );
+}
