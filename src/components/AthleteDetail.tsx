@@ -6,10 +6,12 @@ export function AthleteDetailView({
   index,
   focusName,
   focusId,
+  embedded = false,
 }: {
   index: AthleteIndexRow[];
   focusName?: string;
   focusId?: string;
+  embedded?: boolean;
 }) {
   const initial =
     index.find((a) => a.id === focusId) ||
@@ -41,10 +43,12 @@ export function AthleteDetailView({
   }, [primaryFile]);
 
   useEffect(() => {
-    Promise.all(compareIds.map((id) => {
-      const row = index.find((a) => a.id === id);
-      return row ? loadAthlete(row.file) : Promise.resolve(null);
-    })).then((rows) => setCompareData(rows.filter(Boolean) as AthleteDetail[]));
+    Promise.all(
+      compareIds.map((id) => {
+        const row = index.find((a) => a.id === id);
+        return row ? loadAthlete(row.file) : Promise.resolve(null);
+      }),
+    ).then((rows) => setCompareData(rows.filter(Boolean) as AthleteDetail[]));
   }, [compareIds, index]);
 
   const filteredIndex = useMemo(() => {
@@ -68,26 +72,27 @@ export function AthleteDetailView({
 
   if (!primary) {
     return (
-      <section className="section" id="athlete">
-        <h2 className="section__title">Athlete detail</h2>
-        <p className="muted">Select an athlete from the rankings or search below.</p>
-      </section>
+      <div id="athlete" className="athlete-fig">
+        <p className="muted">Loading athlete detail…</p>
+      </div>
     );
   }
 
   const seasons = [...primary.seasons].sort((a, b) => a.y - b.y || a.rank - b.rank);
 
-  return (
-    <section className="section" id="athlete">
-      <h2 className="section__title">{primary.name}</h2>
-      <p className="section__lede">
-        <span className="pill-sport" style={{ color: sportColor(primary.sport) }}>
-          {primary.sport}
-        </span>{" "}
-        {primary.integral
-          ? `· normalized ${primary.integral.total_norm.toFixed(1)} (raw ${primary.integral.total.toFixed(2)}) across ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
-          : "· career field positions on primary streams"}
-      </p>
+  const body = (
+    <>
+      <div className="athlete-fig__head">
+        <h3 className="athlete-fig__name">{primary.name}</h3>
+        <p className="athlete-fig__meta">
+          <span className="sport-mark" style={{ color: sportColor(primary.sport) }}>
+            {primary.sport}
+          </span>
+          {primary.integral
+            ? ` · normalized ${primary.integral.total_norm.toFixed(1)} (raw ${primary.integral.total.toFixed(2)}) · ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
+            : " · career field positions on primary streams"}
+        </p>
+      </div>
 
       <div className="controls">
         <div className="control" style={{ flex: 1 }}>
@@ -106,33 +111,31 @@ export function AthleteDetailView({
           <button
             key={a.id}
             type="button"
-            className={a.file === primaryFile ? "on" : compareIds.includes(a.id) ? "on" : ""}
+            className={a.file === primaryFile || compareIds.includes(a.id) ? "on" : ""}
             onClick={() => {
               if (a.file === primaryFile) return;
-              if (q || a.file !== primaryFile) {
-                // click sets primary if searching; shift-compare via second click pattern:
-                setPrimaryFile(a.file);
-              }
+              setPrimaryFile(a.file);
             }}
             onContextMenu={(e) => {
               e.preventDefault();
               if (a.id !== primary.id) toggleCompare(a.id);
             }}
-            title="Click to open · right-click to overlay compare"
+            title="Tap to open · long-press/right-click to overlay compare"
           >
             {a.name}
           </button>
         ))}
       </div>
-      <p className="muted" style={{ marginTop: 0 }}>
-        Click a name to open. Right-click up to three others to overlay on the cumulative chart.
+      <p className="muted athlete-hint">
+        Tap a name to open. Long-press or right-click up to three others to overlay on the
+        cumulative chart.
       </p>
 
       <div className="detail-grid">
         <div className="panel">
           <h3>Field position by season</h3>
-          <div style={{ overflowX: "auto", maxHeight: 360, overflowY: "auto" }}>
-            <table className="rank-table">
+          <div className="table-scroll">
+            <table className="essay-table">
               <thead>
                 <tr>
                   <th>Year</th>
@@ -179,12 +182,19 @@ export function AthleteDetailView({
           )}
         </div>
       </div>
+    </>
+  );
+
+  if (embedded) return <div id="athlete">{body}</div>;
+  return (
+    <section className="essay-section" id="athlete">
+      {body}
     </section>
   );
 }
 
 function CompareChart({ series }: { series: AthleteDetail[] }) {
-  const colors = ["#1f5c45", "#c45c1a", "#2a5f8f", "#9a4e2c"];
+  const colors = ["#245c45", "#b85c1a", "#2a5f8f", "#8a4e2e"];
   const withCum = series.filter((s) => s.cum.length);
   if (!withCum.length) {
     return <p className="muted">No #1-season integral path for the selected athletes.</p>;
@@ -197,21 +207,31 @@ function CompareChart({ series }: { series: AthleteDetail[] }) {
   const maxV = Math.max(...vals, 1);
   const w = 520;
   const h = 280;
-  const pad = { l: 36, r: 10, t: 12, b: 28 };
+  const pad = { l: 40, r: 12, t: 12, b: 32 };
   const x = (y: number) => pad.l + ((y - minY) / Math.max(1, maxY - minY)) * (w - pad.l - pad.r);
   const y = (v: number) => pad.t + (1 - v / maxV) * (h - pad.t - pad.b);
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label="Cumulative integral comparison">
+    <svg
+      className="race-svg"
+      viewBox={`0 0 ${w} ${h}`}
+      width="100%"
+      role="img"
+      aria-label="Cumulative integral comparison"
+    >
       {[0, 0.5, 1].map((t) => (
-        <line
-          key={t}
-          x1={pad.l}
-          x2={w - pad.r}
-          y1={y(t * maxV)}
-          y2={y(t * maxV)}
-          stroke="#c5d0c3"
-        />
+        <g key={t}>
+          <line
+            x1={pad.l}
+            x2={w - pad.r}
+            y1={y(t * maxV)}
+            y2={y(t * maxV)}
+            stroke="#cfd5cf"
+          />
+          <text x={6} y={y(t * maxV) + 4} fontSize={12} fill="#5a645e" fontFamily="IBM Plex Mono, monospace">
+            {(t * maxV).toFixed(0)}
+          </text>
+        </g>
       ))}
       {withCum.map((s, i) => {
         const d = s.cum
@@ -223,20 +243,27 @@ function CompareChart({ series }: { series: AthleteDetail[] }) {
             <text
               x={x(s.cum.at(-1)![0]) + 4}
               y={y(s.cum.at(-1)![1])}
-              fontSize={11}
+              fontSize={12}
               fill={colors[i % colors.length]}
-              fontFamily="Archivo Narrow, sans-serif"
-              fontWeight={700}
+              fontFamily="IBM Plex Sans, sans-serif"
+              fontWeight={600}
             >
               {s.name.split(" ").at(-1)}
             </text>
           </g>
         );
       })}
-      <text x={pad.l} y={h - 8} fontSize={11} fill="#3a4a41">
+      <text x={pad.l} y={h - 8} fontSize={12} fill="#5a645e" fontFamily="IBM Plex Sans, sans-serif">
         {minY}
       </text>
-      <text x={w - pad.r} y={h - 8} textAnchor="end" fontSize={11} fill="#3a4a41">
+      <text
+        x={w - pad.r}
+        y={h - 8}
+        textAnchor="end"
+        fontSize={12}
+        fill="#5a645e"
+        fontFamily="IBM Plex Sans, sans-serif"
+      >
         {maxY}
       </text>
     </svg>

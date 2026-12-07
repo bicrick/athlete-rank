@@ -25,6 +25,10 @@ export interface RankingsFile {
   methods: { key: MethodKey; label: string; unit: string }[];
   athletes: RankingAthlete[];
   sports: string[];
+  /** v4 field-dominance methods, when present */
+  fieldDominanceDefault?: string;
+  fieldDominanceMethods?: { key: string; label: string; unit: string }[];
+  schemaVersion?: string;
 }
 
 export interface CoverageFile {

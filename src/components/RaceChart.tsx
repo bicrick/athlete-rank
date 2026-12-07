@@ -20,7 +20,13 @@ const PALETTE = [
   "#6b2f45",
 ];
 
-export function RaceChart({ series }: { series: RaceSeries[] }) {
+export function RaceChart({
+  series,
+  embedded = false,
+}: {
+  series: RaceSeries[];
+  embedded?: boolean;
+}) {
   const [active, setActive] = useState<Set<string>>(
     () => new Set(series.slice(0, 8).map((s) => s.id)),
   );
@@ -94,19 +100,12 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
     });
   };
 
-  return (
-    <section className="section" id="race">
-      <h2 className="section__title">Running total: cumulative integral</h2>
-      <p className="section__lede">
-        Watch normalized #1 gaps stack over calendar time — Ruth climbs toward 31; Tiger and
-        Kasparov join the field. Scrub the years or hit play; toggle up to eight careers.
-      </p>
-
+  const body = (
+    <>
       <div className="controls">
         <button
           type="button"
-          className="seg"
-          style={{ padding: "0.45rem 0.8rem", fontFamily: "var(--font-display)", fontWeight: 700 }}
+          className="seg play-btn"
           onClick={() => {
             setProgress(0);
             setPlaying(true);
@@ -145,7 +144,7 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
                 stroke="#c5d0c3"
                 strokeWidth={1}
               />
-              <text x={8} y={yScale(v) + 4} fontSize={11} fill="#3a4a41" fontFamily="JetBrains Mono, monospace">
+              <text x={8} y={yScale(v) + 4} fontSize={13} fill="#5a645e" fontFamily="IBM Plex Mono, monospace">
                 {v.toFixed(1)}
               </text>
             </g>
@@ -157,9 +156,9 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
             x={xScale(yr)}
             y={h - 10}
             textAnchor="middle"
-            fontSize={12}
-            fill="#3a4a41"
-            fontFamily="Archivo Narrow, sans-serif"
+            fontSize={13}
+            fill="#5a645e"
+            fontFamily="IBM Plex Sans, sans-serif"
           >
             {yr}
           </text>
@@ -174,10 +173,10 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
                   <text
                     x={p.tip.x + 6}
                     y={p.tip.y - 6}
-                    fontSize={11}
+                    fontSize={13}
                     fill={p.color}
-                    fontFamily="Archivo Narrow, sans-serif"
-                    fontWeight={700}
+                    fontFamily="IBM Plex Sans, sans-serif"
+                    fontWeight={600}
                   >
                     {p.name.split(" ").at(-1)} {p.tip.v.toFixed(1)}
                   </text>
@@ -201,6 +200,13 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
           </button>
         ))}
       </div>
+    </>
+  );
+
+  if (embedded) return <div id="race">{body}</div>;
+  return (
+    <section className="essay-section" id="race">
+      {body}
     </section>
   );
 }

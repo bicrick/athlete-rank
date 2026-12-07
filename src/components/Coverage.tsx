@@ -1,7 +1,13 @@
 import { useMemo, useState } from "react";
 import type { CoverageFile } from "../lib/types";
 
-export function Coverage({ data }: { data: CoverageFile }) {
+export function Coverage({
+  data,
+  embedded = false,
+}: {
+  data: CoverageFile;
+  embedded?: boolean;
+}) {
   const [q, setQ] = useState("");
   const [integralOnly, setIntegralOnly] = useState(true);
 
@@ -19,19 +25,15 @@ export function Coverage({ data }: { data: CoverageFile }) {
       );
   }, [data.rows, q, integralOnly]);
 
-  return (
-    <section className="section" id="coverage">
-      <h2 className="section__title">Coverage</h2>
-      <p className="section__lede">
-        Every stream we score, with years, pool size, and source. Gaps stay gaps — nothing here is
-        estimated to fill a blank.
-      </p>
-
-      <ul className="caveat-list" style={{ marginBottom: "1.25rem" }}>
-        {data.gaps.map((g) => (
-          <li key={g}>{g}</li>
-        ))}
-      </ul>
+  const body = (
+    <>
+      {!embedded && (
+        <ul className="caveat-list" style={{ marginBottom: "1.25rem" }}>
+          {data.gaps.map((g) => (
+            <li key={g}>{g}</li>
+          ))}
+        </ul>
+      )}
 
       <div className="controls">
         <div className="control" style={{ flex: 1 }}>
@@ -92,6 +94,13 @@ export function Coverage({ data }: { data: CoverageFile }) {
         </table>
       </div>
       {!rows.length && <p className="empty">No coverage rows match that filter.</p>}
+    </>
+  );
+
+  if (embedded) return <div id="coverage">{body}</div>;
+  return (
+    <section className="essay-section" id="coverage">
+      {body}
     </section>
   );
 }
