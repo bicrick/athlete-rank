@@ -78,7 +78,7 @@ export function AthleteDetailView({
           {primary.sport}
         </span>{" "}
         {primary.integral
-          ? `· integral ${primary.integral.total.toFixed(2)} across ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
+          ? `· normalized ${primary.integral.total_norm.toFixed(1)} (raw ${primary.integral.total.toFixed(2)}) across ${primary.integral.years} seasons at #1 (${primary.integral.first}–${primary.integral.last})`
           : "· career field positions on primary streams"}
       </p>
 

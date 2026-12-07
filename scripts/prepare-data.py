@@ -40,12 +40,28 @@ def slugify_id(aid: str) -> str:
 
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
+    path.write_text(
+        json.dumps(obj, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    )
     print(f"  wrote {path.relative_to(ROOT)} ({path.stat().st_size:,} bytes)")
 
 
-def r2(x) -> float:
-    return round(float(x), 2)
+def clean(x):
+    """JSON-safe number: None for missing/NaN/Inf."""
+    if x is None or x == "":
+        return None
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    if v != v or v in (float("inf"), float("-inf")):
+        return None
+    return v
+
+
+def r2(x):
+    v = clean(x)
+    return None if v is None else round(v, 2)
 
 
 def main() -> None:
