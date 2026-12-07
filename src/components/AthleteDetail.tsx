@@ -30,7 +30,14 @@ export function AthleteDetailView({
 
   useEffect(() => {
     if (!primaryFile) return;
-    loadAthlete(primaryFile).then(setPrimary);
+    let cancelled = false;
+    setPrimary(null);
+    loadAthlete(primaryFile).then((data) => {
+      if (!cancelled) setPrimary(data);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [primaryFile]);
 
   useEffect(() => {
@@ -136,10 +143,13 @@ export function AthleteDetailView({
                 </tr>
               </thead>
               <tbody>
-                {seasons.map((s) => (
-                  <tr key={`${s.y}-${s.slug}`}>
+                {seasons.map((s, i) => (
+                  <tr key={`${primary.id}-${s.y}-${s.stream}-${s.league ?? ""}-${i}`}>
                     <td className="mono">{s.y}</td>
-                    <td>{s.stream}</td>
+                    <td>
+                      {s.stream}
+                      {s.league ? ` · ${s.league}` : ""}
+                    </td>
                     <td className="mono">
                       {s.rank}/{s.N}
                     </td>
