@@ -132,6 +132,7 @@ export interface AthleteDetail {
     z_adj: number;
     rank: number;
     N: number;
+    league?: string;
   }[];
   cum: [number, number][];
 }
