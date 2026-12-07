@@ -2,11 +2,18 @@ import { useMemo, useState } from "react";
 import type { MethodKey, PeakRow, RankingAthlete, RankingsFile } from "../lib/types";
 import { sportColor } from "../lib/data";
 
+const METHOD_LABELS: Record<MethodKey, string> = {
+  total: "Raw career total (sum of #1 gaps)",
+  total_norm: "Per-sport normalized (normal title ≈ 1)",
+  total_robust: "Robust career total",
+  total_robust_norm: "Robust + normalized",
+};
+
 const PEAK_METHODS = [
-  { key: "z_adj", label: "Pool-adjusted z" },
-  { key: "z", label: "Leave-one-out z" },
-  { key: "z_robust_adj", label: "Robust pool-adj z" },
-  { key: "z_raw_adj", label: "Raw-value pool-adj z" },
+  { key: "z_adj", label: "How surprising given field size" },
+  { key: "z", label: "Raw distance above the field" },
+  { key: "z_robust_adj", label: "Robust + field-size adjusted" },
+  { key: "z_raw_adj", label: "On the raw stat, field-size adjusted" },
 ] as const;
 
 type PeakMethod = (typeof PEAK_METHODS)[number]["key"];
@@ -60,8 +67,11 @@ export function Rankings({
     <section className="section" id="rankings">
       <h2 className="section__title">Career & peak rankings</h2>
       <p className="section__lede">
-        Toggle scoring to see how the order shifts. Raw integral rewards long stretches at #1;
-        per-sport normalization lifts Gretzky and Bolt. Peak view ranks single seasons.
+        The career list adds up how far each #1 finished ahead of #2, season after season — you can
+        think of it as a lifetime total of “typical gaps” over the runner-up. Switch to per-sport
+        normalized to make a normal title worth about 1 in every sport (that’s when Gretzky and Bolt
+        jump). Peak view ranks a single outrageous season instead.{" "}
+        <a href="#methods">How we score →</a>
       </p>
 
       <div className="controls">
@@ -84,7 +94,7 @@ export function Rankings({
             >
               {data.methods.map((m) => (
                 <option key={m.key} value={m.key}>
-                  {m.label}
+                  {METHOD_LABELS[m.key] ?? m.label}
                 </option>
               ))}
             </select>

@@ -553,6 +553,142 @@ button {
   color: var(--ink-soft);
 }
 
+.explain h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.explain p {
+  margin: 0 0 0.85rem;
+  max-width: 42rem;
+}
+
+.explain p:last-child {
+  margin-bottom: 0;
+}
+
+.ruth-ledger {
+  margin-top: 0.75rem;
+}
+
+.ruth-sum {
+  margin: 0.75rem 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  word-break: break-word;
+  color: var(--ink-soft);
+}
+
+.gap-demo {
+  margin-top: 1.1rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px dashed var(--line);
+  background: rgba(31, 92, 69, 0.04);
+}
+
+.gap-demo__prompt {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  max-width: none;
+}
+
+.gap-demo__track {
+  position: relative;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(31, 92, 69, 0.04), rgba(31, 92, 69, 0.12));
+  margin-bottom: 0.65rem;
+}
+
+.gap-demo__zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(18, 26, 22, 0.28);
+}
+
+.gap-demo__gap {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--danger-gap);
+}
+
+.gap-demo__dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(18, 26, 22, 0.3);
+}
+
+.gap-demo__dot.is-runner {
+  background: var(--cinder);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+}
+
+.gap-demo__dot.is-leader {
+  background: var(--finish);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  z-index: 2;
+}
+
+.gap-demo__slider {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.gap-demo__readout {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  max-width: none;
+}
+
+.stats-fold summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  list-style: none;
+}
+
+.stats-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.stats-fold summary::before {
+  content: "+ ";
+  color: var(--field);
+}
+
+.stats-fold[open] summary::before {
+  content: "− ";
+}
+
+.stats-fold__body {
+  margin-top: 1rem;
+}
+
+.stats-fold__body h4 {
+  margin: 1.1rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
 .caveat-list,
 .source-list {
   margin: 0;

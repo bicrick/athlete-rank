@@ -50,8 +50,10 @@ export function NumberLines({
     <section className="section" id="lines">
       <h2 className="section__title">Per-season number lines</h2>
       <p className="section__lede">
-        Each row is one season on a shared SD scale (leader vs the rest of the field). Gold marks the
-        leader, cinder the runner-up; the red segment is their gap. Hover any dot for name and value.
+        Each row is one season’s field on a shared scale: every qualified athlete is a dot, gold is
+        the leader, cinder is second, and the red bar is the gap we bank when someone finishes #1.
+        Scrub through years and hover a dot for name and value.{" "}
+        <a href="#methods">Why this scale →</a>
       </p>
 
       <div className="controls">

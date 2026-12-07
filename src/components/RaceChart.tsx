@@ -98,8 +98,8 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
     <section className="section" id="race">
       <h2 className="section__title">Running total: cumulative integral</h2>
       <p className="section__lede">
-        How the dominance integral accumulates over calendar years for athletes who spent seasons at
-        #1. Scrub the timeline or play the race. Toggle up to eight series.
+        Watch those banked #1 gaps stack up over calendar time — Ruth’s line is the integral climbing
+        toward 14.92. Scrub the years or hit play; toggle up to eight careers.
       </p>
 
       <div className="controls">
