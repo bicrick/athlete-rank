@@ -3,8 +3,8 @@ import type { MethodKey, PeakRow, RankingAthlete, RankingsFile } from "../lib/ty
 import { sportColor } from "../lib/data";
 
 const METHOD_LABELS: Record<MethodKey, string> = {
+  total_norm: "Per-sport normalized (headline · normal title ≈ 1)",
   total: "Raw career total (sum of #1 gaps)",
-  total_norm: "Per-sport normalized (normal title ≈ 1)",
   total_robust: "Robust career total",
   total_robust_norm: "Robust + normalized",
 };
@@ -29,12 +29,12 @@ export function Rankings({
   onSelectAthlete: (name: string, id?: string) => void;
 }) {
   const [mode, setMode] = useState<Mode>("integral");
-  const [method, setMethod] = useState<MethodKey>("total");
+  const [method, setMethod] = useState<MethodKey>(data.defaultMethod ?? "total_norm");
   const [peakMethod, setPeakMethod] = useState<PeakMethod>("z_adj");
   const [sport, setSport] = useState("All");
   const [q, setQ] = useState("");
 
-  const methodMeta = data.methods.find((m) => m.key === method)!;
+  const methodMeta = data.methods.find((m) => m.key === method) ?? data.methods[0];
 
   const rows = useMemo(() => {
     if (mode === "peak") {
@@ -67,10 +67,9 @@ export function Rankings({
     <section className="section" id="rankings">
       <h2 className="section__title">Career & peak rankings</h2>
       <p className="section__lede">
-        The career list adds up how far each #1 finished ahead of #2, season after season — you can
-        think of it as a lifetime total of “typical gaps” over the runner-up. Switch to per-sport
-        normalized to make a normal title worth about 1 in every sport (that’s when Gretzky and Bolt
-        jump). Peak view ranks a single outrageous season instead.{" "}
+        Default ranking is per-sport normalized: each #1 season is worth about 1 in a typical year
+        for that sport, then summed across a career. Raw totals are a toggle away (Kasparov leads
+        raw because chess’s top-100 pool stretches leader margins). Peak view ranks a single season.{" "}
         <a href="#methods">How we score →</a>
       </p>
 

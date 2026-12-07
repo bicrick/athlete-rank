@@ -24,6 +24,9 @@
   --sport-cricket: #5a4a2a;
   --sport-track: #a33b2b;
   --sport-track-w: #8b3d5a;
+  --sport-chess: #3d4a3f;
+  --sport-f1: #8b1e1e;
+  --sport-wnba: #b85a1a;
 
   --font-display: "Archivo Narrow", "Arial Narrow", sans-serif;
   --font-body: "Newsreader", Georgia, serif;
@@ -304,10 +307,18 @@ button {
   border-color: var(--finish);
 }
 
+.hero__metric-note {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(238, 242, 232, 0.75);
+}
+
 .hero__ladder {
   display: grid;
   gap: 0.35rem;
-  margin-top: 1rem;
+  margin-top: 0.65rem;
   max-width: 36rem;
 }
 

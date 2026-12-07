@@ -21,9 +21,27 @@ export interface RankingAthlete {
 }
 
 export interface RankingsFile {
+  defaultMethod?: MethodKey;
   methods: { key: MethodKey; label: string; unit: string }[];
   athletes: RankingAthlete[];
   sports: string[];
+}
+
+export interface CoverageFile {
+  rows: {
+    sport: string;
+    league: string;
+    metric: string;
+    years: string;
+    first: number;
+    last: number;
+    seasons: number;
+    athletes: number;
+    median_pool: number | null;
+    in_integral: boolean;
+    source: string;
+  }[];
+  gaps: string[];
 }
 
 export interface PeakRow {
@@ -120,6 +138,7 @@ export interface AthleteDetail {
 
 export interface MetaFile {
   title: string;
+  headlineMetric?: string;
   definition: Record<string, string>;
   coverage: {
     s: string;
@@ -135,5 +154,8 @@ export interface MetaFile {
     integralTop: [string, number, number][];
     normNote: string;
     peakNote: string;
+    rawNote?: string;
   };
+  ruthTotal?: number;
+  ruthSeasons?: { y: number; margin: number; note: string }[];
 }

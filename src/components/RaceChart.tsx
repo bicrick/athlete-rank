@@ -98,8 +98,8 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
     <section className="section" id="race">
       <h2 className="section__title">Running total: cumulative integral</h2>
       <p className="section__lede">
-        Watch those banked #1 gaps stack up over calendar time — Ruth’s line is the integral climbing
-        toward 14.92. Scrub the years or hit play; toggle up to eight careers.
+        Watch normalized #1 gaps stack over calendar time — Ruth climbs toward 31; Tiger and
+        Kasparov join the field. Scrub the years or hit play; toggle up to eight careers.
       </p>
 
       <div className="controls">

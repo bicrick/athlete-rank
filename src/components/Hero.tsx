@@ -6,18 +6,19 @@ export function Hero({ meta }: { meta: MetaFile }) {
       <div className="hero__inner">
         <h1 className="hero__brand">The Most Dominant Athletes of All Time, by the Numbers</h1>
         <p className="hero__sub">
-          A leave-one-out, season-by-season measure of how far the #1 athlete stood above the rest of
-          the field — then summed across every year they led. Real data across baseball, basketball,
-          hockey, tennis, soccer, track, cricket, golf, and the NFL.
+          How far the #1 athlete stood above the rest of the field — banked every season they led,
+          then scaled so a typical title is worth about 1 in every sport. Real data across baseball
+          (1876+), chess, F1, golf, hockey, tennis, soccer, track, cricket, WNBA, and the NFL.
         </p>
         <div className="hero__cta">
           <a className="primary" href="#rankings">
             Explore the rankings
           </a>
-          <a href="#lines">Season number lines</a>
-          <a href="#methods">Methods & caveats</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#methods">How scoring works</a>
         </div>
-        <div className="hero__ladder" aria-label="Top ten by raw dominance integral">
+        <p className="hero__metric-note">Top 10 by per-sport normalized integral</p>
+        <div className="hero__ladder" aria-label="Top ten by per-sport normalized dominance integral">
           {meta.headline.integralTop.map(([name, score, years], i) => (
             <div
               className="hero__ladder-row"
@@ -31,7 +32,7 @@ export function Hero({ meta }: { meta: MetaFile }) {
                   {years}× #1
                 </span>
               </span>
-              <span>{score.toFixed(2)}</span>
+              <span>{score.toFixed(1)}</span>
             </div>
           ))}
         </div>

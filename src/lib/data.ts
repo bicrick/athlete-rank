@@ -1,6 +1,7 @@
 import type {
   AthleteDetail,
   AthleteIndexRow,
+  CoverageFile,
   MetaFile,
   PeakRow,
   RaceSeries,
@@ -35,6 +36,7 @@ export const loadAthleteIndex = () =>
   getJson<{ athletes: AthleteIndexRow[] }>("data/athlete-index.json");
 export const loadAthlete = (file: string) =>
   getJson<AthleteDetail>(`data/athletes/${file}.json`);
+export const loadCoverage = () => getJson<CoverageFile>("data/coverage.json");
 
 export function sportColor(sport: string): string {
   const map: Record<string, string> = {
@@ -49,6 +51,9 @@ export function sportColor(sport: string): string {
     Cricket: "var(--sport-cricket)",
     "Track (M)": "var(--sport-track)",
     "Track (W)": "var(--sport-track-w)",
+    Chess: "var(--sport-chess)",
+    F1: "var(--sport-f1)",
+    WNBA: "var(--sport-wnba)",
   };
   return map[sport] ?? "var(--ink)";
 }

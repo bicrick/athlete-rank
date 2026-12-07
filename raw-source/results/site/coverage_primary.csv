@@ -1,0 +1,33 @@
+sport,league,metric,first,last,seasons,athletes,source
+American football,NFL,QB adj. net yards/attempt (ANY/A),1970,2024,55,355,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+Baseball,AA,"OPS+ (park-adj, batting)",1882,1891,10,318,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AL,"OPS+ (park-adj, batting)",1901,2025,125,2984,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ANL,"OPS+ (park-adj, batting)",1929,1929,1,55,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ECL,"OPS+ (park-adj, batting)",1923,1928,6,153,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,EWL,"OPS+ (park-adj, batting)",1932,1932,1,83,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,FL,"OPS+ (park-adj, batting)",1914,1915,2,113,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NAL,"OPS+ (park-adj, batting)",1937,1943,6,91,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NL,"OPS+ (park-adj, batting)",1876,2025,150,3406,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NN2,"OPS+ (park-adj, batting)",1933,1948,16,267,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NNL,"OPS+ (park-adj, batting)",1920,1931,12,259,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NSL,"OPS+ (park-adj, batting)",1932,1932,1,50,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,PL,"OPS+ (park-adj, batting)",1890,1890,1,86,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,UA,"OPS+ (park-adj, batting)",1884,1884,1,63,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Basketball,ABA,PER,1968,1976,9,215,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,NBA,PER,1952,2025,74,2078,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball (W),WNBA,PER,1997,2025,29,518,Basketball-Reference WNBA season pages
+Chess,FIDE,FIDE rating (top 100 active),1970,2025,56,747,FIDE lists via github.com/ianrastall/fide-db-archive (FIDE + OlimpBase)
+Cricket,Test,Career Test batting average vs contemporaries (top-6),1877,2025,122,671,ESPNcricinfo Statsguru
+Formula 1,F1,Points per start (fixed 25-18-15 table),1950,2025,76,386,f1db/f1db CSV release v2026.23.0
+Golf,PGA Tour,Scoring average,1980,2025,45,1316,pgatour.com stat 120 via Wayback Machine (1980-2009); github.com/mbove1229/PGA_TOUR_ANALYTICS (2010-25)
+Hockey,NHL,Points per game (forwards),1918,2025,107,3232,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,WHA,Points per game (forwards),1973,1979,7,382,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Soccer,Bundesliga,League goals+assists per 90,2000,2025,26,926,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,La Liga,League goals+assists per 90,2000,2025,26,927,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Ligue 1,League goals+assists per 90,2000,2025,26,924,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Premier League,League goals+assists per 90,1992,2025,34,1211,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Serie A,League goals+assists per 90,2000,2025,26,843,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Tennis (men),ATP,Year-end Elo,1970,2025,56,1196,Sackmann tennis_atp via github mirrors (lukdmine/tennis_atp; Aneeshers/tennis-sackmann-archive for 2025)
+Tennis (women),WTA,Year-end Elo,1970,2025,56,1109,Sackmann tennis_wta via github.com/Aneeshers/tennis-sackmann-archive
+Track (M),World,"10,000m season best",2001,2023,23,4900,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,"10,000m season best",2001,2023,23,4505,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AthleteDetailView } from "./components/AthleteDetail";
+import { Coverage } from "./components/Coverage";
 import { Hero } from "./components/Hero";
 import { Methods } from "./components/Methods";
 import { NumberLines } from "./components/NumberLines";
@@ -7,6 +8,7 @@ import { RaceChart } from "./components/RaceChart";
 import { Rankings } from "./components/Rankings";
 import {
   loadAthleteIndex,
+  loadCoverage,
   loadMeta,
   loadPeaks,
   loadRace,
@@ -15,6 +17,7 @@ import {
 } from "./lib/data";
 import type {
   AthleteIndexRow,
+  CoverageFile,
   MetaFile,
   PeakRow,
   RaceSeries,
@@ -28,6 +31,7 @@ export default function App() {
   const [race, setRace] = useState<RaceSeries[]>([]);
   const [streams, setStreams] = useState<StreamCatalogItem[]>([]);
   const [meta, setMeta] = useState<MetaFile | null>(null);
+  const [coverage, setCoverage] = useState<CoverageFile | null>(null);
   const [athleteIndex, setAthleteIndex] = useState<AthleteIndexRow[]>([]);
   const [focus, setFocus] = useState<{ name?: string; id?: string }>({});
   const [error, setError] = useState<string | null>(null);
@@ -40,14 +44,16 @@ export default function App() {
       loadStreamsCatalog(),
       loadMeta(),
       loadAthleteIndex(),
+      loadCoverage(),
     ])
-      .then(([r, p, raceFile, s, m, a]) => {
+      .then(([r, p, raceFile, s, m, a, cov]) => {
         setRankings(r);
         setPeaks(p.primary);
         setRace(raceFile.series);
         setStreams(s.streams);
         setMeta(m);
         setAthleteIndex(a.athletes);
+        setCoverage(cov);
       })
       .catch((e: Error) => setError(e.message));
   }, []);
@@ -94,6 +100,9 @@ export default function App() {
             <a href="#athlete">Athletes</a>
           </li>
           <li>
+            <a href="#coverage">Coverage</a>
+          </li>
+          <li>
             <a href="#methods">Methods</a>
           </li>
         </ul>
@@ -112,12 +121,14 @@ export default function App() {
           focusId={focus.id}
         />
       )}
+      {coverage && <Coverage data={coverage} />}
       <Methods meta={meta} />
 
       <footer className="site-footer">
         <div>
-          Precomputed from the athlete-rank analysis CSVs. Static build — no server required.{" "}
-          Numbers on the hero ladder match the raw dominance integral (Babe Ruth 14.92 … Messi 6.11).
+          Precomputed from the v3 athlete-rank site exports. Static build — no server required.
+          Headline ladder is per-sport normalized (Ruth 31.0 … Pedro 16.5); raw totals remain a
+          toggle.
         </div>
       </footer>
     </div>

@@ -1,0 +1,104 @@
+sport,league,metric,first,last,seasons,athletes,rows,median_pool,in_integral,source
+American football,NFL,QB adj. net yards/attempt (ANY/A),1970,2024,55,355,1642,32.0,True,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+American football,NFL,Receiving yards per game (30+ catches),1970,2024,55,1750,6133,124.0,False,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+American football,NFL,Rushing yards per game (100+ carries),1970,2024,55,754,2467,45.0,False,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+Baseball,AA,Home runs,1882,1891,10,206,475,48.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AA,"OPS+ (park-adj, batting)",1882,1891,10,206,475,48.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AA,Run prevention: ERA vs league (park-adj; shown as ERA+),1882,1891,10,123,244,26.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AA,Strikeout rate (K/BF),1882,1891,10,123,244,26.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AL,Home runs,1901,2025,125,1728,6969,64.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AL,"OPS+ (park-adj, batting)",1901,2025,125,1728,6969,64.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AL,Run prevention: ERA vs league (park-adj; shown as ERA+),1901,2025,125,1270,4403,36.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,AL,Strikeout rate (K/BF),1901,2025,125,1270,4403,36.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ANL,Home runs,1929,1929,1,34,34,34.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ANL,"OPS+ (park-adj, batting)",1929,1929,1,34,34,34.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ANL,Run prevention: ERA vs league (park-adj; shown as ERA+),1929,1929,1,21,21,21.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ANL,Strikeout rate (K/BF),1929,1929,1,21,21,21.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ECL,Home runs,1923,1928,6,112,263,42.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ECL,"OPS+ (park-adj, batting)",1923,1928,6,112,263,42.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ECL,Run prevention: ERA vs league (park-adj; shown as ERA+),1923,1928,6,61,157,28.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,ECL,Strikeout rate (K/BF),1923,1928,6,58,128,25.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,EWL,Home runs,1932,1932,1,56,56,56.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,EWL,"OPS+ (park-adj, batting)",1932,1932,1,56,56,56.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,EWL,Run prevention: ERA vs league (park-adj; shown as ERA+),1932,1932,1,32,32,32.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,EWL,Strikeout rate (K/BF),1932,1932,1,32,32,32.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,FL,Home runs,1914,1915,2,61,81,41.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,FL,"OPS+ (park-adj, batting)",1914,1915,2,61,81,41.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,FL,Run prevention: ERA vs league (park-adj; shown as ERA+),1914,1915,2,52,71,37.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,FL,Strikeout rate (K/BF),1914,1915,2,48,65,33.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NAL,Home runs,1937,1942,3,38,48,13.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NAL,"OPS+ (park-adj, batting)",1937,1942,3,38,48,13.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NAL,Run prevention: ERA vs league (park-adj; shown as ERA+),1937,1943,6,54,91,15.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NAL,Strikeout rate (K/BF),1937,1943,6,54,91,15.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NL,Home runs,1876,2025,150,1981,8022,56.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NL,"OPS+ (park-adj, batting)",1876,2025,150,1981,8022,56.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NL,Run prevention: ERA vs league (park-adj; shown as ERA+),1876,2025,150,1481,5168,36.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NL,Strikeout rate (K/BF),1876,2025,150,1481,5168,36.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NN2,Home runs,1933,1948,15,148,425,31.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NN2,"OPS+ (park-adj, batting)",1933,1948,15,148,425,31.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NN2,Run prevention: ERA vs league (park-adj; shown as ERA+),1933,1948,16,128,349,22.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NN2,Strikeout rate (K/BF),1933,1948,16,128,349,22.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NNL,Home runs,1920,1930,11,144,411,38.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NNL,"OPS+ (park-adj, batting)",1920,1930,11,144,411,38.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NNL,Run prevention: ERA vs league (park-adj; shown as ERA+),1920,1931,12,127,335,30.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NNL,Strikeout rate (K/BF),1920,1931,12,125,309,30.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NSL,Home runs,1932,1932,1,30,30,30.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NSL,"OPS+ (park-adj, batting)",1932,1932,1,30,30,30.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NSL,Run prevention: ERA vs league (park-adj; shown as ERA+),1932,1932,1,22,22,22.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,NSL,Strikeout rate (K/BF),1932,1932,1,22,22,22.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,PL,Home runs,1890,1890,1,57,57,57.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,PL,"OPS+ (park-adj, batting)",1890,1890,1,57,57,57.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,PL,Run prevention: ERA vs league (park-adj; shown as ERA+),1890,1890,1,30,30,30.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,PL,Strikeout rate (K/BF),1890,1890,1,30,30,30.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,UA,Home runs,1884,1884,1,41,41,41.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,UA,"OPS+ (park-adj, batting)",1884,1884,1,41,41,41.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,UA,Run prevention: ERA vs league (park-adj; shown as ERA+),1884,1884,1,27,27,27.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Baseball,UA,Strikeout rate (K/BF),1884,1884,1,27,27,27.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
+Basketball,ABA,PER,1968,1976,9,215,627,72.0,True,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,ABA,Points per game,1968,1976,9,216,628,73.0,False,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,ABA,Win shares per 48 min,1968,1976,9,215,627,72.0,False,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,NBA,PER,1952,2025,74,2078,11051,194.0,True,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,NBA,Points per game,1950,2025,76,2203,11334,194.0,False,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball,NBA,Win shares per 48 min,1952,2025,74,2078,11051,194.0,False,"Basketball-Reference season pages (NBA 1950-2025, ABA 1968-76)"
+Basketball (W),WNBA,PER,1997,2025,29,518,2299,78.0,True,Basketball-Reference WNBA season pages
+Basketball (W),WNBA,Points per game,1997,2025,29,519,2307,78.0,False,Basketball-Reference WNBA season pages
+Basketball (W),WNBA,Win shares per 40 min,1997,2025,29,518,2299,78.0,False,Basketball-Reference WNBA season pages
+Chess,FIDE,FIDE rating (top 100 active),1970,2025,56,747,5600,100.0,True,FIDE lists via github.com/ianrastall/fide-db-archive (FIDE + OlimpBase)
+Cricket,Test,Career Test batting average vs contemporaries (top-6),1877,2025,122,671,671,140.0,True,ESPNcricinfo Statsguru
+Cricket,Test,"Test batting average, top-6 batters (calendar year, 6+ inns)",1896,2025,96,963,3678,53.0,False,ESPNcricinfo Statsguru
+Formula 1,F1,Points per start (fixed 25-18-15 table),1950,2025,76,386,1727,22.0,True,f1db/f1db CSV release v2026.23.0
+Golf,PGA Tour,Scoring average,1980,2025,45,1316,8388,189.0,True,pgatour.com stat 120 via Wayback Machine (1980-2009); github.com/mbove1229/PGA_TOUR_ANALYTICS (2010-25)
+Hockey,NHL,Goals per game (forwards),1918,2025,107,3232,20093,325.0,False,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,NHL,Points per game (forwards),1918,2025,107,3232,20093,325.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,WHA,Goals per game (forwards),1973,1979,7,382,964,156.0,False,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,WHA,Points per game (forwards),1973,1979,7,382,964,156.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Soccer,Bundesliga,League goals per 90,2000,2025,26,926,2156,83.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Bundesliga,League goals+assists per 90,2000,2025,26,926,2156,83.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,La Liga,League goals per 90,2000,2025,26,927,2338,91.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,La Liga,League goals+assists per 90,2000,2025,26,927,2338,91.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Ligue 1,League goals per 90,2000,2025,26,924,2069,82.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Ligue 1,League goals+assists per 90,2000,2025,26,924,2069,82.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Premier League,League goals per 90,1992,2025,34,1211,3222,93.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Premier League,League goals+assists per 90,1992,2025,34,1211,3222,93.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Serie A,League goals per 90,2000,2025,26,843,2216,89.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Serie A,League goals+assists per 90,2000,2025,26,843,2216,89.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Tennis (men),ATP,Season match win %,1968,2025,58,992,5099,88.0,False,Sackmann tennis_atp via github mirrors (lukdmine/tennis_atp; Aneeshers/tennis-sackmann-archive for 2025)
+Tennis (men),ATP,Year-end Elo,1970,2025,56,1196,6617,120.0,True,Sackmann tennis_atp via github mirrors (lukdmine/tennis_atp; Aneeshers/tennis-sackmann-archive for 2025)
+Tennis (women),WTA,Season match win %,1968,2025,58,832,3755,69.0,False,Sackmann tennis_wta via github.com/Aneeshers/tennis-sackmann-archive
+Tennis (women),WTA,Year-end Elo,1970,2025,56,1109,5493,101.0,True,Sackmann tennis_wta via github.com/Aneeshers/tennis-sackmann-archive
+Track (M),World,"10,000m season best",2001,2023,23,984,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,100m season best,2001,2023,23,794,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,1500m season best,2001,2023,23,770,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,200m season best,2001,2023,23,867,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,400m season best,2001,2023,23,808,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,5000m season best,2001,2023,23,853,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,800m season best,2001,2023,23,754,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (M),World,Steeplechase season best,2001,2023,23,685,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,"10,000m season best",2001,2023,23,996,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,100m season best,2001,2023,23,767,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,1500m season best,2001,2023,23,747,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,200m season best,2001,2023,23,823,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,400m season best,2001,2023,23,781,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,5000m season best,2001,2023,23,905,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,800m season best,2001,2023,23,753,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper
+Track (W),World,Steeplechase season best,2001,2023,23,777,2300,100.0,True,World Athletics top lists via github.com/kaijchang/worldathletics-toplist-scraper

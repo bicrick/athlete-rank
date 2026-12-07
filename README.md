@@ -49,12 +49,11 @@ This repo includes `.github/workflows/pages.yml`. For a public `bicrick/athlete-
 
 ## Data
 
-Source analysis README, Python scoring code, and CSV/JSON results live under `raw-source/`. Season CSVs are large; the site ships trimmed stream/athlete JSON only. Metric definitions:
+Built from the v3 `results/site/*` exports (`scripts/prepare-data.py`). Source README and site JSON live under `raw-source/`. Season CSVs are large; the site ships trimmed stream/athlete JSON only.
 
-- **Dominance integral**: sum over seasons at #1 of (leader − runner-up) / SD of the rest of that season’s field.
-- **Per-sport normalized**: divide each season margin by that sport’s average leader margin.
-- **Robust**: MAD denominator instead of SD.
-- **Peak**: pool-size-adjusted leave-one-out z (`z_adj`).
+- **Headline**: per-sport normalized dominance integral (`total_norm`).
+- **Raw / robust**: available via ranking toggles.
+- **Coverage**: `coverage.json` table + explicit gap list.
 
 ## Design
 
