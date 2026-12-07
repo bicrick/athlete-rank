@@ -9,24 +9,32 @@ import type {
   StreamFile,
 } from "./types";
 
+const baseUrl = import.meta.env.BASE_URL || "/";
+
+function dataUrl(path: string): string {
+  const clean = path.replace(/^\//, "");
+  return `${baseUrl}${clean}`;
+}
+
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Failed to load ${path}`);
+  const url = dataUrl(path);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load ${url}`);
   return res.json() as Promise<T>;
 }
 
-export const loadRankings = () => getJson<RankingsFile>("/data/rankings.json");
-export const loadPeaks = () => getJson<{ primary: PeakRow[] }>("/data/peaks.json");
-export const loadRace = () => getJson<{ series: RaceSeries[] }>("/data/race.json");
+export const loadRankings = () => getJson<RankingsFile>("data/rankings.json");
+export const loadPeaks = () => getJson<{ primary: PeakRow[] }>("data/peaks.json");
+export const loadRace = () => getJson<{ series: RaceSeries[] }>("data/race.json");
 export const loadStreamsCatalog = () =>
-  getJson<{ streams: StreamCatalogItem[] }>("/data/streams.json");
+  getJson<{ streams: StreamCatalogItem[] }>("data/streams.json");
 export const loadStream = (slug: string) =>
-  getJson<StreamFile>(`/data/streams/${slug}.json`);
-export const loadMeta = () => getJson<MetaFile>("/data/meta.json");
+  getJson<StreamFile>(`data/streams/${slug}.json`);
+export const loadMeta = () => getJson<MetaFile>("data/meta.json");
 export const loadAthleteIndex = () =>
-  getJson<{ athletes: AthleteIndexRow[] }>("/data/athlete-index.json");
+  getJson<{ athletes: AthleteIndexRow[] }>("data/athlete-index.json");
 export const loadAthlete = (file: string) =>
-  getJson<AthleteDetail>(`/data/athletes/${file}.json`);
+  getJson<AthleteDetail>(`data/athletes/${file}.json`);
 
 export function sportColor(sport: string): string {
   const map: Record<string, string> = {
