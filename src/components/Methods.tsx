@@ -47,6 +47,11 @@ export function Methods({
             <span className="mono">z</span>.
           </p>
           <p>
+            We count every season against the field rather than only the gap over second place so
+            overlapping stars are not scored as if they cancelled each other — the surplus above{" "}
+            {thr} SD is what matters, whether or not a peer was close.
+          </p>
+          <p>
             The default threshold is {thr}, not 2. At 2, a typical Formula 1 champion sits near{" "}
             <span className="mono">z ≈ 1.93</span>, so most world champions contribute nothing and
             the sport’s normalizer collapses. At {thr}, an ordinary #1-calibre season counts as about{" "}
@@ -71,8 +76,8 @@ export function Methods({
           <p>
             Each season you finish #1, measure the lead over the runner-up in those typical gaps and
             bank it. Add every deposit across a career and you get the{" "}
-            <strong>dominance integral</strong> — useful for “most untouchable,” unfair when two
-            outliers share an era.
+            <strong>dominance integral</strong> — useful for “most untouchable,” a different question
+            from clearance of the whole pack.
           </p>
           {ruth.length > 0 && (
             <>

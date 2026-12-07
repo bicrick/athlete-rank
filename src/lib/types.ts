@@ -27,16 +27,32 @@ export interface RankingAthlete {
   threshold?: number;
 }
 
+export interface RankingViewSpec {
+  available?: boolean;
+  defaultKey?: string;
+  methods?: { key: string; label: string; unit: string }[];
+}
+
 export interface RankingsFile {
   schemaVersion?: string;
   defaultMethod?: MethodKey;
   methods: { key: MethodKey; label: string; unit: string }[];
   athletes: RankingAthlete[];
+  /** v5: time-normalized / per-season dominance lists */
+  perSeasonAthletes?: RankingAthlete[];
+  /** v5: peak-window lists (best 3 / 5 / 10 keyed via methods) */
+  peakAthletes?: RankingAthlete[];
   untouchableAthletes?: RankingAthlete[];
   sports: string[];
   fieldDominanceDefault?: string;
   fieldDominanceThreshold?: number;
   fieldDominanceMethods?: { key: string; label: string; unit: string }[];
+  /** Optional v5 view descriptors for Career / Per season / Peak 5 */
+  rankingViews?: {
+    career?: RankingViewSpec;
+    per_season?: RankingViewSpec;
+    peak_5?: RankingViewSpec;
+  };
 }
 
 export interface CoverageFile {

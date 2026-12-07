@@ -266,6 +266,15 @@ button {
   color: var(--ink);
 }
 
+.rank-fig__views {
+  margin-bottom: 0.75rem;
+}
+
+.rank-fig__views button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .rank-fig__controls {
   display: flex;
   flex-wrap: wrap;

@@ -1,13 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { sportColor } from "../../lib/data";
 import {
   athletesFor,
   defaultHeadlineKey,
-  headlineMethods,
+  headlineViews,
   scoreOf,
   sortAthletes,
   thresholdOf,
   untouchableMethods,
+  type RankingViewId,
 } from "../../lib/rankingConfig";
 import type { RankingAthlete, RankingsFile } from "../../lib/types";
 
@@ -22,23 +23,40 @@ export function RankingTable({
   onSelect: (name: string, id?: string) => void;
   limit?: number;
 }) {
+  const views = kind === "headline" ? headlineViews(data) : null;
+  const [view, setView] = useState<RankingViewId>("career");
+  const activeView = views?.find((v) => v.id === view) ?? views?.[0];
+
   const methods =
-    kind === "headline" ? headlineMethods(data) : untouchableMethods(data);
+    kind === "headline"
+      ? (activeView?.methods ?? [])
+      : untouchableMethods(data);
+
   const [method, setMethod] = useState(
-    kind === "headline" ? defaultHeadlineKey(data) : "total_norm",
+    kind === "headline"
+      ? (activeView?.defaultKey ?? defaultHeadlineKey(data))
+      : "total_norm",
   );
   const [sport, setSport] = useState("All");
   const [q, setQ] = useState("");
 
-  const pool = athletesFor(data, kind);
+  useEffect(() => {
+    if (kind !== "headline" || !activeView) return;
+    const keys = activeView.methods.map((m) => m.key);
+    const next = activeView.defaultKey ?? keys[0];
+    if (next && !keys.includes(method)) setMethod(next);
+  }, [kind, activeView, method]);
+
+  const pool = athletesFor(data, kind, kind === "headline" ? view : undefined);
   const thr = thresholdOf(data);
 
   const rows = useMemo(() => {
+    if (!methods.length) return [];
     return sortAthletes(pool, method)
       .filter((a) => sport === "All" || a.sport === sport)
       .filter((a) => !q || a.name.toLowerCase().includes(q.toLowerCase()))
       .slice(0, limit);
-  }, [pool, method, sport, q, limit]);
+  }, [pool, method, sport, q, limit, methods.length]);
 
   const max = Math.max(...rows.map((a) => scoreOf(a, method)), 1);
   const methodMeta = methods.find((m) => m.key === method) ?? methods[0];
@@ -49,10 +67,34 @@ export function RankingTable({
 
   return (
     <div className="rank-fig">
+      {views && (
+        <div className="seg rank-fig__views" role="group" aria-label="Ranking lens">
+          {views.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              aria-pressed={view === v.id}
+              disabled={!v.available}
+              title={v.available ? v.label : `${v.label} — coming in a later data bundle`}
+              onClick={() => {
+                if (!v.available) return;
+                setView(v.id);
+                setMethod(v.defaultKey ?? v.methods[0]?.key ?? method);
+              }}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="rank-fig__controls">
         <label>
           Scoring
-          <select value={method} onChange={(e) => setMethod(e.target.value)}>
+          <select
+            value={method}
+            onChange={(e) => setMethod(e.target.value)}
+            disabled={!methods.length || (kind === "headline" && !activeView?.available)}
+          >
             {methods.map((m) => (
               <option key={m.key} value={m.key}>
                 {m.label}
@@ -79,7 +121,13 @@ export function RankingTable({
         </label>
       </div>
       <p className="rank-fig__unit">{methodMeta?.unit}</p>
-      {kind === "headline" && method === "total" && (
+      {kind === "headline" && view !== "career" && !activeView?.available && (
+        <p className="interim-note">
+          This lens lands with the next data bundle (time-normalized rates and peak
+          windows). Career total remains the headline until then.
+        </p>
+      )}
+      {kind === "headline" && view === "career" && method === "total" && (
         <p className="interim-note">
           Raw field dominance sums excess above {thr} SD without sport
           normalization. Chess and tennis lead here because their pools are truncated
@@ -132,7 +180,13 @@ export function RankingTable({
           </tbody>
         </table>
       </div>
-      {!rows.length && <p className="empty">No athletes match those filters.</p>}
+      {!rows.length && (
+        <p className="empty">
+          {kind === "headline" && !activeView?.available
+            ? "This ranking lens is not in the current data bundle yet."
+            : "No athletes match those filters."}
+        </p>
+      )}
     </div>
   );
 }

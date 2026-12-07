@@ -3,13 +3,28 @@ import type { MethodKey, RankingAthlete, RankingsFile } from "./types";
 /**
  * Ranking schema adapter for essay slots.
  * Headline = field dominance (v4). Untouchable = gap-over-#2 integral.
+ * v5 will add per-season and peak-window athlete lists / method keys.
  */
 export type EssayRankKind = "headline" | "untouchable";
+
+/** Primary ranking lens — Career today; Per season / Peak 5 when v5 ships. */
+export type RankingViewId = "career" | "per_season" | "peak_5";
 
 export interface RankMethodOption {
   key: MethodKey | string;
   label: string;
   unit: string;
+}
+
+export interface RankingViewOption {
+  id: RankingViewId;
+  label: string;
+  /** False until the data bundle provides that lens. */
+  available: boolean;
+  methods: RankMethodOption[];
+  /** Optional alternate athlete list on RankingsFile (v5). */
+  athletesKey?: "athletes" | "perSeasonAthletes" | "peakAthletes";
+  defaultKey?: string;
 }
 
 export function headlineMethods(data: RankingsFile): RankMethodOption[] {
@@ -38,9 +53,66 @@ export function untouchableMethods(data: RankingsFile): RankMethodOption[] {
   );
 }
 
-export function athletesFor(data: RankingsFile, kind: EssayRankKind): RankingAthlete[] {
+/** Build Career / Per season / Peak 5 controls; unavailable views stay visible but disabled. */
+export function headlineViews(data: RankingsFile): RankingViewOption[] {
+  const careerMethods =
+    data.rankingViews?.career?.methods ?? headlineMethods(data);
+  const perSeason = data.rankingViews?.per_season;
+  const peak5 = data.rankingViews?.peak_5;
+
+  return [
+    {
+      id: "career",
+      label: "Career total",
+      available: true,
+      methods: careerMethods,
+      athletesKey: "athletes",
+      defaultKey: data.fieldDominanceDefault ?? data.defaultMethod ?? "total_norm",
+    },
+    {
+      id: "per_season",
+      label: "Per season",
+      available: Boolean(perSeason?.available && perSeason.methods?.length),
+      methods: perSeason?.methods ?? [
+        {
+          key: "per_season_norm",
+          label: "Dominance per season (coming)",
+          unit: "pending v5",
+        },
+      ],
+      athletesKey: "perSeasonAthletes",
+      defaultKey: perSeason?.defaultKey,
+    },
+    {
+      id: "peak_5",
+      label: "Peak 5",
+      available: Boolean(peak5?.available && peak5.methods?.length),
+      methods: peak5?.methods ?? [
+        {
+          key: "peak5_norm",
+          label: "Best five seasons (coming)",
+          unit: "pending v5",
+        },
+      ],
+      athletesKey: "peakAthletes",
+      defaultKey: peak5?.defaultKey,
+    },
+  ];
+}
+
+export function athletesFor(
+  data: RankingsFile,
+  kind: EssayRankKind,
+  view?: RankingViewId,
+): RankingAthlete[] {
   if (kind === "untouchable" && data.untouchableAthletes?.length) {
     return data.untouchableAthletes;
+  }
+  if (kind === "headline" && view === "per_season" && data.perSeasonAthletes?.length) {
+    return data.perSeasonAthletes;
+  }
+  if (kind === "headline" && view === "peak_5" && data.peakAthletes?.length) {
+    return data.peakAthletes;
   }
   return data.athletes;
 }

@@ -17,7 +17,6 @@ import type {
   MetaFile,
   RaceSeries,
   RankingsFile,
-  RivalPair,
   StreamCatalogItem,
 } from "./lib/types";
 
@@ -36,31 +35,6 @@ const Coverage = lazy(() =>
 
 function FigureFallback() {
   return <p className="muted figure-loading">Loading figure…</p>;
-}
-
-function RivalBlock({ pair }: { pair: RivalPair }) {
-  const jump = (from: number | null, to: number) =>
-    from != null ? (
-      <>
-        from <span className="mono">#{from}</span> on the gap integral to{" "}
-        <span className="mono">#{to}</span> under field dominance
-      </>
-    ) : (
-      <>
-        to <span className="mono">#{to}</span> under field dominance (no #1-gap seasons large enough
-        to place on the older ladder)
-      </>
-    );
-
-  return (
-    <p>
-      <strong>{pair.label}.</strong> {pair.a.name} sits at{" "}
-      <span className="mono">#{pair.a.fdRank}</span> normalized field dominance (
-      <span className="mono">{pair.a.fdNorm.toFixed(1)}</span>
-      ). {pair.b.name} moves {jump(pair.b.integralRank, pair.b.fdRank)} — both clear the field;
-      scoring only the gap between them had buried the second great.
-    </p>
-  );
 }
 
 export default function App() {
@@ -145,7 +119,6 @@ export default function App() {
   const topYears = topNorm[0]?.[2];
   const athleteCount = rankings.athletes.length;
   const sportCount = rankings.sports.length;
-  const rivals = meta.rivals ?? [];
 
   return (
     <article className="essay" id="top">
@@ -165,9 +138,6 @@ export default function App() {
               <a href="#ranking">The ranking</a>
             </li>
             <li>
-              <a href="#two-greats">Two greats</a>
-            </li>
-            <li>
               <a href="#untouchable">Untouchable</a>
             </li>
             <li>
@@ -180,8 +150,8 @@ export default function App() {
       <header className="essay-header reveal">
         <h1>{meta.title}</h1>
         <p className="dek">
-          An essay on measuring how far above a sport’s field an athlete stood — not how far ahead
-          of whoever finished second.
+          How far above a sport’s field did an athlete stand, season after season — in units that
+          travel across sports?
         </p>
         <p className="byline">
           Analysis essay · {sportCount} sports · {athleteCount.toLocaleString()} scored careers ·
@@ -193,24 +163,15 @@ export default function App() {
         <h2>The question</h2>
         <p>
           Most “greatest ever” arguments collapse into taste. This project asks a narrower question
-          that data can answer: in the seasons that mattered, how far above their own field was this
-          athlete?
+          that data can answer: how far above their own field was this athlete, in the seasons that
+          mattered?
         </p>
         <p>
-          Comparing someone to second place sounds fair until two giants share an era. If Michael
-          Jordan and a peer of equal height both finish seasons miles clear of the pack, scoring
-          only the gap between them treats their brilliance as a wash. Rivalry should not cancel
-          greatness.
-        </p>
-        <blockquote className="pullquote">
-          Two Michael Jordans at once shouldn’t cancel out.
-          <cite>The motivation for field dominance</cite>
-        </blockquote>
-        <p>
-          So the headline metric credits every season an athlete clears a high bar against the whole
-          field — how far above {thr} standard deviations they stood, leave-one-out — and sums that
-          surplus across a career. The older gap-over-#2 integral stays as a secondary section: useful
-          for “most untouchable,” wrong as a cross-era greatness ladder when two greats overlap.
+          The headline answer is <strong>field dominance</strong>: each season, credit how far above{" "}
+          {thr} standard deviations an athlete stood versus everyone else (leave-one-out), then sum
+          that surplus over a career and re-scale by sport so a typical #1-calibre year is about 1.0
+          everywhere. The older gap-over-#2 integral remains as a secondary view for seasons finished
+          first.
         </p>
       </section>
 
@@ -225,8 +186,7 @@ export default function App() {
         <p>
           Field dominance keeps only the part of that lead above {thr} SD and adds those surplus
           units across <em>all</em> qualified seasons — one best-z season per sport per year — then
-          divides by each sport’s typical #1 excess so an ordinary championship year is about 1.0
-          everywhere.
+          divides by each sport’s typical #1 excess.
         </p>
       </section>
 
@@ -258,8 +218,8 @@ export default function App() {
                   across <span className="mono">{topYears}</span> contributing seasons
                 </>
               ) : null}
-              . Toggle to raw to see how chess and tennis climb when truncated top pools are not
-              re-scaled — then switch back for the cross-sport ladder.
+              . Career total is the active lens; Per season and Peak 5 switch on when the next data
+              bundle lands. Toggle raw vs normalized within Career total to see pool-size effects.
             </>
           ) : (
             <>The headline table loads from the field-dominance export.</>
@@ -270,27 +230,10 @@ export default function App() {
 
       <Figure
         n={2}
-        caption="Headline ranking: field dominance. Default scoring is per-sport normalized; raw is available as a toggle with a note on pool-size inflation. Tap a name to open the athlete explorer."
+        caption="Headline ranking: field dominance. Career total is live; Per season and Peak 5 are wired for the next data bundle. Within Career total, normalized is the default and raw is a toggle."
       >
         <RankingTable data={rankings} kind="headline" onSelect={onSelectAthlete} />
       </Figure>
-
-      <section className="essay-section" id="two-greats">
-        <h2>Two greats at once</h2>
-        <p>
-          The gap-over-second-place integral answers a different question: how untouchable was the
-          champion relative to the nearest rival? That punishes eras with two outliers. Field
-          dominance asks whether each athlete cleared the field, not whether they cleared each
-          other.
-        </p>
-        {rivals.map((pair) => (
-          <RivalBlock key={pair.label} pair={pair} />
-        ))}
-        <p>
-          Scrub the number lines for seasons where gold and cinder both sit far right of zero —
-          those are the years the older metric under-credits.
-        </p>
-      </section>
 
       <section className="essay-section" id="untouchable">
         <h2>The most untouchable</h2>
@@ -365,6 +308,12 @@ export default function App() {
             <li key={c}>{c}</li>
           ))}
         </ul>
+        <p className="muted">
+          A later data bundle is planned to add time-normalized (per-season) rankings with a
+          minimum-seasons guard, peak windows (best 3 / 5 / 10), broader sport coverage, and a
+          “How robust is this?” check — the ranking figure already reserves Career total / Per
+          season / Peak 5 switches for that.
+        </p>
       </section>
 
       <LazyMount>

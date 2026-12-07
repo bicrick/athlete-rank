@@ -159,6 +159,46 @@ def main() -> None:
                     "unit": f"sum max(0, z − {threshold:g}) · chess/tennis inflate pools",
                 },
             ],
+            "rankingViews": {
+                "career": {
+                    "available": True,
+                    "defaultKey": "total_norm",
+                    "methods": [
+                        {
+                            "key": "total_norm",
+                            "label": "Per-sport normalized (headline)",
+                            "unit": f"typical #1-calibre seasons · max(0, z − {threshold:g})",
+                        },
+                        {
+                            "key": "total",
+                            "label": "Raw field dominance",
+                            "unit": f"sum max(0, z − {threshold:g}) · chess/tennis inflate pools",
+                        },
+                    ],
+                },
+                "per_season": {
+                    "available": False,
+                    "defaultKey": "per_season_norm",
+                    "methods": [
+                        {
+                            "key": "per_season_norm",
+                            "label": "Dominance per season (coming)",
+                            "unit": "pending v5",
+                        }
+                    ],
+                },
+                "peak_5": {
+                    "available": False,
+                    "defaultKey": "peak5_norm",
+                    "methods": [
+                        {
+                            "key": "peak5_norm",
+                            "label": "Best five seasons (coming)",
+                            "unit": "pending v5",
+                        }
+                    ],
+                },
+            },
             "methods": [
                 {
                     "key": "total_norm",
