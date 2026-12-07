@@ -229,7 +229,7 @@ export default function App() {
 
       <Figure
         n={2}
-        caption="Headline ranking by field dominance. Normalized is the default; raw is available as a toggle. Tap a name to open the athlete explorer."
+        caption="Ranking by field dominance. Normalized is the default; raw is available as a toggle. Tap a name to open the athlete explorer."
       >
         <RankingTable data={rankings} kind="headline" onSelect={onSelectAthlete} />
       </Figure>
