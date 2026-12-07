@@ -42,7 +42,7 @@ export function Methods({ meta }: { meta: MetaFile }) {
       </Figure>
 
       <article className="essay-section methods-block">
-        <h3>Field dominance (the headline)</h3>
+        <h3>Field dominance</h3>
         <p>
           You can think of field dominance as keeping only the part of a season that sits above a
           high bar. Each season earns{" "}

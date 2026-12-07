@@ -150,13 +150,13 @@ def main() -> None:
             "fieldDominanceMethods": [
                 {
                     "key": "total_norm",
-                    "label": "Per-sport normalized (headline)",
+                    "label": "Per-sport normalized",
                     "unit": f"typical #1-calibre seasons · max(0, z − {threshold:g})",
                 },
                 {
                     "key": "total",
                     "label": "Raw field dominance",
-                    "unit": f"sum max(0, z − {threshold:g}) · chess/tennis inflate pools",
+                    "unit": f"sum max(0, z − {threshold:g})",
                 },
             ],
             "rankingViews": {
@@ -166,37 +166,25 @@ def main() -> None:
                     "methods": [
                         {
                             "key": "total_norm",
-                            "label": "Per-sport normalized (headline)",
+                            "label": "Per-sport normalized",
                             "unit": f"typical #1-calibre seasons · max(0, z − {threshold:g})",
                         },
                         {
                             "key": "total",
                             "label": "Raw field dominance",
-                            "unit": f"sum max(0, z − {threshold:g}) · chess/tennis inflate pools",
+                            "unit": f"sum max(0, z − {threshold:g})",
                         },
                     ],
                 },
                 "per_season": {
                     "available": False,
                     "defaultKey": "per_season_norm",
-                    "methods": [
-                        {
-                            "key": "per_season_norm",
-                            "label": "Dominance per season (coming)",
-                            "unit": "pending v5",
-                        }
-                    ],
+                    "methods": [],
                 },
                 "peak_5": {
                     "available": False,
                     "defaultKey": "peak5_norm",
-                    "methods": [
-                        {
-                            "key": "peak5_norm",
-                            "label": "Best five seasons (coming)",
-                            "unit": "pending v5",
-                        }
-                    ],
+                    "methods": [],
                 },
             },
             "methods": [
@@ -662,7 +650,7 @@ def main() -> None:
                 "rawNote": (
                     f"Raw field dominance is led by {raw_top[0]['name']} "
                     f"({raw_top[0]['total']:.2f}); chess and tennis dominate raw totals because "
-                    "of truncated top pools. Normalized is the site default."
+                    "of truncated top pools. Normalized is the default for cross-sport comparison."
                 ),
                 "normNote": (
                     "Normalized field dominance (threshold "
