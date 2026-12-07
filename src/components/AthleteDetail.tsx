@@ -192,7 +192,7 @@ function CompareChart({ series }: { series: AthleteDetail[] }) {
   const y = (v: number) => pad.t + (1 - v / maxV) * (h - pad.t - pad.b);
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="auto" role="img">
+    <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label="Cumulative integral comparison">
       {[0, 0.5, 1].map((t) => (
         <line
           key={t}

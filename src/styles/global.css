@@ -55,6 +55,7 @@ body {
   font-size: 1.05rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 #root {
@@ -520,6 +521,8 @@ button {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line);
   padding: 1rem 1.1rem;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .panel h3 {
@@ -626,5 +629,20 @@ button {
   .hero {
     min-height: auto;
     padding-top: 4rem;
+  }
+
+  .section {
+    width: min(100% - 2 * var(--gutter), var(--max));
+    padding-block: 2.5rem;
+  }
+
+  .control {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

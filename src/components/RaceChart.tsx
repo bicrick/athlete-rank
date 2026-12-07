@@ -36,7 +36,7 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
     const maxV = Math.max(...vals, 1);
     const w = 1000;
     const h = 420;
-    const pad = { l: 48, r: 16, t: 16, b: 36 };
+    const pad = { l: 48, r: 72, t: 16, b: 36 };
     const x = (y: number) => pad.l + ((y - minY) / (maxY - minY)) * (w - pad.l - pad.r);
     const y = (v: number) => pad.t + (1 - v / maxV) * (h - pad.t - pad.b);
 
@@ -80,7 +80,7 @@ export function RaceChart({ series }: { series: RaceSeries[] }) {
 
   const w = 1000;
   const h = 420;
-  const pad = { l: 48, r: 16, t: 16, b: 36 };
+  const pad = { l: 48, r: 72, t: 16, b: 36 };
   const xScale = (y: number) => pad.l + ((y - minY) / (maxY - minY)) * (w - pad.l - pad.r);
   const yScale = (v: number) => pad.t + (1 - v / maxV) * (h - pad.t - pad.b);
 
