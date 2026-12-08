@@ -11,6 +11,7 @@ export interface RankingAthlete {
   family: string;
   years: number;
   seasons_qualified?: number;
+  career_span?: number | null;
   first: number;
   last: number;
   total: number;
@@ -19,17 +20,23 @@ export interface RankingAthlete {
   total_norm: number;
   total_robust_norm: number;
   mean_norm?: number | null;
+  rate_qualified?: number | null;
+  rate_qualified_norm?: number | null;
+  peak5?: number | null;
+  peak5_norm?: number | null;
   streams: string;
   rank_total?: number | null;
   rank_total_norm?: number | null;
   peak_season?: number | null;
   peak_z?: number | null;
   threshold?: number;
+  stability?: "rock-solid" | "stable" | "fragile" | string | null;
 }
 
 export interface RankingViewSpec {
   available?: boolean;
   defaultKey?: string;
+  blurb?: string;
   methods?: { key: string; label: string; unit: string }[];
 }
 
@@ -210,11 +217,21 @@ export interface MetaFile {
   }[];
   headline: {
     integralTop: [string, number, number][];
+    rateTop?: [string, number | null, number | null][];
+    peak5Top?: [string, number | null, number | null][];
     normNote: string;
     peakNote: string;
     rawNote?: string;
     untouchableNote?: string;
   };
+  robustness?: {
+    scenarioCount: number;
+    medianKendallTauTop20: number | null;
+    rockSolid: string[];
+    fragile: string[];
+    note?: string;
+  };
+  qualifiers?: { sport: string; rule: string }[];
   ruthTotal?: number;
   ruthFieldDominance?: number | null;
   ruthSeasons?: { y: number; margin: number; note: string }[];

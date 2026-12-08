@@ -2,12 +2,11 @@ import type { MethodKey, RankingAthlete, RankingsFile } from "./types";
 
 /**
  * Ranking schema adapter for essay slots.
- * Headline = field dominance (v4). Untouchable = gap-over-#2 integral.
- * v5 will add per-season and peak-window athlete lists / method keys.
+ * Headline = field dominance. Untouchable = gap-over-#2 integral.
+ * Career / Per season / Peak 5 come from the site rankingViews export.
  */
 export type EssayRankKind = "headline" | "untouchable";
 
-/** Primary ranking lens — Career today; Per season / Peak 5 when v5 ships. */
 export type RankingViewId = "career" | "per_season" | "peak_5";
 
 export interface RankMethodOption {
@@ -19,12 +18,11 @@ export interface RankMethodOption {
 export interface RankingViewOption {
   id: RankingViewId;
   label: string;
-  /** False until the data bundle provides that lens. */
   available: boolean;
   methods: RankMethodOption[];
-  /** Optional alternate athlete list on RankingsFile (v5). */
   athletesKey?: "athletes" | "perSeasonAthletes" | "peakAthletes";
   defaultKey?: string;
+  blurb?: string;
 }
 
 export function headlineMethods(data: RankingsFile): RankMethodOption[] {
@@ -68,6 +66,9 @@ export function headlineViews(data: RankingsFile): RankingViewOption[] {
       methods: careerMethods,
       athletesKey: "athletes",
       defaultKey: data.fieldDominanceDefault ?? data.defaultMethod ?? "total_norm",
+      blurb:
+        data.rankingViews?.career?.blurb ??
+        "Sum of surplus above the threshold across a whole career.",
     },
     {
       id: "per_season",
@@ -76,6 +77,9 @@ export function headlineViews(data: RankingsFile): RankingViewOption[] {
       methods: perSeason?.methods ?? [],
       athletesKey: "perSeasonAthletes",
       defaultKey: perSeason?.defaultKey,
+      blurb:
+        perSeason?.blurb ??
+        "Career total divided by qualified seasons; at least five seasons required.",
     },
     {
       id: "peak_5",
@@ -84,6 +88,8 @@ export function headlineViews(data: RankingsFile): RankingViewOption[] {
       methods: peak5?.methods ?? [],
       athletesKey: "peakAthletes",
       defaultKey: peak5?.defaultKey,
+      blurb:
+        peak5?.blurb ?? "Sum of an athlete’s five strongest single-season contributions.",
     },
   ];
 }

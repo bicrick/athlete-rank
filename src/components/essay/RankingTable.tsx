@@ -74,7 +74,7 @@ export function RankingTable({
               key={v.id}
               type="button"
               aria-pressed={view === v.id}
-              title={v.label}
+              title={v.blurb ?? v.label}
               onClick={() => {
                 setView(v.id);
                 setMethod(v.defaultKey ?? v.methods[0]?.key ?? method);
@@ -85,6 +85,7 @@ export function RankingTable({
           ))}
         </div>
       )}
+      {activeView?.blurb ? <p className="rank-fig__blurb">{activeView.blurb}</p> : null}
       <div className="rank-fig__controls">
         <label>
           Scoring
@@ -145,6 +146,9 @@ export function RankingTable({
                   <button type="button" className="name-btn">
                     {a.name}
                   </button>
+                  {a.stability ? (
+                    <span className={`stability-badge is-${a.stability}`}>{a.stability}</span>
+                  ) : null}
                 </td>
                 <td>
                   <span className="sport-mark" style={{ color: sportColor(a.sport) }}>
@@ -160,7 +164,7 @@ export function RankingTable({
                   </div>
                 </td>
                 <td className="mono">
-                  {a.years}
+                  {view === "per_season" ? (a.seasons_qualified ?? a.years) : a.years}
                   <span className="muted">
                     {" "}
                     · {a.first}–{a.last}

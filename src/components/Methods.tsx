@@ -48,13 +48,13 @@ export function Methods({ meta }: { meta: MetaFile }) {
           high bar. Each season earns{" "}
           <span className="mono">max(0, z − {thr})</span> — how far above {thr} standard deviations
           the athlete cleared the field — then we sum those surplus units over <em>all</em>{" "}
-          qualified seasons, not only seasons at #1. One athlete-season per sport: if someone posts
-          multiple stats or leagues in a year, we keep the best <span className="mono">z</span>.
+          qualified seasons, not only seasons at #1. One athlete-season per sport group: if someone
+          posts multiple stats or events in a year, we keep the best{" "}
+          <span className="mono">z</span>.
         </p>
         <p>
-          We count every season against the field rather than only the gap over second place so
-          overlapping stars are not scored as if they cancelled each other — the surplus above{" "}
-          {thr} SD is what matters, whether or not a peer was close.
+          The surplus above {thr} SD is what matters: seasons clear of the pack still count even
+          when another star is nearby.
         </p>
         <p>
           The default threshold is {thr}, not 2. At 2, a typical Formula 1 champion sits near{" "}
@@ -63,6 +63,21 @@ export function Methods({ meta }: { meta: MetaFile }) {
           <strong>1.0</strong> on the normalized scale in nearly every sport.
         </p>
         <p>{meta.definition.fieldDominance}</p>
+        <p>
+          Women’s chess is excluded. Its thin top-50 pool inflated z-scores; chess here uses only
+          the open top-100 active list. Other women’s sports stay.
+        </p>
+      </article>
+
+      <article className="essay-section methods-block">
+        <h3>Rate and peak windows</h3>
+        <p>
+          Career total rewards longevity. Two companions sit beside it:{" "}
+          <strong>per season</strong> divides the career total by qualified seasons (minimum five),
+          and <strong>Peak 5</strong> sums an athlete’s five strongest single-season contributions.
+        </p>
+        {meta.definition.rate ? <p className="muted">{meta.definition.rate}</p> : null}
+        {meta.definition.peak5 ? <p className="muted">{meta.definition.peak5}</p> : null}
       </article>
 
       <article className="essay-section methods-block">
@@ -177,6 +192,18 @@ export function Methods({ meta }: { meta: MetaFile }) {
                 <dt>Dominance integral (untouchable)</dt>
                 <dd>{meta.definition.integral}</dd>
               </div>
+              {meta.definition.rate ? (
+                <div>
+                  <dt>Per-season rate</dt>
+                  <dd>{meta.definition.rate}</dd>
+                </div>
+              ) : null}
+              {meta.definition.peak5 ? (
+                <div>
+                  <dt>Peak 5</dt>
+                  <dd>{meta.definition.peak5}</dd>
+                </div>
+              ) : null}
               <div>
                 <dt>Shape correction & leave-one-out z</dt>
                 <dd>{meta.definition.peak}</dd>
@@ -186,6 +213,18 @@ export function Methods({ meta }: { meta: MetaFile }) {
                 <dd>{meta.definition.robust}</dd>
               </div>
             </dl>
+            {meta.qualifiers && meta.qualifiers.length > 0 ? (
+              <>
+                <h4>Pool qualifiers</h4>
+                <ul className="source-list">
+                  {meta.qualifiers.map((q) => (
+                    <li key={q.sport}>
+                      <strong>{q.sport}:</strong> {q.rule}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <h4>Sources</h4>
             <ul className="source-list">
               {meta.sources.slice(0, 24).map((s) => (

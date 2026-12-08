@@ -1,0 +1,81 @@
+ranking,leader_id,athlete,fam,baseline_rank,min_rank,max_rank,median_rank,scenarios,scenarios_outside_top20,worst_scenario,worst_rank,best_scenario,flag
+career_norm,Baseball|ruthba01,Babe Ruth,Baseball,1,1,3.0,1.0,55,0,Baseball x1.25,3.0,Baseball x0.5,rock-solid
+career_norm,Chess|4100018,Garry Kasparov,Chess,2,1,4.0,2.0,55,0,threshold 1.75,4.0,Baseball x1.25,rock-solid
+career_norm,Baseball|bondsba01,Barry Bonds,Baseball,3,2,72.0,3.0,55,2,Baseball x1.25,72.0,Baseball x0.5,fragile
+career_norm,Hockey|8447400,Wayne Gretzky,Hockey,4,2,4.0,4.0,55,0,Baseball x0.5,4.0,Baseball x1.25,rock-solid
+career_norm,Chess|4100026,Anatoly Karpov,Chess,5,4,9.0,5.0,55,0,threshold 1.75,9.0,Baseball x1.25,stable
+career_norm,Athletics|Carl Lewis,Carl Lewis,Athletics,6,5,11.0,6.0,55,0,Athletics (top-20 lists) x1.5,11.0,Baseball x1.25,stable
+career_norm,Baseball|hornsro01,Rogers Hornsby,Baseball,7,5,10.0,7.0,55,0,Baseball x1.25,10.0,threshold 1.75,rock-solid
+career_norm,Baseball|willite01,Ted Williams,Baseball,8,5,21.0,8.0,55,2,Baseball x1.25,21.0,Baseball x0.5,fragile
+career_norm,Athletics|Usain Bolt,Usain Bolt,Track,9,5,11.0,9.0,55,0,threshold 1.25,11.0,Track (top-100 lists) x1.5,stable
+career_norm,Athletics|Sergey Bubka,Sergey Bubka,Athletics,10,6,11.0,10.0,55,0,Baseball x0.5,11.0,Athletics (top-20 lists) x1.5,stable
+career_norm,Soccer|Lionel Messi,Lionel Messi,Soccer,11,8,13.0,11.0,55,0,Soccer x1.5,13.0,Baseball x1.25,rock-solid
+career_norm,Baseball|cobbty01,Ty Cobb,Baseball,12,9,69.0,12.0,55,2,Baseball x1.25,69.0,Baseball x0.5,fragile
+career_norm,Tennis (women)|200293,Martina Navratilova,Tennis,13,8,17.0,13.0,55,0,Tennis x1.5,17.0,Tennis x0.5,stable
+career_norm,Tennis (women)|200259,Chris Evert,Tennis,14,11,21.0,14.0,55,1,Tennis x1.5,21.0,Baseball x1.25,fragile: hinges on one choice
+career_norm,Golf|Tiger Woods,Tiger Woods,Golf,15,12,19.0,15.0,55,0,median normalizer,19.0,Baseball x1.25,stable
+career_norm,Athletics|Anita Włodarczyk,Anita Włodarczyk,Athletics,16,12,19.0,16.0,55,0,Hockey x0.5,19.0,median normalizer,stable
+career_norm,Tennis (women)|200033,Serena Williams,Tennis,17,15,35.0,17.0,55,3,Tennis x1.5,35.0,Baseball x1.25,fragile
+career_norm,Hockey|8448782,Mario Lemieux,Hockey,18,15,55.0,18.0,55,5,Hockey x1.5,55.0,Hockey x0.5,fragile
+career_norm,Tennis (men)|104925,Novak Djokovic,Tennis,19,16,23.0,19.0,55,3,threshold 1.75,23.0,Tennis x1.5,fragile
+career_norm,Hockey|8450070,Bobby Orr,Hockey,20,14,28.0,20.0,55,14,threshold 1.25,28.0,Hockey x0.5,fragile
+career_raw,Chess|4100018,Garry Kasparov,Chess,1,1,1.0,1.0,55,0,Baseball x0.5,1.0,Baseball x0.5,rock-solid
+career_raw,Chess|4100026,Anatoly Karpov,Chess,2,2,2.0,2.0,55,0,Baseball x0.5,2.0,Baseball x0.5,rock-solid
+career_raw,Tennis (women)|200293,Martina Navratilova,Tennis,3,3,6.0,3.0,55,0,Chess x0.5,6.0,Baseball x0.5,rock-solid
+career_raw,Tennis (women)|200259,Chris Evert,Tennis,4,4,7.0,4.0,55,0,Chess x0.5,7.0,Baseball x0.5,rock-solid
+career_raw,Tennis (women)|200033,Serena Williams,Tennis,5,5,13.0,5.0,55,0,Tennis x1.5,13.0,Baseball x0.5,stable
+career_raw,Chess|1503014,Magnus Carlsen,Chess,6,3,8.0,6.0,55,0,Tennis x0.5,8.0,Tennis x1.5,rock-solid
+career_raw,Tennis (men)|104925,Novak Djokovic,Tennis,7,4,9.0,7.0,55,0,Chess x0.5,9.0,Tennis x1.5,rock-solid
+career_raw,Tennis (men)|103819,Roger Federer,Tennis,8,8,10.0,8.0,55,0,Baseball x0.5,10.0,Baseball x0.75,rock-solid
+career_raw,Tennis (women)|200414,Steffi Graf,Tennis,9,7,14.0,9.0,55,0,Tennis x1.5,14.0,Tennis x0.5,stable
+career_raw,Chess|5000017,Viswanathan Anand,Chess,10,3,,10.0,55,2,Chess x1.25,,Chess x0.5,fragile
+career_raw,Baseball|ruthba01,Babe Ruth,Baseball,11,8,38.0,11.0,55,2,Baseball x1.25,38.0,Baseball x0.5,fragile
+career_raw,Hockey|8447400,Wayne Gretzky,Hockey,12,9,19.0,12.0,55,0,Hockey x0.5,19.0,Tennis x1.5,stable
+career_raw,Soccer|Lionel Messi,Lionel Messi,Soccer,13,10,20.0,13.0,55,0,Soccer x1.5,20.0,Soccer x0.5,stable
+career_raw,Tennis (men)|104745,Rafael Nadal,Tennis,14,10,20.0,14.0,55,0,Tennis x1.5,20.0,Tennis x0.5,stable
+career_raw,Chess|4101588,Vladimir Kramnik,Chess,15,4,24.0,15.0,55,2,Chess x1.5,24.0,Chess x0.5,fragile
+career_raw,Athletics|Carl Lewis,Carl Lewis,Athletics,16,8,23.0,16.0,55,1,Athletics (top-20 lists) x1.5,23.0,Athletics (top-20 lists) x0.5,fragile: hinges on one choice
+career_raw,Baseball|bondsba01,Barry Bonds,Baseball,17,9,208.0,17.0,55,2,Baseball x1.25,208.0,Baseball x0.5,fragile
+career_raw,Tennis (men)|100656,Ivan Lendl,Tennis,18,16,21.0,18.0,55,1,Tennis x1.5,21.0,Baseball x1.25,fragile: hinges on one choice
+career_raw,Golf|Tiger Woods,Tiger Woods,Golf,19,17,42.0,19.0,55,2,Golf x1.25,42.0,Baseball x1.25,fragile
+career_raw,Tennis (men)|100284,Jimmy Connors,Tennis,20,15,22.0,20.0,55,5,Tennis x1.25,22.0,Tennis x0.5,fragile
+rate_norm,Baseball|judgeaa01,Aaron Judge,Baseball,1,1,,1.0,55,2,rate guard 8 seasons,,Baseball x1.25,fragile
+rate_norm,Hockey|8450070,Bobby Orr,Hockey,2,1,2.0,2.0,55,0,Baseball x1.25,2.0,Baseball x0.5,rock-solid
+rate_norm,Baseball|ruthba01,Babe Ruth,Baseball,3,2,4.0,3.0,55,0,Baseball x1.25,4.0,Baseball x0.5,rock-solid
+rate_norm,Athletics|Armand Duplantis,Armand Duplantis,Athletics,4,2,,4.0,55,1,rate guard 8 seasons,,Baseball x0.75,fragile: hinges on one choice
+rate_norm,Baseball|bondsba01,Barry Bonds,Baseball,5,3,26.0,5.0,55,2,Baseball x1.25,26.0,rate guard 8 seasons,fragile
+rate_norm,Athletics|Yulimar Rojas,Yulimar Rojas,Athletics,6,4,,6.0,55,1,rate guard 8 seasons,,Baseball x0.5,fragile: hinges on one choice
+rate_norm,Baseball|willite01,Ted Williams,Baseball,7,4,8.0,7.0,55,0,Athletics (top-20 lists) x1.5,8.0,Baseball x0.75,rock-solid
+rate_norm,Baseball|hornsro01,Rogers Hornsby,Baseball,8,5,11.0,8.0,55,0,Baseball x0.75,11.0,rate guard 8 seasons,rock-solid
+rate_norm,Athletics|Marion Jones,Marion Jones,Athletics,9,6,,9.0,55,3,Athletics (top-20 lists) x1.5,,Baseball x0.75,fragile
+rate_norm,Baseball|troutmi01,Mike Trout,Baseball,10,6,28.0,10.0,55,2,Baseball x1.25,28.0,rate guard 8 seasons,fragile
+rate_norm,Baseball|ohtansh01,Shohei Ohtani,Baseball,11,9,,11.0,55,5,Baseball x1.25,,threshold 1.75,fragile
+rate_norm,Hockey|8448782,Mario Lemieux,Hockey,12,7,25.0,12.0,55,1,Hockey x0.5,25.0,rate guard 8 seasons,fragile: hinges on one choice
+rate_norm,Athletics|Michael Johnson,Michael Johnson,Athletics,13,8,77.0,13.0,55,2,Athletics (top-20 lists) x0.5,77.0,rate guard 8 seasons,fragile
+rate_norm,Athletics|Paweł Fajdek,Paweł Fajdek,Athletics,14,9,18.0,14.0,55,0,Athletics (top-20 lists) x1.25,18.0,rate guard 8 seasons,stable
+rate_norm,Hockey|8447400,Wayne Gretzky,Hockey,15,10,22.0,15.0,55,1,Hockey x0.5,22.0,rate guard 8 seasons,fragile: hinges on one choice
+rate_norm,Hockey|8478402,Connor McDavid,Hockey,16,11,21.0,16.0,55,3,Hockey x0.5,21.0,rate guard 8 seasons,fragile
+rate_norm,Golf|Tiger Woods,Tiger Woods,Golf,17,12,22.0,17.0,55,3,median normalizer,22.0,rate guard 8 seasons,fragile
+rate_norm,Athletics|Anita Włodarczyk,Anita Włodarczyk,Athletics,18,13,25.0,18.0,55,2,Athletics (top-20 lists) x0.5,25.0,rate guard 8 seasons,fragile
+rate_norm,Athletics|Usain Bolt,Usain Bolt,Track,19,12,21.0,19.0,55,1,Athletics (top-20 lists) x1.25,21.0,Track (top-100 lists) x1.5,fragile: hinges on one choice
+rate_norm,Athletics|Sergey Bubka,Sergey Bubka,Athletics,20,13,24.0,20.0,55,5,Track (top-100 lists) x1.5,24.0,Athletics (top-20 lists) x1.5,fragile
+peak5_norm,Baseball|bondsba01,Barry Bonds,Baseball,1,1,30.0,1.0,55,2,Baseball x1.25,30.0,Baseball x0.5,fragile
+peak5_norm,Baseball|ruthba01,Babe Ruth,Baseball,2,1,3.0,2.0,55,0,Athletics (top-20 lists) x0.5,3.0,Baseball x1.25,rock-solid
+peak5_norm,Athletics|Carl Lewis,Carl Lewis,Athletics,3,2,4.0,3.0,55,0,Athletics (top-20 lists) x1.5,4.0,Baseball x1.25,rock-solid
+peak5_norm,Athletics|Anita Włodarczyk,Anita Włodarczyk,Athletics,4,3,7.0,4.0,55,0,Athletics (top-20 lists) x0.5,7.0,Athletics (top-20 lists) x1.5,rock-solid
+peak5_norm,Athletics|Paweł Fajdek,Paweł Fajdek,Athletics,5,5,9.0,5.0,55,0,Athletics (top-20 lists) x0.5,9.0,Baseball x0.5,stable
+peak5_norm,Hockey|8450070,Bobby Orr,Hockey,6,4,10.0,6.0,55,0,median normalizer,10.0,Hockey x1.25,stable
+peak5_norm,Baseball|willite01,Ted Williams,Baseball,7,5,11.0,7.0,55,0,Athletics (top-20 lists) x1.5,11.0,Baseball x1.25,stable
+peak5_norm,Baseball|hornsro01,Rogers Hornsby,Baseball,8,6,12.0,8.0,55,0,Athletics (top-20 lists) x1.5,12.0,Athletics (top-20 lists) x0.5,stable
+peak5_norm,Athletics|Javier Sotomayor,Javier Sotomayor,Athletics,9,6,11.0,9.0,55,0,Baseball x1.25,11.0,Athletics (top-20 lists) x1.5,rock-solid
+peak5_norm,Hockey|8447400,Wayne Gretzky,Hockey,10,8,21.0,10.0,55,1,Hockey x0.5,21.0,Athletics (top-20 lists) x0.5,fragile: hinges on one choice
+peak5_norm,Athletics|Jan Železný,Jan Železný,Athletics,11,5,23.0,11.0,55,1,Athletics (top-20 lists) x0.5,23.0,Athletics (top-20 lists) x1.5,fragile: hinges on one choice
+peak5_norm,Athletics|Usain Bolt,Usain Bolt,Track,12,5,20.0,12.0,55,0,median normalizer,20.0,Track (top-100 lists) x1.5,stable
+peak5_norm,Athletics|Sergey Bubka,Sergey Bubka,Athletics,13,8,15.0,13.0,55,0,Baseball x1.25,15.0,Athletics (top-20 lists) x1.5,stable
+peak5_norm,Baseball|martipe02,Pedro Martinez,Baseball,14,3,194.0,14.0,55,2,Baseball x0.5,194.0,Baseball x1.25,fragile
+peak5_norm,Athletics|Johannes Vetter,Johannes Vetter,Athletics,15,10,28.0,15.0,55,1,Athletics (top-20 lists) x0.5,28.0,Athletics (top-20 lists) x1.5,fragile: hinges on one choice
+peak5_norm,Baseball|judgeaa01,Aaron Judge,Baseball,16,10,19.0,16.0,55,0,Baseball x0.5,19.0,Baseball x1.25,stable
+peak5_norm,Athletics|Yulimar Rojas,Yulimar Rojas,Athletics,17,14,20.0,17.0,55,0,Athletics (top-20 lists) x1.5,20.0,Athletics (top-20 lists) x0.75,rock-solid
+peak5_norm,Athletics|Michael Johnson,Michael Johnson,Athletics,18,14,87.0,18.0,55,2,Athletics (top-20 lists) x0.5,87.0,Athletics (top-20 lists) x1.25,fragile
+peak5_norm,Athletics|Yelena Isinbayeva,Yelena Isinbayeva,Athletics,19,13,21.0,19.0,55,1,threshold 1.75,21.0,Athletics (top-20 lists) x1.5,fragile: hinges on one choice
+peak5_norm,Athletics|Armand Duplantis,Armand Duplantis,Athletics,20,17,28.0,20.0,55,11,Athletics (top-20 lists) x1.5,28.0,median normalizer,fragile

@@ -37,6 +37,12 @@ function FigureFallback() {
   return <p className="muted figure-loading">Loading figure…</p>;
 }
 
+function formatNameList(preferred: string[], available: string[]) {
+  const set = new Set(available);
+  const names = preferred.filter((n) => set.has(n));
+  return (names.length ? names : available).join(", ");
+}
+
 export default function App() {
   const [rankings, setRankings] = useState<RankingsFile | null>(null);
   const [meta, setMeta] = useState<MetaFile | null>(null);
@@ -138,6 +144,9 @@ export default function App() {
               <a href="#ranking">The ranking</a>
             </li>
             <li>
+              <a href="#robustness">Robustness</a>
+            </li>
+            <li>
               <a href="#untouchable">Untouchable</a>
             </li>
             <li>
@@ -185,8 +194,8 @@ export default function App() {
         </p>
         <p>
           Field dominance keeps only the part of that lead above {thr} SD and adds those surplus
-          units across <em>all</em> qualified seasons — one best-z season per sport per year — then
-          divides by each sport’s typical #1 excess.
+          units across <em>all</em> qualified seasons — one best-z season per sport group per year —
+          then divides by each sport’s typical #1 excess.
         </p>
       </section>
 
@@ -210,7 +219,7 @@ export default function App() {
         <p>
           {topName != null && topScore != null ? (
             <>
-              On normalized field dominance (threshold {thr}), {topName} leads at{" "}
+              On normalized career field dominance (threshold {thr}), {topName} leads at{" "}
               <span className="mono">{topScore.toFixed(1)}</span>
               {topYears != null ? (
                 <>
@@ -218,8 +227,8 @@ export default function App() {
                   across <span className="mono">{topYears}</span> contributing seasons
                 </>
               ) : null}
-              . Use the scoring control to compare the per-sport normalized ladder with the raw
-              total; truncated top pools (chess, tennis) inflate the raw numbers.
+              . Switch among Career total, Per season (min five qualified seasons), and Peak 5 —
+              each answers a different shape of dominance.
             </>
           ) : (
             <>The ranking table loads from the field-dominance export.</>
@@ -229,10 +238,57 @@ export default function App() {
 
       <Figure
         n={2}
-        caption="Ranking by field dominance. Normalized is the default; raw is available as a toggle. Tap a name to open the athlete explorer."
+        caption="Ranking by field dominance. Career total is the default; Per season and Peak 5 re-sort the same measure. Tap a name to open the athlete explorer."
       >
         <RankingTable data={rankings} kind="headline" onSelect={onSelectAthlete} />
       </Figure>
+
+      {meta.robustness ? (
+        <section className="essay-section" id="robustness">
+          <h2>How robust is this?</h2>
+          <p>
+            Across {meta.robustness.scenarioCount} rule variations — tighter and looser
+            playing-time gates, nearby thresholds, and alternate rate guards — the career top 20
+            barely moves
+            {meta.robustness.medianKendallTauTop20 != null ? (
+              <>
+                {" "}
+                (median Kendall tau{" "}
+                <span className="mono">{meta.robustness.medianKendallTauTop20.toFixed(2)}</span>)
+              </>
+            ) : null}
+            .
+          </p>
+          <ul className="stability-list">
+            <li>
+              <strong>Rock-solid:</strong>{" "}
+              {formatNameList(
+                ["Babe Ruth", "Garry Kasparov", "Wayne Gretzky", "Rogers Hornsby", "Lionel Messi"],
+                meta.robustness.rockSolid,
+              )}
+              .
+            </li>
+            <li>
+              <strong>Fragile, depending on playing-time rules:</strong>{" "}
+              {formatNameList(
+                [
+                  "Barry Bonds",
+                  "Ted Williams",
+                  "Ty Cobb",
+                  "Serena Williams",
+                  "Mario Lemieux",
+                ],
+                meta.robustness.fragile,
+              )}
+              .
+            </li>
+          </ul>
+          <p className="muted">
+            Stability badges on the career table mark the same audit for athletes who sit in the
+            baseline top 20.
+          </p>
+        </section>
+      ) : null}
 
       <section className="essay-section" id="untouchable">
         <h2>The most untouchable</h2>

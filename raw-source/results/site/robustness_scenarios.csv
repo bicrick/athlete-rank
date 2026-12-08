@@ -1,0 +1,225 @@
+scenario,kind,sport,ranking,kendall_tau_top20,top20_overlap,entered,left
+baseline,baseline,,career_norm,1.0,20,,
+baseline,baseline,,career_raw,1.0,20,,
+baseline,baseline,,rate_norm,1.0,20,,
+baseline,baseline,,peak5_norm,1.0,20,,
+Baseball x0.5,qualifier,Baseball,career_norm,0.9263,19,Mickey Mantle,Bobby Orr
+Baseball x0.5,qualifier,Baseball,career_raw,0.8842,19,Ted Williams,Jimmy Connors
+Baseball x0.5,qualifier,Baseball,rate_norm,0.5895,18,"Lou Gehrig, Johannes Vetter","Aaron Judge, Shohei Ohtani"
+Baseball x0.5,qualifier,Baseball,peak5_norm,0.8842,19,Mickey Mantle,Pedro Martinez
+Baseball x0.75,qualifier,Baseball,career_norm,0.9263,19,Mickey Mantle,Bobby Orr
+Baseball x0.75,qualifier,Baseball,career_raw,0.9684,20,,
+Baseball x0.75,qualifier,Baseball,rate_norm,0.7368,19,Johannes Vetter,Shohei Ohtani
+Baseball x0.75,qualifier,Baseball,peak5_norm,0.8947,19,Mickey Mantle,Pedro Martinez
+Baseball x1.25,qualifier,Baseball,career_norm,0.5579,17,"Mickey Mantle, Red Kelly, Michael Johnson","Barry Bonds, Ted Williams, Ty Cobb"
+Baseball x1.25,qualifier,Baseball,career_raw,0.8842,18,"Sergey Bubka, Cristiano Ronaldo","Babe Ruth, Barry Bonds"
+Baseball x1.25,qualifier,Baseball,rate_norm,0.6316,17,"Mickey Mantle, Pedro Martinez, Josh Gibson","Barry Bonds, Mike Trout, Shohei Ohtani"
+Baseball x1.25,qualifier,Baseball,peak5_norm,0.6,19,Mickey Mantle,Barry Bonds
+Baseball x1.5,qualifier,Baseball,career_norm,0.5579,17,"Mickey Mantle, Red Kelly, Michael Johnson","Barry Bonds, Ted Williams, Ty Cobb"
+Baseball x1.5,qualifier,Baseball,career_raw,0.8842,18,"Sergey Bubka, Cristiano Ronaldo","Babe Ruth, Barry Bonds"
+Baseball x1.5,qualifier,Baseball,rate_norm,0.6316,17,"Mickey Mantle, Pedro Martinez, Josh Gibson","Barry Bonds, Mike Trout, Shohei Ohtani"
+Baseball x1.5,qualifier,Baseball,peak5_norm,0.6,19,Mickey Mantle,Barry Bonds
+NBA/ABA x0.5,qualifier,NBA/ABA,career_norm,1.0,20,,
+NBA/ABA x0.5,qualifier,NBA/ABA,career_raw,1.0,20,,
+NBA/ABA x0.5,qualifier,NBA/ABA,rate_norm,1.0,20,,
+NBA/ABA x0.5,qualifier,NBA/ABA,peak5_norm,1.0,20,,
+NBA/ABA x0.75,qualifier,NBA/ABA,career_norm,1.0,20,,
+NBA/ABA x0.75,qualifier,NBA/ABA,career_raw,1.0,20,,
+NBA/ABA x0.75,qualifier,NBA/ABA,rate_norm,1.0,20,,
+NBA/ABA x0.75,qualifier,NBA/ABA,peak5_norm,1.0,20,,
+NBA/ABA x1.25,qualifier,NBA/ABA,career_norm,1.0,20,,
+NBA/ABA x1.25,qualifier,NBA/ABA,career_raw,1.0,20,,
+NBA/ABA x1.25,qualifier,NBA/ABA,rate_norm,1.0,20,,
+NBA/ABA x1.25,qualifier,NBA/ABA,peak5_norm,1.0,20,,
+NBA/ABA x1.5,qualifier,NBA/ABA,career_norm,1.0,19,Michael Jordan,Bobby Orr
+NBA/ABA x1.5,qualifier,NBA/ABA,career_raw,1.0,20,,
+NBA/ABA x1.5,qualifier,NBA/ABA,rate_norm,1.0,19,Michael Jordan,Sergey Bubka
+NBA/ABA x1.5,qualifier,NBA/ABA,peak5_norm,1.0,20,,
+WNBA x0.5,qualifier,WNBA,career_norm,1.0,20,,
+WNBA x0.5,qualifier,WNBA,career_raw,1.0,20,,
+WNBA x0.5,qualifier,WNBA,rate_norm,1.0,20,,
+WNBA x0.5,qualifier,WNBA,peak5_norm,1.0,20,,
+WNBA x0.75,qualifier,WNBA,career_norm,1.0,20,,
+WNBA x0.75,qualifier,WNBA,career_raw,1.0,20,,
+WNBA x0.75,qualifier,WNBA,rate_norm,1.0,20,,
+WNBA x0.75,qualifier,WNBA,peak5_norm,1.0,20,,
+WNBA x1.25,qualifier,WNBA,career_norm,1.0,20,,
+WNBA x1.25,qualifier,WNBA,career_raw,1.0,20,,
+WNBA x1.25,qualifier,WNBA,rate_norm,1.0,20,,
+WNBA x1.25,qualifier,WNBA,peak5_norm,1.0,20,,
+WNBA x1.5,qualifier,WNBA,career_norm,1.0,20,,
+WNBA x1.5,qualifier,WNBA,career_raw,1.0,20,,
+WNBA x1.5,qualifier,WNBA,rate_norm,1.0,20,,
+WNBA x1.5,qualifier,WNBA,peak5_norm,1.0,20,,
+Hockey x0.5,qualifier,Hockey,career_norm,0.8947,19,Paul Coffey,Novak Djokovic
+Hockey x0.5,qualifier,Hockey,career_raw,0.9263,20,,
+Hockey x0.5,qualifier,Hockey,rate_norm,0.8211,17,"Cale Makar, Johannes Vetter, Carl Lewis","Mario Lemieux, Wayne Gretzky, Connor McDavid"
+Hockey x0.5,qualifier,Hockey,peak5_norm,0.8842,19,Red Kelly,Wayne Gretzky
+Hockey x0.75,qualifier,Hockey,career_norm,0.9789,19,Red Kelly,Mario Lemieux
+Hockey x0.75,qualifier,Hockey,career_raw,0.9789,20,,
+Hockey x0.75,qualifier,Hockey,rate_norm,0.9474,19,Cale Makar,Connor McDavid
+Hockey x0.75,qualifier,Hockey,peak5_norm,0.9579,20,,
+Hockey x1.25,qualifier,Hockey,career_norm,0.9789,19,Red Kelly,Mario Lemieux
+Hockey x1.25,qualifier,Hockey,career_raw,0.9579,20,,
+Hockey x1.25,qualifier,Hockey,rate_norm,0.9579,20,,
+Hockey x1.25,qualifier,Hockey,peak5_norm,0.9684,19,Red Kelly,Armand Duplantis
+Hockey x1.5,qualifier,Hockey,career_norm,0.9579,19,Red Kelly,Mario Lemieux
+Hockey x1.5,qualifier,Hockey,career_raw,0.9474,20,,
+Hockey x1.5,qualifier,Hockey,rate_norm,0.9368,20,,
+Hockey x1.5,qualifier,Hockey,peak5_norm,0.9789,19,Red Kelly,Armand Duplantis
+NFL x0.5,qualifier,NFL,career_norm,1.0,20,,
+NFL x0.5,qualifier,NFL,career_raw,1.0,20,,
+NFL x0.5,qualifier,NFL,rate_norm,1.0,20,,
+NFL x0.5,qualifier,NFL,peak5_norm,1.0,20,,
+NFL x0.75,qualifier,NFL,career_norm,1.0,20,,
+NFL x0.75,qualifier,NFL,career_raw,1.0,20,,
+NFL x0.75,qualifier,NFL,rate_norm,1.0,20,,
+NFL x0.75,qualifier,NFL,peak5_norm,1.0,20,,
+NFL x1.25,qualifier,NFL,career_norm,1.0,20,,
+NFL x1.25,qualifier,NFL,career_raw,1.0,20,,
+NFL x1.25,qualifier,NFL,rate_norm,1.0,20,,
+NFL x1.25,qualifier,NFL,peak5_norm,1.0,20,,
+NFL x1.5,qualifier,NFL,career_norm,1.0,20,,
+NFL x1.5,qualifier,NFL,career_raw,1.0,20,,
+NFL x1.5,qualifier,NFL,rate_norm,1.0,19,O.J. Simpson,Sergey Bubka
+NFL x1.5,qualifier,NFL,peak5_norm,1.0,20,,
+Soccer x0.5,qualifier,Soccer,career_norm,0.9789,20,,
+Soccer x0.5,qualifier,Soccer,career_raw,0.9684,20,,
+Soccer x0.5,qualifier,Soccer,rate_norm,1.0,20,,
+Soccer x0.5,qualifier,Soccer,peak5_norm,1.0,20,,
+Soccer x0.75,qualifier,Soccer,career_norm,1.0,20,,
+Soccer x0.75,qualifier,Soccer,career_raw,1.0,20,,
+Soccer x0.75,qualifier,Soccer,rate_norm,1.0,20,,
+Soccer x0.75,qualifier,Soccer,peak5_norm,1.0,20,,
+Soccer x1.25,qualifier,Soccer,career_norm,0.9684,19,Cristiano Ronaldo,Bobby Orr
+Soccer x1.25,qualifier,Soccer,career_raw,0.9895,20,,
+Soccer x1.25,qualifier,Soccer,rate_norm,1.0,20,,
+Soccer x1.25,qualifier,Soccer,peak5_norm,1.0,20,,
+Soccer x1.5,qualifier,Soccer,career_norm,0.9789,19,Cristiano Ronaldo,Bobby Orr
+Soccer x1.5,qualifier,Soccer,career_raw,0.9263,20,,
+Soccer x1.5,qualifier,Soccer,rate_norm,1.0,19,Lionel Messi,Sergey Bubka
+Soccer x1.5,qualifier,Soccer,peak5_norm,1.0,20,,
+Tennis x0.5,qualifier,Tennis,career_norm,0.9263,20,,
+Tennis x0.5,qualifier,Tennis,career_raw,0.8526,20,,
+Tennis x0.5,qualifier,Tennis,rate_norm,1.0,20,,
+Tennis x0.5,qualifier,Tennis,peak5_norm,1.0,20,,
+Tennis x0.75,qualifier,Tennis,career_norm,0.9684,20,,
+Tennis x0.75,qualifier,Tennis,career_raw,0.8947,20,,
+Tennis x0.75,qualifier,Tennis,rate_norm,1.0,20,,
+Tennis x0.75,qualifier,Tennis,peak5_norm,1.0,20,,
+Tennis x1.25,qualifier,Tennis,career_norm,0.9579,19,Red Kelly,Serena Williams
+Tennis x1.25,qualifier,Tennis,career_raw,0.9158,19,Sergey Bubka,Jimmy Connors
+Tennis x1.25,qualifier,Tennis,rate_norm,1.0,20,,
+Tennis x1.25,qualifier,Tennis,peak5_norm,1.0,20,,
+Tennis x1.5,qualifier,Tennis,career_norm,0.8737,18,"Red Kelly, Michael Johnson","Chris Evert, Serena Williams"
+Tennis x1.5,qualifier,Tennis,career_raw,0.7368,18,"Sergey Bubka, Cristiano Ronaldo","Ivan Lendl, Jimmy Connors"
+Tennis x1.5,qualifier,Tennis,rate_norm,1.0,20,,
+Tennis x1.5,qualifier,Tennis,peak5_norm,1.0,20,,
+Golf x1.25,qualifier,Golf,career_norm,0.9684,20,,
+Golf x1.25,qualifier,Golf,career_raw,0.9895,19,Sergey Bubka,Tiger Woods
+Golf x1.25,qualifier,Golf,rate_norm,0.9684,20,,
+Golf x1.25,qualifier,Golf,peak5_norm,1.0,20,,
+Golf x1.5,qualifier,Golf,career_norm,1.0,20,,
+Golf x1.5,qualifier,Golf,career_raw,0.9895,19,Sergey Bubka,Tiger Woods
+Golf x1.5,qualifier,Golf,rate_norm,1.0,20,,
+Golf x1.5,qualifier,Golf,peak5_norm,1.0,20,,
+F1 x0.5,qualifier,F1,career_norm,1.0,20,,
+F1 x0.5,qualifier,F1,career_raw,1.0,20,,
+F1 x0.5,qualifier,F1,rate_norm,1.0,20,,
+F1 x0.5,qualifier,F1,peak5_norm,1.0,20,,
+F1 x0.75,qualifier,F1,career_norm,1.0,20,,
+F1 x0.75,qualifier,F1,career_raw,1.0,20,,
+F1 x0.75,qualifier,F1,rate_norm,1.0,20,,
+F1 x0.75,qualifier,F1,peak5_norm,1.0,20,,
+F1 x1.25,qualifier,F1,career_norm,1.0,20,,
+F1 x1.25,qualifier,F1,career_raw,1.0,20,,
+F1 x1.25,qualifier,F1,rate_norm,1.0,20,,
+F1 x1.25,qualifier,F1,peak5_norm,1.0,20,,
+F1 x1.5,qualifier,F1,career_norm,1.0,20,,
+F1 x1.5,qualifier,F1,career_raw,1.0,20,,
+F1 x1.5,qualifier,F1,rate_norm,1.0,20,,
+F1 x1.5,qualifier,F1,peak5_norm,1.0,20,,
+Chess x0.5,qualifier,Chess,career_norm,1.0,19,Viswanathan Anand,Bobby Orr
+Chess x0.5,qualifier,Chess,career_raw,0.7789,19,Veselin Topalov,Jimmy Connors
+Chess x0.5,qualifier,Chess,rate_norm,1.0,20,,
+Chess x0.5,qualifier,Chess,peak5_norm,1.0,20,,
+Chess x0.75,qualifier,Chess,career_norm,1.0,20,,
+Chess x0.75,qualifier,Chess,career_raw,0.8737,20,,
+Chess x0.75,qualifier,Chess,rate_norm,1.0,20,,
+Chess x0.75,qualifier,Chess,peak5_norm,1.0,20,,
+Chess x1.25,qualifier,Chess,career_norm,0.9895,20,,
+Chess x1.25,qualifier,Chess,career_raw,0.8316,18,"Viswanathan Anand, Sergey Bubka","Viswanathan Anand, Vladimir Kramnik"
+Chess x1.25,qualifier,Chess,rate_norm,1.0,20,,
+Chess x1.25,qualifier,Chess,peak5_norm,1.0,20,,
+Chess x1.5,qualifier,Chess,career_norm,0.9684,20,,
+Chess x1.5,qualifier,Chess,career_raw,0.8316,18,"Sergey Bubka, Cristiano Ronaldo","Viswanathan Anand, Vladimir Kramnik"
+Chess x1.5,qualifier,Chess,rate_norm,1.0,20,,
+Chess x1.5,qualifier,Chess,peak5_norm,1.0,20,,
+Track (top-100 lists) x0.5,qualifier,Track (top-100 lists),career_norm,0.9684,19,Asafa Powell,Bobby Orr
+Track (top-100 lists) x0.5,qualifier,Track (top-100 lists),career_raw,1.0,20,,
+Track (top-100 lists) x0.5,qualifier,Track (top-100 lists),rate_norm,0.9368,20,,
+Track (top-100 lists) x0.5,qualifier,Track (top-100 lists),peak5_norm,0.9895,19,Asafa Powell,Armand Duplantis
+Track (top-100 lists) x0.75,qualifier,Track (top-100 lists),career_norm,0.9895,19,Asafa Powell,Bobby Orr
+Track (top-100 lists) x0.75,qualifier,Track (top-100 lists),career_raw,1.0,20,,
+Track (top-100 lists) x0.75,qualifier,Track (top-100 lists),rate_norm,0.9684,20,,
+Track (top-100 lists) x0.75,qualifier,Track (top-100 lists),peak5_norm,0.9895,19,Asafa Powell,Armand Duplantis
+Track (top-100 lists) x1.25,qualifier,Track (top-100 lists),career_norm,0.9895,20,,
+Track (top-100 lists) x1.25,qualifier,Track (top-100 lists),career_raw,1.0,20,,
+Track (top-100 lists) x1.25,qualifier,Track (top-100 lists),rate_norm,0.9684,20,,
+Track (top-100 lists) x1.25,qualifier,Track (top-100 lists),peak5_norm,0.9789,19,Asafa Powell,Armand Duplantis
+Track (top-100 lists) x1.5,qualifier,Track (top-100 lists),career_norm,0.9579,19,Asafa Powell,Bobby Orr
+Track (top-100 lists) x1.5,qualifier,Track (top-100 lists),career_raw,1.0,20,,
+Track (top-100 lists) x1.5,qualifier,Track (top-100 lists),rate_norm,0.9263,17,"Noah Lyles, Christian Coleman, Shaunae Miller-Uibo","Tiger Woods, Anita Włodarczyk, Sergey Bubka"
+Track (top-100 lists) x1.5,qualifier,Track (top-100 lists),peak5_norm,0.9263,19,Asafa Powell,Armand Duplantis
+Cricket x0.5,qualifier,Cricket,career_norm,1.0,20,,
+Cricket x0.5,qualifier,Cricket,career_raw,1.0,20,,
+Cricket x0.5,qualifier,Cricket,rate_norm,1.0,20,,
+Cricket x0.5,qualifier,Cricket,peak5_norm,1.0,20,,
+Cricket x0.75,qualifier,Cricket,career_norm,1.0,20,,
+Cricket x0.75,qualifier,Cricket,career_raw,1.0,20,,
+Cricket x0.75,qualifier,Cricket,rate_norm,1.0,20,,
+Cricket x0.75,qualifier,Cricket,peak5_norm,1.0,20,,
+Cricket x1.25,qualifier,Cricket,career_norm,1.0,20,,
+Cricket x1.25,qualifier,Cricket,career_raw,1.0,20,,
+Cricket x1.25,qualifier,Cricket,rate_norm,1.0,20,,
+Cricket x1.25,qualifier,Cricket,peak5_norm,1.0,20,,
+Cricket x1.5,qualifier,Cricket,career_norm,1.0,20,,
+Cricket x1.5,qualifier,Cricket,career_raw,1.0,20,,
+Cricket x1.5,qualifier,Cricket,rate_norm,1.0,20,,
+Cricket x1.5,qualifier,Cricket,peak5_norm,1.0,20,,
+Athletics (top-20 lists) x0.5,qualifier,Athletics (top-20 lists),career_norm,0.9368,20,,
+Athletics (top-20 lists) x0.5,qualifier,Athletics (top-20 lists),career_raw,0.9158,19,Sergey Bubka,Jimmy Connors
+Athletics (top-20 lists) x0.5,qualifier,Athletics (top-20 lists),rate_norm,0.7684,17,"Carl Lewis, Olga Kuzenkova, Mutaz Essa Barshim","Marion Jones, Michael Johnson, Anita Włodarczyk"
+Athletics (top-20 lists) x0.5,qualifier,Athletics (top-20 lists),peak5_norm,0.7474,16,"Asafa Powell, Jonathan Edwards, Red Kelly, Renaud Lavillenie","Jan Železný, Johannes Vetter, Michael Johnson, Armand Duplantis"
+Athletics (top-20 lists) x0.75,qualifier,Athletics (top-20 lists),career_norm,0.9684,19,Paweł Fajdek,Bobby Orr
+Athletics (top-20 lists) x0.75,qualifier,Athletics (top-20 lists),career_raw,0.9895,20,,
+Athletics (top-20 lists) x0.75,qualifier,Athletics (top-20 lists),rate_norm,0.8316,19,Carl Lewis,Michael Johnson
+Athletics (top-20 lists) x0.75,qualifier,Athletics (top-20 lists),peak5_norm,0.8421,18,"Asafa Powell, Red Kelly","Michael Johnson, Armand Duplantis"
+Athletics (top-20 lists) x1.25,qualifier,Athletics (top-20 lists),career_norm,0.9684,19,Michael Johnson,Bobby Orr
+Athletics (top-20 lists) x1.25,qualifier,Athletics (top-20 lists),career_raw,0.9579,20,,
+Athletics (top-20 lists) x1.25,qualifier,Athletics (top-20 lists),rate_norm,0.8211,19,Johannes Vetter,Usain Bolt
+Athletics (top-20 lists) x1.25,qualifier,Athletics (top-20 lists),peak5_norm,0.7789,19,Jonathan Edwards,Armand Duplantis
+Athletics (top-20 lists) x1.5,qualifier,Athletics (top-20 lists),career_norm,0.8947,19,Michael Johnson,Bobby Orr
+Athletics (top-20 lists) x1.5,qualifier,Athletics (top-20 lists),career_raw,0.9579,19,Sergey Bubka,Carl Lewis
+Athletics (top-20 lists) x1.5,qualifier,Athletics (top-20 lists),rate_norm,0.7053,19,Johannes Vetter,Marion Jones
+Athletics (top-20 lists) x1.5,qualifier,Athletics (top-20 lists),peak5_norm,0.6737,19,Jonathan Edwards,Armand Duplantis
+threshold 1.25,method,,career_norm,0.8316,18,"Cristiano Ronaldo, Paul Coffey","Mario Lemieux, Bobby Orr"
+threshold 1.25,method,,career_raw,0.8632,20,,
+threshold 1.25,method,,rate_norm,0.9158,20,,
+threshold 1.25,method,,peak5_norm,0.9263,20,,
+threshold 1.75,method,,career_norm,0.7895,18,"Paweł Fajdek, Michael Johnson","Serena Williams, Novak Djokovic"
+threshold 1.75,method,,career_raw,0.8737,20,,
+threshold 1.75,method,,rate_norm,0.9053,18,"Johannes Vetter, Carl Lewis","Tiger Woods, Sergey Bubka"
+threshold 1.75,method,,peak5_norm,0.9474,18,"Alain Prost, Michael Schumacher","Yelena Isinbayeva, Armand Duplantis"
+median normalizer,method,,career_norm,0.8632,17,"Michael Johnson, Paweł Fajdek, Javier Sotomayor","Mario Lemieux, Novak Djokovic, Bobby Orr"
+median normalizer,method,,career_raw,1.0,20,,
+median normalizer,method,,rate_norm,0.8526,18,"Johannes Vetter, Carl Lewis","Connor McDavid, Tiger Woods"
+median normalizer,method,,peak5_norm,0.7158,20,,
+rate guard 3 seasons,method,,career_norm,1.0,20,,
+rate guard 3 seasons,method,,career_raw,1.0,20,,
+rate guard 3 seasons,method,,rate_norm,1.0,20,,
+rate guard 3 seasons,method,,peak5_norm,1.0,20,,
+rate guard 8 seasons,method,,career_norm,1.0,20,,
+rate guard 8 seasons,method,,career_raw,1.0,20,,
+rate guard 8 seasons,method,,rate_norm,0.3353,15,"Johannes Vetter, Carl Lewis, Lionel Messi, Kylian Mbappé, Noah Lyles","Aaron Judge, Armand Duplantis, Yulimar Rojas, Marion Jones, Shohei Ohtani"
+rate guard 8 seasons,method,,peak5_norm,1.0,20,,

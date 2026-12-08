@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build public/data JSON from athlete-rank v4 site exports."""
+"""Build public/data JSON from athlete-rank v6 site exports."""
 from __future__ import annotations
 
 import json
+import math
 import re
 import shutil
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = Path("/tmp/site-v4/results/site")
+SITE = Path("/tmp/site-v6/results/site")
 if not (SITE / "field_dominance.json").exists():
     SITE = ROOT / "raw-source" / "results" / "site"
 OUT = ROOT / "public" / "data"
@@ -19,6 +21,7 @@ SPORT_LABEL = {
     "Tennis (women)": "Tennis (W)",
     "Basketball (W)": "WNBA",
     "Formula 1": "F1",
+    "Golf (LPGA)": "Golf (LPGA)",
 }
 
 TOP_ATHLETES_DETAIL = 100
@@ -71,8 +74,20 @@ def find_athlete(rows, *needles: str):
     return None
 
 
+def flag_label(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    if raw.startswith("rock-solid"):
+        return "rock-solid"
+    if raw.startswith("stable"):
+        return "stable"
+    if "fragile" in raw:
+        return "fragile"
+    return raw
+
+
 def main() -> None:
-    print("Preparing v4 static data from", SITE)
+    print("Preparing v6 static data from", SITE)
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -87,11 +102,51 @@ def main() -> None:
     peaks = json.loads((SITE / "peak_seasons.json").read_text())
     lines = json.loads((SITE / "number_lines.json").read_text())
     coverage = json.loads((SITE / "coverage.json").read_text())
+    rate_rows = json.loads((SITE / "field_dominance_rate.json").read_text())
+    peak_board = json.loads((SITE / "field_dominance_peak.json").read_text())
+    robustness = json.loads((SITE / "robustness.json").read_text())
+    qualifiers = json.loads((SITE / "qualifiers.json").read_text())
 
     threshold = float(fd[0].get("threshold") or 1.5)
 
+    stability_by_id = {}
+    for row in robustness.get("stability") or []:
+        if row.get("ranking") != "career_norm":
+            continue
+        stability_by_id[row["leader_id"]] = {
+            "flag": flag_label(row.get("flag")),
+            "flagRaw": row.get("flag"),
+            "baselineRank": row.get("baseline_rank"),
+            "minRank": clean(row.get("min_rank")),
+            "maxRank": clean(row.get("max_rank")),
+            "medianRank": clean(row.get("median_rank")),
+            "scenariosOutsideTop20": row.get("scenarios_outside_top20"),
+            "worstScenario": row.get("worst_scenario"),
+        }
+
+    career_scenarios = [
+        s
+        for s in robustness.get("scenarios") or []
+        if s.get("ranking") == "career_norm" and s.get("scenario") != "baseline"
+    ]
+    taus = [clean(s.get("kendall_tau_top20")) for s in career_scenarios]
+    taus = [t for t in taus if t is not None]
+    median_tau = round(statistics.median(taus), 2) if taus else None
+
+    rock = [
+        s["athlete"]
+        for s in robustness.get("stability") or []
+        if s.get("ranking") == "career_norm" and flag_label(s.get("flag")) == "rock-solid"
+    ]
+    fragile = [
+        s["athlete"]
+        for s in robustness.get("stability") or []
+        if s.get("ranking") == "career_norm" and flag_label(s.get("flag")) == "fragile"
+    ]
+
     headline_athletes = []
     for a in fd:
+        stab = stability_by_id.get(a["leader_id"])
         headline_athletes.append(
             {
                 "id": a["leader_id"],
@@ -100,6 +155,7 @@ def main() -> None:
                 "family": a.get("fam") or a["sport"],
                 "years": int(a["seasons"]),
                 "seasons_qualified": int(a.get("seasons_qualified") or a["seasons"]),
+                "career_span": int(a["career_span"]) if a.get("career_span") is not None else None,
                 "first": int(a["first"]),
                 "last": int(a["last"]),
                 "total": r2(a["total"]),
@@ -108,12 +164,99 @@ def main() -> None:
                 "mean_norm": r2(a.get("mean_norm")),
                 "total_robust": r2(a["total"]),
                 "total_robust_norm": r2(a["total_norm"]),
+                "rate_qualified": r2(a.get("rate_qualified")),
+                "rate_qualified_norm": r2(a.get("rate_qualified_norm")),
+                "peak5": r2(a.get("peak5")),
+                "peak5_norm": r2(a.get("peak5_norm")),
                 "streams": a.get("streams") or "",
                 "rank_total": a.get("rank_total"),
                 "rank_total_norm": a.get("rank_total_norm"),
                 "peak_season": a.get("peak_season"),
                 "peak_z": r2(a.get("peak_z")),
                 "threshold": threshold,
+                "stability": stab["flag"] if stab else None,
+            }
+        )
+
+    # Per season: rate per qualified season, min 5 seasons
+    rate_board = [
+        r
+        for r in rate_rows
+        if int(r.get("min_seasons") or 0) == 5 and r.get("metric") == "rate_qualified_norm"
+    ]
+    by_fd = {a["leader_id"]: a for a in fd}
+    per_season_athletes = []
+    for r in rate_board:
+        src = by_fd.get(r["leader_id"], r)
+        stab = stability_by_id.get(r["leader_id"])
+        per_season_athletes.append(
+            {
+                "id": r["leader_id"],
+                "name": r["athlete"],
+                "sport": label(r["sport"]),
+                "family": r.get("fam") or r["sport"],
+                "years": int(src.get("seasons") or r.get("seasons_qualified") or 0),
+                "seasons_qualified": int(r.get("seasons_qualified") or 0),
+                "career_span": int(r["career_span"]) if r.get("career_span") is not None else None,
+                "first": int(r.get("first_qualified") or src.get("first") or 0),
+                "last": int(r.get("last_qualified") or src.get("last") or 0),
+                "total": r2(r.get("total")),
+                "mean": r2(src.get("mean")),
+                "total_norm": r2(r.get("total_norm")),
+                "mean_norm": r2(src.get("mean_norm")),
+                "total_robust": r2(r.get("total")),
+                "total_robust_norm": r2(r.get("total_norm")),
+                "rate_qualified": r2(r.get("rate_qualified")),
+                "rate_qualified_norm": r2(r.get("rate_qualified_norm")),
+                "peak5": r2(r.get("peak5")),
+                "peak5_norm": r2(r.get("peak5_norm")),
+                "streams": src.get("streams") or "",
+                "rank_total": src.get("rank_total"),
+                "rank_total_norm": src.get("rank_total_norm"),
+                "peak_season": src.get("peak_season"),
+                "peak_z": r2(src.get("peak_z")),
+                "threshold": threshold,
+                "stability": stab["flag"] if stab else None,
+            }
+        )
+
+    peak5_board = [
+        r
+        for r in peak_board
+        if int(r.get("window") or 0) == 5 and r.get("metric") == "peak5_norm"
+    ]
+    peak_athletes = []
+    for r in peak5_board:
+        src = by_fd.get(r["leader_id"], r)
+        stab = stability_by_id.get(r["leader_id"])
+        peak_athletes.append(
+            {
+                "id": r["leader_id"],
+                "name": r["athlete"],
+                "sport": label(r["sport"]),
+                "family": r.get("fam") or r["sport"],
+                "years": int(src.get("seasons") or r.get("seasons_qualified") or 0),
+                "seasons_qualified": int(r.get("seasons_qualified") or 0),
+                "career_span": int(r["career_span"]) if r.get("career_span") is not None else None,
+                "first": int(r.get("first_qualified") or src.get("first") or 0),
+                "last": int(r.get("last_qualified") or src.get("last") or 0),
+                "total": r2(r.get("total")),
+                "mean": r2(src.get("mean")),
+                "total_norm": r2(r.get("total_norm")),
+                "mean_norm": r2(src.get("mean_norm")),
+                "total_robust": r2(r.get("total")),
+                "total_robust_norm": r2(r.get("total_norm")),
+                "rate_qualified": r2(r.get("rate_qualified")),
+                "rate_qualified_norm": r2(r.get("rate_qualified_norm")),
+                "peak5": r2(r.get("peak5")),
+                "peak5_norm": r2(r.get("peak5_norm")),
+                "streams": src.get("streams") or "",
+                "rank_total": src.get("rank_total"),
+                "rank_total_norm": src.get("rank_total_norm"),
+                "peak_season": src.get("peak_season"),
+                "peak_z": r2(src.get("peak_z")),
+                "threshold": threshold,
+                "stability": stab["flag"] if stab else None,
             }
         )
 
@@ -143,7 +286,7 @@ def main() -> None:
     write_json(
         OUT / "rankings.json",
         {
-            "schemaVersion": "v4",
+            "schemaVersion": "v6",
             "defaultMethod": "total_norm",
             "fieldDominanceDefault": "total_norm",
             "fieldDominanceThreshold": threshold,
@@ -163,6 +306,7 @@ def main() -> None:
                 "career": {
                     "available": True,
                     "defaultKey": "total_norm",
+                    "blurb": "Sum of surplus above the threshold across a whole career.",
                     "methods": [
                         {
                             "key": "total_norm",
@@ -177,14 +321,38 @@ def main() -> None:
                     ],
                 },
                 "per_season": {
-                    "available": False,
-                    "defaultKey": "per_season_norm",
-                    "methods": [],
+                    "available": True,
+                    "defaultKey": "rate_qualified_norm",
+                    "blurb": "Career total divided by qualified seasons; at least five seasons required.",
+                    "methods": [
+                        {
+                            "key": "rate_qualified_norm",
+                            "label": "Normalized per season",
+                            "unit": "field dominance per qualified season · min 5",
+                        },
+                        {
+                            "key": "rate_qualified",
+                            "label": "Raw per season",
+                            "unit": "raw excess per qualified season · min 5",
+                        },
+                    ],
                 },
                 "peak_5": {
-                    "available": False,
+                    "available": True,
                     "defaultKey": "peak5_norm",
-                    "methods": [],
+                    "blurb": "Sum of an athlete’s five strongest single-season contributions.",
+                    "methods": [
+                        {
+                            "key": "peak5_norm",
+                            "label": "Best five (normalized)",
+                            "unit": "sum of top-5 season excesses · per-sport scale",
+                        },
+                        {
+                            "key": "peak5",
+                            "label": "Best five (raw)",
+                            "unit": "sum of top-5 season excesses",
+                        },
+                    ],
                 },
             },
             "methods": [
@@ -210,6 +378,10 @@ def main() -> None:
                 },
             ],
             "athletes": sorted(headline_athletes, key=lambda r: -r["total_norm"]),
+            "perSeasonAthletes": sorted(
+                per_season_athletes, key=lambda r: -(r["rate_qualified_norm"] or 0)
+            ),
+            "peakAthletes": sorted(peak_athletes, key=lambda r: -(r["peak5_norm"] or 0)),
             "untouchableAthletes": sorted(
                 untouchable_athletes, key=lambda r: -r["total_norm"]
             ),
@@ -240,7 +412,6 @@ def main() -> None:
         )
     write_json(OUT / "peaks.json", {"primary": peak_rows})
 
-    # Field-dominance race
     want_names = {
         a["name"] for a in sorted(headline_athletes, key=lambda x: -x["total_norm"])[:12]
     }
@@ -254,12 +425,14 @@ def main() -> None:
             "Magic Johnson",
             "Tiger Woods",
             "Serena Williams",
+            "Carl Lewis",
+            "Sergey Bubka",
         }
     )
-    by_fd = {a["id"]: a for a in headline_athletes}
+    by_fd_out = {a["id"]: a for a in headline_athletes}
     series = []
     for c in fd_cum:
-        ath = by_fd.get(c["leader_id"])
+        ath = by_fd_out.get(c["leader_id"])
         pts_norm = list(zip(c["seasons"], c["total_norm"]))
         pts_raw = list(zip(c["seasons"], c["total"]))
         series.append(
@@ -285,7 +458,6 @@ def main() -> None:
         },
     )
 
-    # Untouchable race from integral cumulative
     by_int = {a["id"]: a for a in untouchable_athletes}
     integ_series = []
     for c in integ_cum:
@@ -345,6 +517,40 @@ def main() -> None:
                     "peak_z": r2(r.get("peak_z")),
                 }
                 for r in sensitivity
+            ],
+        },
+    )
+
+    write_json(
+        OUT / "robustness.json",
+        {
+            "scenarioCount": len(career_scenarios),
+            "medianKendallTauTop20": median_tau,
+            "rockSolid": rock,
+            "fragile": fragile,
+            "stability": [
+                {
+                    "id": s["leader_id"],
+                    "name": s["athlete"],
+                    "family": s.get("fam"),
+                    "ranking": s.get("ranking"),
+                    "baselineRank": s.get("baseline_rank"),
+                    "flag": flag_label(s.get("flag")),
+                    "minRank": clean(s.get("min_rank")),
+                    "maxRank": clean(s.get("max_rank")),
+                    "medianRank": clean(s.get("median_rank")),
+                    "worstScenario": s.get("worst_scenario"),
+                }
+                for s in robustness.get("stability") or []
+                if s.get("ranking") == "career_norm"
+            ],
+            "qualifiers": [
+                {
+                    "sport": q["sport"],
+                    "rule": q.get("baseline_rule") or "",
+                    "scales": q.get("audit_scales") or "",
+                }
+                for q in qualifiers
             ],
         },
     )
@@ -409,12 +615,17 @@ def main() -> None:
         "NBA/ABA (PER) · NBA",
         "WNBA (PER) · WNBA",
         "NHL/WHA (points/game) · NHL",
+        "NHL/WHA defensemen (points/game) · NHL",
+        "NHL goalie (save %) · NHL",
         "NFL QB (ANY/A) · NFL",
+        "NFL rushers (rush yds/game) · NFL",
+        "NFL receivers (rec yds/game) · NFL",
         "Tennis M (Elo) · ATP",
         "Tennis W (Elo) · WTA",
         "F1 (points/start) · F1",
         "Soccer (G+A/90) · Premier League",
         "Track (M) 100m · World",
+        "Athletics (M) LJ (top 20) · World",
         "Cricket (year avg) · Test",
     ]
     catalog.sort(
@@ -446,18 +657,16 @@ def main() -> None:
         {
             "rows": cov_rows,
             "gaps": [
-                "No swimming (swimrankings blocked).",
-                "No track & field field events; track season bests only 2001–2023.",
-                "PGA Tour 2009 missing (no archived scoring-average snapshot).",
-                "No LPGA and no women’s chess lists in this extract.",
-                "Chess uses the top-100 active FIDE pool — raw field-dominance totals run large; the headline uses per-sport normalization.",
+                "PGA Tour 2009 scoring average is missing from archived pages.",
+                "Track top-100 season lists cover 2001–2023; Athletics top-20 lists cover field events and earlier running seasons (1972–2022).",
+                "Most LPGA seasons still lack archived scoring-average pages; available LPGA seasons are included.",
+                "Women’s chess is excluded: the thin top-50 women’s pool inflated z-scores; chess uses the open top-100 active list only.",
+                "Chess and tennis raw totals remain large because their pools are truncated at the top; normalized is the default.",
             ],
         },
     )
 
-    # Athlete explorer from field_dominance_seasons (top 100) + integral cum for overlay
     seasons_by_id = {a["leader_id"]: a for a in fd_seasons}
-    integ_cum_by_id = {c["leader_id"]: c for c in integ_cum}
     fd_cum_by_id = {c["leader_id"]: c for c in fd_cum}
 
     top_ids = [
@@ -472,6 +681,12 @@ def main() -> None:
         "Larry Bird",
         "Magic Johnson",
         "Serena Williams",
+        "Aaron Judge",
+        "Bobby Orr",
+        "Armand Duplantis",
+        "Anita Włodarczyk",
+        "Paweł Fajdek",
+        "Carl Lewis",
     ):
         hit = next((a for a in headline_athletes if a["name"] == name), None)
         if hit:
@@ -480,7 +695,7 @@ def main() -> None:
 
     index = []
     for aid in top_ids:
-        ath = by_fd.get(aid)
+        ath = by_fd_out.get(aid)
         if not ath:
             continue
         detail = seasons_by_id.get(aid)
@@ -503,10 +718,9 @@ def main() -> None:
                     }
                 )
         fc = fd_cum_by_id.get(aid)
-        if fc:
-            cum_pts = [[int(y), r2(v)] for y, v in zip(fc["seasons"], fc["total_norm"])]
-        else:
-            cum_pts = []
+        cum_pts = (
+            [[int(y), r2(v)] for y, v in zip(fc["seasons"], fc["total_norm"])] if fc else []
+        )
         file_slug = slugify_id(aid)
         payload = {
             "id": aid,
@@ -526,6 +740,7 @@ def main() -> None:
                 "sport": ath["sport"],
                 "total": ath["total_norm"],
                 "years": ath["years"],
+                "stability": ath.get("stability"),
             }
         )
     write_json(
@@ -533,7 +748,6 @@ def main() -> None:
         {"athletes": sorted(index, key=lambda a: -a["total"])},
     )
 
-    # Rival pairs for essay copy (ranks from data)
     def pair(names_a, names_b, label_pair):
         a_fd = find_athlete(fd, *names_a)
         b_fd = find_athlete(fd, *names_b)
@@ -571,9 +785,11 @@ def main() -> None:
         if p
     ]
 
-    norm_top = sorted(headline_athletes, key=lambda a: -a["total_norm"])[:10]
+    norm_top = sorted(headline_athletes, key=lambda a: -a["total_norm"])[:15]
     raw_top = sorted(headline_athletes, key=lambda a: -a["total"])[:5]
     integ_norm_top = sorted(untouchable_athletes, key=lambda a: -a["total_norm"])[:10]
+    rate_top = sorted(per_season_athletes, key=lambda a: -(a["rate_qualified_norm"] or 0))[:5]
+    peak_top = sorted(peak_athletes, key=lambda a: -(a["peak5_norm"] or 0))[:5]
 
     ruth_fd = find_athlete(fd, "Babe Ruth")
     ruth_margins = sorted(
@@ -581,7 +797,6 @@ def main() -> None:
         key=lambda x: x["season"],
     )
 
-    # Sensitivity snippet for methods footnote
     sens_norm = [
         r
         for r in sensitivity
@@ -593,16 +808,18 @@ def main() -> None:
         {
             "title": "The Most Dominant Athletes of All Time, by the Numbers",
             "headlineMetric": "total_norm",
-            "schemaVersion": "v4",
+            "schemaVersion": "v6",
             "threshold": threshold,
             "definition": {
                 "fieldDominance": (
                     f"Field dominance = sum over all qualified seasons of max(0, z − {threshold:g}), "
-                    "one best-z athlete-season per sport per year. Normalized divides each season excess "
+                    "one best-z athlete-season per sport group per year. Normalized divides each season excess "
                     "by that sport family’s typical #1 excess so an ordinary #1-calibre season ≈ 1.0."
                 ),
                 "integral": "Career dominance integral = sum over seasons at #1 of (leader − runner-up) in leave-one-out field SDs.",
                 "normalized": "Per-sport normalized divides each season contribution by the sport family’s typical #1 contribution.",
+                "rate": "Per-season rate = career field dominance ÷ qualified seasons, among athletes with at least five qualified seasons.",
+                "peak5": "Peak 5 = sum of an athlete’s five largest single-season excesses (normalized or raw).",
                 "robust": "Robust integral version uses MAD (median absolute deviation × 1.4826) instead of SD.",
                 "peak": "Single-season peak uses leave-one-out z with Box-Cox shape correction, then pool-size adjustment z_adj = Φ⁻¹((1−p)^(N−1)).",
             },
@@ -617,15 +834,15 @@ def main() -> None:
                 }
                 for c in cov_rows
                 if c["in_integral"]
-            ][:40],
+            ][:50],
             "caveats": [
                 "Headline is field dominance (normalized) at threshold 1.5; raw totals are inflated by chess and tennis pool size.",
-                "Golf scoring average from 1980; PGA 2009 missing.",
-                "Soccer Big-5 from 1992 (EPL) / 2000+ elsewhere; NFL from 1970; tennis 1970–2025; F1 1950–2025; chess FIDE 1970–2025; WNBA 1997–2025.",
+                "Women’s chess is excluded: the women’s top-50 pool inflated z-scores; other women’s sports remain.",
+                "Athletics uses its own normalizer for top-20 field-event and early running lists (1972–2022); Track covers 2001–2023 top-100 running lists.",
+                "Hockey now scores defensemen and goalies as separate pools; NFL includes rushers and receivers; soccer includes all outfield regulars.",
+                "Golf includes available LPGA seasons; PGA Tour 2009 is still missing.",
                 "Baseball includes Negro major leagues and 19th-century leagues (1876+).",
-                "Track season bests 2001–2023 only; no swimming or field events; no LPGA or women’s chess.",
-                "Tennis Elo is year-end and does not decay inactive rankings.",
-                "One athlete-season per sport: best z wins when a player has multiple stats or leagues that year.",
+                "One athlete-season per sport group: best z wins when a player has multiple stats or events that year.",
             ],
             "sources": sorted({c["source"] for c in cov_rows if c["source"]}),
             "rivals": rivals,
@@ -643,30 +860,38 @@ def main() -> None:
                 )
                 if int(r["rank"]) <= 5
             ],
+            "robustness": {
+                "scenarioCount": len(career_scenarios),
+                "medianKendallTauTop20": median_tau,
+                "rockSolid": rock,
+                "fragile": fragile,
+                "note": (
+                    "Stability flags come from 55 rule variations on the career-normalized ranking: "
+                    "playing-time scales, threshold shifts, and rate-guard choices."
+                ),
+            },
+            "qualifiers": [
+                {"sport": q["sport"], "rule": q.get("baseline_rule") or ""}
+                for q in qualifiers
+            ],
             "headline": {
                 "integralTop": [
                     [a["name"], a["total_norm"], a["years"]] for a in norm_top
+                ],
+                "rateTop": [
+                    [a["name"], a["rate_qualified_norm"], a["seasons_qualified"]]
+                    for a in rate_top
+                ],
+                "peak5Top": [
+                    [a["name"], a["peak5_norm"], a["years"]] for a in peak_top
                 ],
                 "rawNote": (
                     f"Raw field dominance is led by {raw_top[0]['name']} "
                     f"({raw_top[0]['total']:.2f}); chess and tennis dominate raw totals because "
                     "of truncated top pools. Normalized is the default for cross-sport comparison."
                 ),
-                "normNote": (
-                    "Normalized field dominance (threshold "
-                    f"{threshold:g}): "
-                    + ", ".join(
-                        f"{a['name']} {a['total_norm']:.1f}" for a in norm_top
-                    )
-                    + "."
-                ),
-                "untouchableNote": (
-                    "Gap-over-#2 integral (normalized): "
-                    + ", ".join(
-                        f"{a['name']} {a['total_norm']:.1f}" for a in integ_norm_top[:8]
-                    )
-                    + "."
-                ),
+                "normNote": "",
+                "untouchableNote": "",
                 "peakNote": "Peak seasons still use pool-adjusted z; Bradman remains robust across methods.",
             },
             "ruthTotal": r2(sum(float(m["margin"]) for m in ruth_margins)),
@@ -682,7 +907,6 @@ def main() -> None:
         },
     )
 
-    # Keep raw-source site mirror current
     dest = ROOT / "raw-source" / "results" / "site"
     if dest.exists():
         shutil.rmtree(dest)

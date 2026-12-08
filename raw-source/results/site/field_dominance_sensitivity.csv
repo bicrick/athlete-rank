@@ -1,121 +1,121 @@
 threshold,version,rank,athlete,sport,fam,seasons,total,total_norm,peak_season,peak_z
-1.5,raw,1,Garry Kasparov,Chess,Chess,25,68.995,28.021,1989,5.962
-1.5,raw,2,Anatoly Karpov,Chess,Chess,28,54.09,21.967,1977,4.505
+1.5,raw,1,Garry Kasparov,Chess,Chess,25,68.999,27.916,1989,5.962
+1.5,raw,2,Anatoly Karpov,Chess,Chess,28,54.09,21.884,1977,4.505
 1.5,raw,3,Martina Navratilova,Tennis (women),Tennis,20,38.229,18.765,1984,4.586
-1.5,raw,4,Magnus Carlsen,Chess,Chess,18,36.283,14.735,2013,4.275
-1.5,raw,5,Chris Evert,Tennis (women),Tennis,19,35.588,17.468,1976,4.057
-1.5,raw,6,Serena Williams,Tennis (women),Tennis,20,34.456,16.913,2015,4.414
+1.5,raw,4,Chris Evert,Tennis (women),Tennis,19,35.588,17.468,1976,4.057
+1.5,raw,5,Serena Williams,Tennis (women),Tennis,20,34.456,16.913,2015,4.414
+1.5,raw,6,Magnus Carlsen,Chess,Chess,17,34.352,13.898,2013,4.275
 1.5,raw,7,Novak Djokovic,Tennis (men),Tennis,19,34.258,16.815,2015,4.214
 1.5,raw,8,Roger Federer,Tennis (men),Tennis,18,30.424,14.933,2006,4.342
 1.5,raw,9,Steffi Graf,Tennis (women),Tennis,14,30.282,14.864,1989,4.688
-1.5,raw,10,Viswanathan Anand,Chess,Chess,27,28.791,11.693,1998,3.395
+1.5,raw,10,Viswanathan Anand,Chess,Chess,27,28.793,11.649,1998,3.395
 1.5,raw,11,Babe Ruth,Baseball,Baseball,15,28.646,32.248,1921,4.63
-1.5,raw,12,Wayne Gretzky,Hockey,Hockey,19,28.387,24.176,1986,4.144
-1.5,raw,13,Rafael Nadal,Tennis (men),Tennis,19,27.607,13.551,2013,3.751
-1.5,raw,14,Vladimir Kramnik,Chess,Chess,26,26.343,10.699,1997,3.663
-1.5,raw,15,Barry Bonds,Baseball,Baseball,15,24.528,27.613,2004,5.381
-1.5,raw,16,Ivan Lendl,Tennis (men),Tennis,13,24.292,11.923,1989,4.156
-1.5,raw,17,Tiger Woods,Golf,Golf,14,24.193,16.913,2000,4.479
-1.5,raw,18,Lionel Messi,Soccer,Soccer,17,23.915,20.016,2018,4.071
-1.5,raw,19,Jimmy Connors,Tennis (men),Tennis,17,23.675,11.621,1978,3.646
-1.5,raw,20,John McEnroe,Tennis (men),Tennis,13,22.415,11.003,1984,4.583
+1.5,raw,12,Wayne Gretzky,Hockey,Hockey,20,28.556,26.464,1986,4.144
+1.5,raw,13,Lionel Messi,Soccer,Soccer,17,27.744,19.46,2018,3.877
+1.5,raw,14,Rafael Nadal,Tennis (men),Tennis,19,27.607,13.551,2013,3.751
+1.5,raw,15,Vladimir Kramnik,Chess,Chess,26,26.345,10.659,1997,3.663
+1.5,raw,16,Carl Lewis,Athletics (M),Athletics,11,24.65,21.168,1983,6.68
+1.5,raw,17,Barry Bonds,Baseball,Baseball,15,24.528,27.613,2004,5.381
+1.5,raw,18,Ivan Lendl,Tennis (men),Tennis,13,24.292,11.923,1989,4.156
+1.5,raw,19,Tiger Woods,Golf,Golf,14,24.193,17.428,2000,4.479
+1.5,raw,20,Jimmy Connors,Tennis (men),Tennis,17,23.675,11.621,1978,3.646
 1.5,norm,1,Babe Ruth,Baseball,Baseball,15,28.646,32.248,1921,4.63
-1.5,norm,2,Garry Kasparov,Chess,Chess,25,68.995,28.021,1989,5.962
+1.5,norm,2,Garry Kasparov,Chess,Chess,25,68.999,27.916,1989,5.962
 1.5,norm,3,Barry Bonds,Baseball,Baseball,15,24.528,27.613,2004,5.381
-1.5,norm,4,Wayne Gretzky,Hockey,Hockey,19,28.387,24.176,1986,4.144
-1.5,norm,5,Anatoly Karpov,Chess,Chess,28,54.09,21.967,1977,4.505
-1.5,norm,6,Rogers Hornsby,Baseball,Baseball,12,18.698,21.049,1922,4.153
-1.5,norm,7,Lionel Messi,Soccer,Soccer,17,23.915,20.016,2018,4.071
+1.5,norm,4,Wayne Gretzky,Hockey,Hockey,20,28.556,26.464,1986,4.144
+1.5,norm,5,Anatoly Karpov,Chess,Chess,28,54.09,21.884,1977,4.505
+1.5,norm,6,Carl Lewis,Athletics (M),Athletics,11,24.65,21.168,1983,6.68
+1.5,norm,7,Rogers Hornsby,Baseball,Baseball,12,18.698,21.049,1922,4.153
 1.5,norm,8,Ted Williams,Baseball,Baseball,13,17.538,19.744,1947,4.152
 1.5,norm,9,Usain Bolt,Track (M),Track,14,18.428,19.531,2009,3.953
-1.5,norm,10,Ty Cobb,Baseball,Baseball,15,16.713,18.815,1917,3.72
-1.5,norm,11,Martina Navratilova,Tennis (women),Tennis,20,38.229,18.765,1984,4.586
-1.5,norm,12,Chris Evert,Tennis (women),Tennis,19,35.588,17.468,1976,4.057
-1.5,norm,13,Tiger Woods,Golf,Golf,14,24.193,16.913,2000,4.479
-1.5,norm,14,Serena Williams,Tennis (women),Tennis,20,34.456,16.913,2015,4.414
-1.5,norm,15,Novak Djokovic,Tennis (men),Tennis,19,34.258,16.815,2015,4.214
-1.5,norm,16,Mario Lemieux,Hockey,Hockey,12,18.197,15.498,1989,3.626
-1.5,norm,17,Asafa Powell,Track (M),Track,12,14.204,15.054,2007,3.881
-1.5,norm,18,Roger Federer,Tennis (men),Tennis,18,30.424,14.933,2006,4.342
-1.5,norm,19,Steffi Graf,Tennis (women),Tennis,14,30.282,14.864,1989,4.688
-1.5,norm,20,Magnus Carlsen,Chess,Chess,18,36.283,14.735,2013,4.275
-2.0,raw,1,Garry Kasparov,Chess,Chess,24,56.546,28.816,1989,5.962
-2.0,raw,2,Anatoly Karpov,Chess,Chess,26,40.507,20.643,1977,4.505
+1.5,norm,10,Sergey Bubka,Athletics (M),Athletics,14,22.698,19.492,1992,4.69
+1.5,norm,11,Lionel Messi,Soccer,Soccer,17,27.744,19.46,2018,3.877
+1.5,norm,12,Ty Cobb,Baseball,Baseball,15,16.713,18.815,1917,3.72
+1.5,norm,13,Martina Navratilova,Tennis (women),Tennis,20,38.229,18.765,1984,4.586
+1.5,norm,14,Chris Evert,Tennis (women),Tennis,19,35.588,17.468,1976,4.057
+1.5,norm,15,Tiger Woods,Golf,Golf,14,24.193,17.428,2000,4.479
+1.5,norm,16,Anita Włodarczyk,Athletics (W),Athletics,10,19.903,17.092,2016,6.595
+1.5,norm,17,Serena Williams,Tennis (women),Tennis,20,34.456,16.913,2015,4.414
+1.5,norm,18,Mario Lemieux,Hockey,Hockey,12,18.197,16.864,1989,3.626
+1.5,norm,19,Novak Djokovic,Tennis (men),Tennis,19,34.258,16.815,2015,4.214
+1.5,norm,20,Bobby Orr,Hockey,Hockey,8,17.526,16.242,1971,4.658
+2.0,raw,1,Garry Kasparov,Chess,Chess,24,56.55,28.681,1989,5.962
+2.0,raw,2,Anatoly Karpov,Chess,Chess,26,40.507,20.545,1977,4.505
 2.0,raw,3,Martina Navratilova,Tennis (women),Tennis,19,28.406,18.478,1984,4.586
-2.0,raw,4,Magnus Carlsen,Chess,Chess,18,27.283,13.904,2013,4.275
-2.0,raw,5,Chris Evert,Tennis (women),Tennis,18,26.336,17.131,1976,4.057
+2.0,raw,4,Chris Evert,Tennis (women),Tennis,18,26.336,17.131,1976,4.057
+2.0,raw,5,Magnus Carlsen,Chess,Chess,17,25.852,13.111,2013,4.275
 2.0,raw,6,Novak Djokovic,Tennis (men),Tennis,19,24.758,16.105,2015,4.214
 2.0,raw,7,Serena Williams,Tennis (women),Tennis,20,24.456,15.909,2015,4.414
 2.0,raw,8,Steffi Graf,Tennis (women),Tennis,13,23.498,15.285,1989,4.688
 2.0,raw,9,Roger Federer,Tennis (men),Tennis,17,21.712,14.124,2006,4.342
 2.0,raw,10,Babe Ruth,Baseball,Baseball,14,21.378,46.161,1921,4.63
-2.0,raw,11,Wayne Gretzky,Hockey,Hockey,16,19.553,28.025,1986,4.144
-2.0,raw,12,Rafael Nadal,Tennis (men),Tennis,19,18.107,11.778,2013,3.751
-2.0,raw,13,Ivan Lendl,Tennis (men),Tennis,13,17.792,11.573,1989,4.156
-2.0,raw,14,Barry Bonds,Baseball,Baseball,14,17.347,37.456,2004,5.381
-2.0,raw,15,Tiger Woods,Golf,Golf,14,17.193,18.425,2000,4.479
-2.0,raw,16,Viswanathan Anand,Chess,Chess,21,16.487,8.402,1998,3.395
-2.0,raw,17,John McEnroe,Tennis (men),Tennis,13,15.915,10.353,1984,4.583
-2.0,raw,18,Lionel Messi,Soccer,Soccer,15,15.737,22.638,2018,4.071
-2.0,raw,19,Jimmy Connors,Tennis (men),Tennis,16,15.252,9.921,1978,3.646
-2.0,raw,20,Vladimir Kramnik,Chess,Chess,20,14.084,7.177,1997,3.663
+2.0,raw,11,Wayne Gretzky,Hockey,Hockey,16,19.553,32.163,1986,4.144
+2.0,raw,12,Lionel Messi,Soccer,Soccer,17,19.244,20.789,2018,3.877
+2.0,raw,13,Carl Lewis,Athletics (M),Athletics,11,19.15,26.632,1983,6.68
+2.0,raw,14,Rafael Nadal,Tennis (men),Tennis,19,18.107,11.778,2013,3.751
+2.0,raw,15,Ivan Lendl,Tennis (men),Tennis,13,17.792,11.573,1989,4.156
+2.0,raw,16,Barry Bonds,Baseball,Baseball,14,17.347,37.456,2004,5.381
+2.0,raw,17,Tiger Woods,Golf,Golf,14,17.193,19.312,2000,4.479
+2.0,raw,18,Viswanathan Anand,Chess,Chess,21,16.489,8.363,1998,3.395
+2.0,raw,19,John McEnroe,Tennis (men),Tennis,13,15.915,10.353,1984,4.583
+2.0,raw,20,Sergey Bubka,Athletics (M),Athletics,12,15.831,22.016,1992,4.69
 2.0,norm,1,Babe Ruth,Baseball,Baseball,14,21.378,46.161,1921,4.63
 2.0,norm,2,Barry Bonds,Baseball,Baseball,14,17.347,37.456,2004,5.381
-2.0,norm,3,Garry Kasparov,Chess,Chess,24,56.546,28.816,1989,5.962
-2.0,norm,4,Wayne Gretzky,Hockey,Hockey,16,19.553,28.025,1986,4.144
+2.0,norm,3,Wayne Gretzky,Hockey,Hockey,16,19.553,32.163,1986,4.144
+2.0,norm,4,Garry Kasparov,Chess,Chess,24,56.55,28.681,1989,5.962
 2.0,norm,5,Rogers Hornsby,Baseball,Baseball,11,12.967,28.0,1922,4.153
-2.0,norm,6,Ted Williams,Baseball,Baseball,9,12.135,26.203,1947,4.152
-2.0,norm,7,Usain Bolt,Track (M),Track,12,12.175,26.065,2009,3.953
-2.0,norm,8,Lionel Messi,Soccer,Soccer,15,15.737,22.638,2018,4.071
-2.0,norm,9,Alain Prost,Formula 1,Formula 1,5,1.517,21.731,1989,2.493
-2.0,norm,10,Anatoly Karpov,Chess,Chess,26,40.507,20.643,1977,4.505
-2.0,norm,11,Ty Cobb,Baseball,Baseball,15,9.213,19.893,1917,3.72
-2.0,norm,12,Asafa Powell,Track (M),Track,11,8.666,18.552,2007,3.881
-2.0,norm,13,Martina Navratilova,Tennis (women),Tennis,19,28.406,18.478,1984,4.586
-2.0,norm,14,Tiger Woods,Golf,Golf,14,17.193,18.425,2000,4.479
-2.0,norm,15,Michael Schumacher,Formula 1,Formula 1,4,1.261,18.074,2002,2.561
-2.0,norm,16,Mike Trout,Baseball,Baseball,8,8.277,17.871,2018,3.487
-2.0,norm,17,Mario Lemieux,Hockey,Hockey,11,12.287,17.61,1989,3.626
-2.0,norm,18,Chris Evert,Tennis (women),Tennis,18,26.336,17.131,1976,4.057
-2.0,norm,19,Lou Gehrig,Baseball,Baseball,10,7.63,16.476,1927,3.439
-2.0,norm,20,Shelly-Ann Fraser-Pryce,Track (W),Track,10,7.532,16.125,2019,3.232
-2.5,raw,1,Garry Kasparov,Chess,Chess,23,44.93,30.725,1989,5.962
-2.5,raw,2,Anatoly Karpov,Chess,Chess,24,27.887,19.071,1977,4.505
+2.0,norm,6,Carl Lewis,Athletics (M),Athletics,11,19.15,26.632,1983,6.68
+2.0,norm,7,Ted Williams,Baseball,Baseball,9,12.135,26.203,1947,4.152
+2.0,norm,8,Usain Bolt,Track (M),Track,12,12.175,26.065,2009,3.953
+2.0,norm,9,Bobby Orr,Hockey,Hockey,7,13.748,22.614,1971,4.658
+2.0,norm,10,Sergey Bubka,Athletics (M),Athletics,12,15.831,22.016,1992,4.69
+2.0,norm,11,Alain Prost,Formula 1,Formula 1,5,1.517,21.731,1989,2.493
+2.0,norm,12,Anita Włodarczyk,Athletics (W),Athletics,8,15.193,21.129,2016,6.595
+2.0,norm,13,Lionel Messi,Soccer,Soccer,17,19.244,20.789,2018,3.877
+2.0,norm,14,Anatoly Karpov,Chess,Chess,26,40.507,20.545,1977,4.505
+2.0,norm,15,Mario Lemieux,Hockey,Hockey,11,12.287,20.21,1989,3.626
+2.0,norm,16,Ty Cobb,Baseball,Baseball,15,9.213,19.893,1917,3.72
+2.0,norm,17,Paweł Fajdek,Athletics (M),Athletics,8,14.137,19.66,2017,6.074
+2.0,norm,18,Tiger Woods,Golf,Golf,14,17.193,19.312,2000,4.479
+2.0,norm,19,Javier Sotomayor,Athletics (M),Athletics,8,13.827,19.229,1994,6.565
+2.0,norm,20,Red Kelly,Hockey,Hockey,11,11.304,18.594,1963,3.874
+2.5,raw,1,Garry Kasparov,Chess,Chess,23,44.933,30.532,1989,5.962
+2.5,raw,2,Anatoly Karpov,Chess,Chess,24,27.887,18.949,1977,4.505
 2.5,raw,3,Martina Navratilova,Tennis (women),Tennis,17,19.502,18.801,1984,4.586
-2.5,raw,4,Magnus Carlsen,Chess,Chess,17,18.51,12.658,2013,4.275
+2.5,raw,4,Magnus Carlsen,Chess,Chess,16,17.579,11.945,2013,4.275
 2.5,raw,5,Chris Evert,Tennis (women),Tennis,18,17.336,16.713,1976,4.057
 2.5,raw,6,Steffi Graf,Tennis (women),Tennis,13,16.998,16.387,1989,4.688
 2.5,raw,7,Novak Djokovic,Tennis (men),Tennis,17,15.789,15.221,2015,4.214
 2.5,raw,8,Serena Williams,Tennis (women),Tennis,17,14.935,14.398,2015,4.414
 2.5,raw,9,Babe Ruth,Baseball,Baseball,12,14.83,73.742,1921,4.63
-2.5,raw,10,Roger Federer,Tennis (men),Tennis,17,13.212,12.737,2006,4.342
-2.5,raw,11,Wayne Gretzky,Hockey,Hockey,13,12.457,38.927,1986,4.144
-2.5,raw,12,Ivan Lendl,Tennis (men),Tennis,11,11.898,11.47,1989,4.156
-2.5,raw,13,Barry Bonds,Baseball,Baseball,10,11.381,56.59,2004,5.381
-2.5,raw,14,Tiger Woods,Golf,Golf,13,10.691,21.097,2000,4.479
-2.5,raw,15,John McEnroe,Tennis (men),Tennis,11,9.982,9.623,1984,4.583
-2.5,raw,16,Rafael Nadal,Tennis (men),Tennis,16,9.307,8.972,2013,3.751
-2.5,raw,17,Lionel Messi,Soccer,Soccer,12,8.937,31.518,2018,4.071
-2.5,raw,18,Jimmy Connors,Tennis (men),Tennis,13,8.269,7.971,1978,3.646
-2.5,raw,19,Ted Williams,Baseball,Baseball,8,8.068,40.119,1947,4.152
-2.5,raw,20,Rogers Hornsby,Baseball,Baseball,9,7.773,38.651,1922,4.153
+2.5,raw,10,Carl Lewis,Athletics (M),Athletics,9,14.542,36.04,1983,6.68
+2.5,raw,11,Roger Federer,Tennis (men),Tennis,17,13.212,12.737,2006,4.342
+2.5,raw,12,Wayne Gretzky,Hockey,Hockey,13,12.457,47.375,1986,4.144
+2.5,raw,13,Ivan Lendl,Tennis (men),Tennis,11,11.898,11.47,1989,4.156
+2.5,raw,14,Barry Bonds,Baseball,Baseball,10,11.381,56.59,2004,5.381
+2.5,raw,15,Anita Włodarczyk,Athletics (W),Athletics,8,11.193,27.741,2016,6.595
+2.5,raw,16,Lionel Messi,Soccer,Soccer,15,11.071,25.672,2018,3.877
+2.5,raw,17,Tiger Woods,Golf,Golf,13,10.691,23.208,2000,4.479
+2.5,raw,18,Paweł Fajdek,Athletics (M),Athletics,5,10.537,26.116,2017,6.074
+2.5,raw,19,Bobby Orr,Hockey,Hockey,6,10.386,39.499,1971,4.658
+2.5,raw,20,Sergey Bubka,Athletics (M),Athletics,10,10.126,25.096,1992,4.69
 2.5,norm,1,Babe Ruth,Baseball,Baseball,12,14.83,73.742,1921,4.63
 2.5,norm,2,Barry Bonds,Baseball,Baseball,10,11.381,56.59,2004,5.381
 2.5,norm,3,Ayrton Senna,Formula 1,Formula 1,1,0.1,47.851,1991,2.6
-2.5,norm,4,Usain Bolt,Track (M),Track,8,6.428,43.323,2009,3.953
-2.5,norm,5,Ted Williams,Baseball,Baseball,8,8.068,40.119,1947,4.152
-2.5,norm,6,Wayne Gretzky,Hockey,Hockey,13,12.457,38.927,1986,4.144
-2.5,norm,7,Rogers Hornsby,Baseball,Baseball,9,7.773,38.651,1922,4.153
-2.5,norm,8,Lionel Messi,Soccer,Soccer,12,8.937,31.518,2018,4.071
-2.5,norm,9,Garry Kasparov,Chess,Chess,23,44.93,30.725,1989,5.962
-2.5,norm,10,Michael Schumacher,Formula 1,Formula 1,1,0.061,29.149,2002,2.561
-2.5,norm,11,Asafa Powell,Track (M),Track,5,4.06,27.363,2007,3.881
-2.5,norm,12,Aaron Judge,Baseball,Baseball,3,5.034,25.034,2025,4.872
-2.5,norm,13,Pedro Martinez,Baseball,Baseball,4,4.554,22.647,2000,5.197
-2.5,norm,14,Mike Trout,Baseball,Baseball,8,4.277,21.265,2018,3.487
-2.5,norm,15,Mario Lemieux,Hockey,Hockey,11,6.787,21.208,1989,3.626
-2.5,norm,16,Tiger Woods,Golf,Golf,13,10.691,21.097,2000,4.479
-2.5,norm,17,Shelly-Ann Fraser-Pryce,Track (W),Track,7,3.082,20.771,2019,3.232
-2.5,norm,18,Kylian Mbappé,Soccer,Soccer,6,5.659,19.959,2018,3.831
-2.5,norm,19,Michael Jordan,Basketball,Basketball,9,5.825,19.608,1993,3.411
-2.5,norm,20,Anatoly Karpov,Chess,Chess,24,27.887,19.071,1977,4.505
+2.5,norm,4,Wayne Gretzky,Hockey,Hockey,13,12.457,47.375,1986,4.144
+2.5,norm,5,Usain Bolt,Track (M),Track,8,6.428,43.323,2009,3.953
+2.5,norm,6,Ted Williams,Baseball,Baseball,8,8.068,40.119,1947,4.152
+2.5,norm,7,Bobby Orr,Hockey,Hockey,6,10.386,39.499,1971,4.658
+2.5,norm,8,Rogers Hornsby,Baseball,Baseball,9,7.773,38.651,1922,4.153
+2.5,norm,9,Carl Lewis,Athletics (M),Athletics,9,14.542,36.04,1983,6.68
+2.5,norm,10,Garry Kasparov,Chess,Chess,23,44.933,30.532,1989,5.962
+2.5,norm,11,Michael Schumacher,Formula 1,Formula 1,1,0.061,29.149,2002,2.561
+2.5,norm,12,Anita Włodarczyk,Athletics (W),Athletics,8,11.193,27.741,2016,6.595
+2.5,norm,13,Asafa Powell,Track (M),Track,5,4.06,27.363,2007,3.881
+2.5,norm,14,Paweł Fajdek,Athletics (M),Athletics,5,10.537,26.116,2017,6.074
+2.5,norm,15,Mario Lemieux,Hockey,Hockey,11,6.787,25.811,1989,3.626
+2.5,norm,16,Lionel Messi,Soccer,Soccer,15,11.071,25.672,2018,3.877
+2.5,norm,17,Sergey Bubka,Athletics (M),Athletics,10,10.126,25.096,1992,4.69
+2.5,norm,18,Aaron Judge,Baseball,Baseball,3,5.034,25.034,2025,4.872
+2.5,norm,19,Javier Sotomayor,Athletics (M),Athletics,7,9.989,24.757,1994,6.565
+2.5,norm,20,Red Kelly,Hockey,Hockey,9,6.24,23.73,1963,3.874

@@ -1,0 +1,18 @@
+target,status,source_tried,result,reason
+NHL goalies,added,api.nhle.com/stats/rest/en/goalie/summary (documented public NHL stats endpoint),"save % pool 1956-2025, own goalie workload qualifier",shots against are recorded from 1955-56; earlier goalie seasons have no save %
+NHL / WHA defensemen,added,existing api.nhle.com skater files + Hockey-Reference WHA pages,"points/game pool for D, 1918-2025 (WHA 1973-79)",previously excluded from the forwards pool
+WHA-NHL identity,fixed,name match to unique NHL player id,"Gretzky, Hull, Howe etc. now one career across WHA and NHL",WHA rows used a separate name id before
+Women's chess,excluded (removed 2026-12-07),github.com/ianrastall/fide-db-archive (per-year parquet),"top 50 active women per season 1971-2024, removed from the dataset",user decision: the thin women's pool inflated z (Polgár reached z 7.6 there vs 1.72 in the open top 100)
+Chess deeper lists,added,github.com/ianrastall/fide-db-archive,"top 1000 per list kept (audit uses up to top 200)",
+Soccer pool,broadened,existing FBref + Transfermarkt data,"all outfield regulars with 1500+ min; 0.20 G+A/90 floor removed; goalkeepers excluded",FBref has no positions: GK = Transfermarkt goalkeeper name or zero G+A over 5000+ career minutes
+NFL RB and receivers,added as headline streams,existing nflverse + footballdb data,"rush yds/game (100+ carries) and rec yds/game (30+ catches), 1970-2024",
+NFL defense,failed,nflverse player_stats_season,not added,file has no defensive columns; defensive counting stats lack a playing-time denominator before snap counts (2012+)
+Field events,added,github.com/thomascamminady/world-athletics-database (World Athletics all-time lists),"HJ PV LJ TJ SP DT HT JT (both sexes where deep enough), top-20 season bests, 1972-2022",women's discus/HJ/LJ/heptathlon/decathlon mostly too shallow for a top-20 pool; data ends 2023-07-01 so 2023 dropped
+Hurdles,added,same dataset,"110mH, 100mH, 400mH top-20 pools 1976-2022",
+Track before 2001,added,same dataset,"100m-10,000m + steeple top-20 pools from the mid-1970s to 2000",separate normalizer family (Athletics) because top-20 pools are not comparable with the top-100 track lists
+Track 2024-25,failed,kaijchang scraper (2024 partial) and the all-time-list dataset (ends mid-2023),not added,no complete 2024/2025 season lists in a public dataset; World Athletics' own API is internal
+Swimming,in progress,World Aquatics season world rankings CSV export (worldaquatics.com/swimming/rankings),not in v5 numbers,"server takes 8-15 s per event-year and often answers 504 'upstream request timeout'; ~900 event-year files needed, a single polite fetcher is still running"
+LPGA,added (partial years),lpga.com scoring-average pages via Wayback Machine snapshots taken after season end,"2004 and 2014-2023 (11 seasons)",current lpga.com renders stats client-side (current season only); no archived final-season pages for other years
+PGA Tour 2009,failed,Wayback CDX for pgatour.com stat.120.2009 and r/stats/2009/120 URL patterns,not added,no snapshots of any 2009 scoring-average URL
+Pro-Football-Reference,not retried,,,returns 403 to scripts; archive copies would be a bypass
+swimrankings.net,not retried,,,returns 403 to scripts; archive copies would be a bypass

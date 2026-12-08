@@ -1,0 +1,15 @@
+sport,baseline_rule,files,audit_scales,scenarios_run
+Baseball,PA >= 3.1 x team G (batting); IPouts >= 3 x team G (pitching),mlb.csv,"0.5, 0.75, 1.25, 1.5",4
+NBA/ABA,G >= 0.6 x schedule and 20+ MPG,nba.csv,"0.5, 0.75, 1.25, 1.5",4
+WNBA,G >= 0.6 x schedule and 17+ MPG,wnba.csv,"0.5, 0.75, 1.25, 1.5",4
+Hockey,"GP >= 0.5 x 95th-pct GP (skaters; goalies vs goalie workload); F, D and G separate pools",nhl.csv,"0.5, 0.75, 1.25, 1.5",4
+NFL,QB 14 att/team game; RB 100 carries + 0.6 x games; receivers 30 catches + 0.6 x games,nfl.csv,"0.5, 0.75, 1.25, 1.5",4
+Soccer,"1,500+ league minutes, outfield players (no output floor)",soccer.csv,"0.5, 0.75, 1.25, 1.5",4
+Tennis,"30+ matches (win%), 20+ matches (Elo)","tennis_atp.csv, tennis_wta.csv","0.5, 0.75, 1.25, 1.5",4
+Golf,PGA: official qualified scoring-average list (audit: best 1/QSCALE of it); LPGA: rounds >= 0.5 x 95th-pct rounds,"golf.csv, golf_lpga.csv","1.25, 1.5",2
+F1,starts >= 0.5 x races,f1.csv,"0.5, 0.75, 1.25, 1.5",4
+Chess,top 100 active (open list; depth / QSCALE). Women's chess pool excluded (thin pool inflated z),chess.csv,"0.5, 0.75, 1.25, 1.5",4
+Track (top-100 lists),"top 100 season bests per event-year, 2001-2023 (depth / QSCALE)",track.csv,"0.5, 0.75, 1.25, 1.5",4
+Cricket,"6+ Test innings in the calendar year, top-6 batters",cricket.csv,"0.5, 0.75, 1.25, 1.5",4
+Athletics (top-20 lists),top 20 season bests from all-time lists (depth / QSCALE),athletics.csv,"0.5, 0.75, 1.25, 1.5",4
+Swimming,top 50 season bests per event-year (depth / QSCALE),swim.csv,"0.5, 0.75, 1.25, 1.5",0

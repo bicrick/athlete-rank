@@ -23,6 +23,8 @@
   --sport-cricket: #5a4a2a;
   --sport-track: #a33b2b;
   --sport-track-w: #8b3d5a;
+  --sport-athletics: #9a4a28;
+  --sport-athletics-w: #7a3f4d;
   --sport-chess: #3d4a3f;
   --sport-f1: #8b1e1e;
   --sport-wnba: #b85a1a;
@@ -344,6 +346,55 @@ button {
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--ink-soft);
+}
+
+.rank-fig__blurb {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.stability-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  border-bottom: 1px dotted var(--rule);
+  vertical-align: baseline;
+}
+
+.stability-badge.is-rock-solid {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.stability-badge.is-fragile {
+  color: var(--cinder);
+  border-bottom-color: var(--cinder);
+}
+
+.stability-list {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.stability-list li {
+  margin: 0 0 0.45rem;
+}
+
+.stability-list strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .figure__cap {

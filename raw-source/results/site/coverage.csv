@@ -1,7 +1,42 @@
 sport,league,metric,first,last,seasons,athletes,rows,median_pool,in_integral,source
 American football,NFL,QB adj. net yards/attempt (ANY/A),1970,2024,55,355,1642,32.0,True,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
-American football,NFL,Receiving yards per game (30+ catches),1970,2024,55,1750,6133,124.0,False,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
-American football,NFL,Rushing yards per game (100+ carries),1970,2024,55,754,2467,45.0,False,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+American football,NFL,Receiving yards per game (30+ catches),1970,2024,55,1749,6128,124.0,True,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+American football,NFL,Rushing yards per game (100+ carries),1970,2024,55,754,2467,45.0,True,nflverse player_stats_season (1999+); footballdb.com season leaderboards (1970-98)
+Athletics (M),World,"10,000m season best (top 20)",1976,2000,25,235,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,100m season best (top 20),1976,2000,25,206,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,110mH season best (top 20),1982,2022,41,241,820,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,1500m season best (top 20),1976,2000,22,169,440,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,200m season best (top 20),1976,2000,25,231,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,400m season best (top 20),1982,2000,19,145,380,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,400mH season best (top 20),1976,2022,47,301,940,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,5000m season best (top 20),1976,2000,25,215,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,800m season best (top 20),1982,2000,19,145,380,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,DT season best (top 20),1972,2022,51,266,1020,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,HJ season best (top 20),1979,2022,44,303,880,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,HT season best (top 20),1976,2022,46,224,920,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,JT season best (top 20),1986,2022,37,199,740,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,LJ season best (top 20),1976,2022,45,358,900,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,PV season best (top 20),1980,2022,43,244,860,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,SP season best (top 20),1972,2022,51,292,1020,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,Steeplechase season best (top 20),1976,2000,24,158,480,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (M),World,TJ season best (top 20),1980,2022,42,283,840,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,"10,000m season best (top 20)",1987,2000,13,142,260,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,100m season best (top 20),1972,2000,23,214,460,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,100mH season best (top 20),1988,2022,29,203,580,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,1500m season best (top 20),1976,2000,20,187,400,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,200m season best (top 20),1976,2000,25,221,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,400m season best (top 20),1976,2000,20,175,400,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,400mH season best (top 20),1984,2022,33,225,660,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,5000m season best (top 20),1995,2000,6,63,120,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,800m season best (top 20),1976,2000,23,215,460,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,DT season best (top 20),1984,1988,3,36,60,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,HJ season best (top 20),1987,2021,9,121,180,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,HT season best (top 20),1997,2022,26,137,520,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,JT season best (top 20),1999,2022,24,134,480,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,LJ season best (top 20),1983,2022,22,206,440,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,PV season best (top 20),1998,2022,25,131,500,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,SP season best (top 20),1980,2022,35,211,700,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
+Athletics (W),World,TJ season best (top 20),1995,2022,28,170,560,20.0,True,World Athletics all-time lists via github.com/thomascamminady/world-athletics-database (top 20 season bests)
 Baseball,AA,Home runs,1882,1891,10,206,475,48.0,False,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
 Baseball,AA,"OPS+ (park-adj, batting)",1882,1891,10,206,475,48.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
 Baseball,AA,Run prevention: ERA vs league (park-adj; shown as ERA+),1882,1891,10,123,244,26.0,True,"Lahman Baseball Database (github.com/cdalzell/Lahman), incl. Negro major leagues 1920-48"
@@ -63,25 +98,29 @@ Basketball,NBA,Win shares per 48 min,1952,2025,74,2078,11051,194.0,False,"Basket
 Basketball (W),WNBA,PER,1997,2025,29,518,2299,78.0,True,Basketball-Reference WNBA season pages
 Basketball (W),WNBA,Points per game,1997,2025,29,519,2307,78.0,False,Basketball-Reference WNBA season pages
 Basketball (W),WNBA,Win shares per 40 min,1997,2025,29,518,2299,78.0,False,Basketball-Reference WNBA season pages
-Chess,FIDE,FIDE rating (top 100 active),1970,2025,56,747,5600,100.0,True,FIDE lists via github.com/ianrastall/fide-db-archive (FIDE + OlimpBase)
+Chess,FIDE,FIDE rating (top 100 active),1970,2024,55,743,5500,100.0,True,FIDE lists via github.com/ianrastall/fide-db-archive (FIDE + OlimpBase)
 Cricket,Test,Career Test batting average vs contemporaries (top-6),1877,2025,122,671,671,140.0,True,ESPNcricinfo Statsguru
 Cricket,Test,"Test batting average, top-6 batters (calendar year, 6+ inns)",1896,2025,96,963,3678,53.0,False,ESPNcricinfo Statsguru
 Formula 1,F1,Points per start (fixed 25-18-15 table),1950,2025,76,386,1727,22.0,True,f1db/f1db CSV release v2026.23.0
 Golf,PGA Tour,Scoring average,1980,2025,45,1316,8388,189.0,True,pgatour.com stat 120 via Wayback Machine (1980-2009); github.com/mbove1229/PGA_TOUR_ANALYTICS (2010-25)
+Golf (LPGA),LPGA Tour,Scoring average,2004,2023,11,415,1294,125.0,True,"lpga.com scoring-average pages via Wayback Machine snapshots taken after each season (2004, 2014-2023)"
 Hockey,NHL,Goals per game (forwards),1918,2025,107,3232,20093,325.0,False,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,NHL,Points per game (defensemen),1918,2025,107,1611,10102,171.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
 Hockey,NHL,Points per game (forwards),1918,2025,107,3232,20093,325.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,NHL,Save percentage (goalies),1968,2025,57,351,1865,34.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
 Hockey,WHA,Goals per game (forwards),1973,1979,7,382,964,156.0,False,NHL stats API (api.nhle.com); WHA from Hockey-Reference
+Hockey,WHA,Points per game (defensemen),1973,1979,7,170,455,71.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
 Hockey,WHA,Points per game (forwards),1973,1979,7,382,964,156.0,True,NHL stats API (api.nhle.com); WHA from Hockey-Reference
-Soccer,Bundesliga,League goals per 90,2000,2025,26,926,2156,83.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Bundesliga,League goals+assists per 90,2000,2025,26,926,2156,83.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,La Liga,League goals per 90,2000,2025,26,927,2338,91.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,La Liga,League goals+assists per 90,2000,2025,26,927,2338,91.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Ligue 1,League goals per 90,2000,2025,26,924,2069,82.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Ligue 1,League goals+assists per 90,2000,2025,26,924,2069,82.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Premier League,League goals per 90,1992,2025,34,1211,3222,93.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Premier League,League goals+assists per 90,1992,2025,34,1211,3222,93.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Serie A,League goals per 90,2000,2025,26,843,2216,89.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
-Soccer,Serie A,League goals+assists per 90,2000,2025,26,843,2216,89.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Bundesliga,League goals per 90,2000,2025,26,1643,4630,177.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Bundesliga,League goals+assists per 90,2000,2025,26,1643,4630,177.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,La Liga,League goals per 90,2000,2025,26,1912,5630,217.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,La Liga,League goals+assists per 90,2000,2025,26,1912,5630,217.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Ligue 1,League goals per 90,2000,2025,26,1941,5403,217.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Ligue 1,League goals+assists per 90,2000,2025,26,1941,5403,217.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Premier League,League goals per 90,1992,2025,34,2320,7502,218.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Premier League,League goals+assists per 90,1992,2025,34,2320,7502,218.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Serie A,League goals per 90,2000,2025,26,1716,5425,215.0,False,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
+Soccer,Serie A,League goals+assists per 90,2000,2025,26,1716,5425,215.0,True,FBref tables via github.com/georgeroscoe/fbrefanalysis (to 2011-12); dcaribou/transfermarkt-datasets (2012-13+)
 Tennis (men),ATP,Season match win %,1968,2025,58,992,5099,88.0,False,Sackmann tennis_atp via github mirrors (lukdmine/tennis_atp; Aneeshers/tennis-sackmann-archive for 2025)
 Tennis (men),ATP,Year-end Elo,1970,2025,56,1196,6617,120.0,True,Sackmann tennis_atp via github mirrors (lukdmine/tennis_atp; Aneeshers/tennis-sackmann-archive for 2025)
 Tennis (women),WTA,Season match win %,1968,2025,58,832,3755,69.0,False,Sackmann tennis_wta via github.com/Aneeshers/tennis-sackmann-archive
